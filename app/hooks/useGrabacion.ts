@@ -120,6 +120,10 @@ export function useGrabacion({
   const fileRef = useRef<File | null>(null)
   const wakeLockRef = useRef<WakeLockSentinel | null>(null)
   const wakeLockPendienteRef = useRef(false)
+  // Cola de operaciones sobre el respaldo en IndexedDB: un borrado nunca se
+  // adelanta a un guardado que sigue en curso (si no, lo descartado reaparece).
+  const colaRespaldoRef = useRef<Promise<void>>(Promise.resolve())
+  const versionRespaldoRef = useRef(0)
 
   const [estadoGrabacion, setEstadoGrabacion] = useState<EstadoGrabacion>('inactivo')
   const [estadoRecorder, setEstadoRecorder] =
@@ -378,19 +382,23 @@ export function useGrabacion({
           setEstadoGrabacion('revisando')
           setEstadoRespaldo('guardando')
 
-          void (async () => {
+          const creadoEn = Date.now()
+          const version = ++versionRespaldoRef.current
+          colaRespaldoRef.current = colaRespaldoRef.current.then(async () => {
             await actualizarInfoPersistencia(true)
             const ok = await guardarGrabacion({
               blob,
               mimeType: tipo,
               duracionMs: Math.round(duracion * 1000),
-              creadoEn: Date.now(),
+              creadoEn,
               nombre: archivo.name,
             })
             await actualizarInfoPersistencia(false)
             if (desmontadoRef.current) return
+            // Si se descartó mientras se guardaba, no se muestra el estado viejo.
+            if (version !== versionRespaldoRef.current) return
             setEstadoRespaldo(ok ? 'ok' : 'error')
-          })()
+          }).catch(() => undefined)
         }
 
         liberarGrabacion()
@@ -572,7 +580,12 @@ export function useGrabacion({
       urlGrabacionRef.current = null
     }
 
-    void borrarGrabacion()
+    versionRespaldoRef.current += 1
+    colaRespaldoRef.current = colaRespaldoRef.current
+      .then(async () => {
+        await borrarGrabacion()
+      })
+      .catch(() => undefined)
 
     setUrlGrabacion(null)
     setInfoGrabacion(null)
@@ -673,7 +686,7 @@ export function useGrabacion({
       videoStreamRef.current = null
       audioStreamRef.current = null
     }
-  }, [soltarWakeLock])
+  }, [soltarWakeLock, desmontadoRef, rafRef, sonidosRef, videoStreamRef])
 
   useEffect(() => {
     let cancelado = false

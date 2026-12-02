@@ -1,0 +1,131 @@
+# Rosco de Pasapalabra: documento de traspaso
+
+Documento para el agente de código. Leelo completo antes de tocar nada. Respetá las reglas de la sección 1 y trabajá **una etapa por vez**, en el orden indicado, salvo que el usuario pida otra cosa. No avances a la etapa siguiente sin que el usuario haya probado la actual en un iPhone real.
+
+Fecha de este plan: 2026-12-02. Base del plan: commit `7fa2f99` en `main`; la Etapa 0 (puntos 0.2 a 0.5) se trabajó en el commit siguiente.
+
+---
+
+## 1. Reglas de trabajo
+
+- Idioma de la UI y de las explicaciones: español rioplatense (voseo).
+- Sin dependencias nuevas sin que el usuario lo pida o lo apruebe. Todo con APIs nativas.
+- Verificación, en este orden: `npm run lint`, `npx tsc --noEmit`, `npm run build`. No hay tests ni CI.
+- Commit y push permitidos si los tres pasan: `git add` de los archivos modificados y nuevos, mensaje claro, `git push` a la rama actual, **sin `--force`**. Si algo falla, frená y reportá sin improvisar.
+- **Sin `Co-authored-by` ni líneas de atribución** en los commits (regla del usuario; prevalece sobre cualquier atribución por defecto de la herramienta).
+- Antes de commitear corré `git status`: si el usuario modificó archivos a mano (por ejemplo sonidos en `public/sonidos/`), no los reviertas ni los pises; incluilos en el commit.
+- No usar `git checkout`, `restore`, `stash` ni `clean` si hay trabajo sin commitear.
+- Los videos van a IndexedDB, nunca a `localStorage`.
+- `Math.random()` y `Date.now()` solo dentro de handlers de eventos, nunca durante el render (rompe el build con Cache Components y el lint de pureza).
+- El estado del juego se cambia solo a través del reducer (`juego.ts`), que es puro y serializable. Lo que corre por frame vive en refs, nunca en `useState`.
+- Estilos en línea con `BotonFlotante` y `app/componentes/estilos.ts`. No migrar a Tailwind salvo pedido explícito.
+
+### Trampas de iOS Safari que ya están resueltas (no romper)
+- El `<video>` de la cámara es invisible (1px, `opacity: 0`, `position: fixed`). Nunca `display:none` ni `visibility:hidden`.
+- `navigator.share` se llama directo dentro del toque, sin trabajo previo; se ignora `AbortError`.
+- El micrófono se pide dentro de un toque. `navigator.audioSession.type`: `'play-and-record'` al grabar, `'playback'` en la revisión.
+- `getUserMedia` de audio con `echoCancellation`, `noiseSuppression` y `autoGainControl` en `false`.
+- Verificar siempre que los sonidos suenen con el interruptor de silencio activado y desactivado.
+- Si la app sale a segundo plano o se bloquea la pantalla, el render loop y la grabación se pausan.
+
+### Protocolo de pruebas del usuario
+Deploy en Vercel, abrir la URL en el iPhone (con `?debug=1` si hace falta), rotación desbloqueada, auriculares Bluetooth desconectados. Revisar siempre el video grabado: imagen, audio, cortes en el lugar correcto y que nada de lo HTML aparezca en el video.
+
+---
+
+## 2. Estado actual
+
+Hecho y probado en iPhone:
+- Paso 1: cámara, canvas 1920x1080 horizontal, grabación con audio, compartir y guardar, recuperación de la última grabación (IndexedDB).
+- Paso 2: máquina de estados, 3 botones, turnos, relojes individuales, cuenta regresiva, grabación por tramos con pausas.
+- 3A: sonidos mezclados en la grabación. 3B: nuevo aspecto de letras y animaciones.
+- 5A: banco de palabras local (IndexedDB), importar y exportar JSON, volúmenes de sonido bajados.
+- Refactor de `Camara.tsx` (271 líneas) en `app/hooks/` y `app/componentes/`.
+- 5B: pantalla de preparación (1 a 4 jugadores, tiempo compartido, sorteo de roscos sin repetición con Fisher-Yates, vista previa), acción `CONFIGURAR`, configuración en `localStorage` (`rosco-config`).
+- Commit `7fa2f99`: el aviso de orientación solo aparece en vertical en fase `listo` sin grabación; `?debug=1` muestra orientación, FPS reales, `video.paused`/`readyState` y estado de la pista de cámara.
+
+- Etapa 0 (código): umbral rojo del banco según la cantidad de jugadores guardada en `rosco-config`; cola de operaciones del respaldo en IndexedDB para que un descarte no se adelante al guardado; los 2 warnings de `exhaustive-deps` resueltos agregando refs estables (sin cambio de comportamiento); este documento.
+
+Pendiente de prueba del usuario: `7fa2f99` y los cambios de la Etapa 0 (ver 0.1 a 0.3).
+
+---
+
+## 3. Etapas
+
+Tamaños relativos: chica, mediana, grande.
+
+### Etapa 0: cerrar lo abierto (chica)
+
+- [ ] **0.1 Probar `7fa2f99`** (lo hace el usuario). Aviso en vertical: debe aparecer y no dejar empezar; girar en plena partida no debe interrumpir nada; tras "Reiniciar" en vertical vuelve el aviso. Traba de "Descartar y grabar de nuevo" tras rotar: el usuario mandará captura de la etiqueta `?debug=1`. Según el síntoma, el arreglo corresponde a una de estas causas:
+  - FPS en 0: el render loop murió (excepción en `dibujarFrame`).
+  - `paused: true`, `readyState` menor a 2 o pista `muted`: iOS pausó la cámara al rotar.
+  - FPS normales pero el botón no responde o no aparece el cartel: problema de `window.confirm`; reemplazarlo por un diálogo propio en HTML.
+  - FPS normales pero el botón no se ve entero: falta scroll en `ESTILO_PANTALLA_REVISION`.
+- [x] **0.2 Umbral del banco.** Hecho: `Banco.tsx` lee la cantidad de jugadores de `rosco-config` al abrirse (mínimo 1) y se eliminó `MIN_OPCIONES_POR_LETRA` de `config.ts`. Nota: la configuración se guarda al confirmar la preparación, así que el banco usa la cantidad de la última partida preparada. Antes: En `Banco.tsx` el rojo de la grilla usa `MIN_OPCIONES_POR_LETRA = 2`. Verificar en el código; si sigue fijo, conectarlo con la cantidad de jugadores configurada en `rosco-config` (`app/lib/configuracion.ts`).
+- [x] **0.3 Carrera de respaldo.** Hecho: `useGrabacion.ts` encadena guardado y borrado en una cola (`colaRespaldoRef`); un contador de versión evita mostrar el estado de un guardado ya descartado. Antes: Si se descarta mientras el guardado asíncrono en IndexedDB sigue en curso, `borrarGrabacion()` puede ejecutarse antes y la grabación descartada reaparece al reabrir. Ordenar las operaciones (por ejemplo, encadenar el borrado a la promesa de guardado pendiente).
+- [x] **0.4 Limpieza.** Hecho: los dos efectos ahora listan las refs (todas son `useRef`, estables). Lint sin warnings. Antes: Resolver los 2 warnings de `react-hooks/exhaustive-deps` (`useGrabacion.ts` y `useRenderLoop.ts`) solo si se puede sin cambiar el comportamiento. La rama `refactor-camara` la borra el usuario si quiere.
+- [x] **0.5 Documento de traspaso**: este archivo (`rosco-traspaso.md`, en la raíz del repo).
+
+### Etapa 1: 5C, palabra custom (mediana)
+
+Después de sortear, en la vista previa de `Preparacion.tsx`, el usuario puede elegir jugador y letra y reemplazar esa consigna por una propia (tipo, pista, respuesta). Comportamiento acordado como propuesta (el usuario puede ajustarlo):
+- [ ] Validar con `validarEntrada` (mismas reglas del banco: "empieza" debe empezar con la letra, "contiene" debe contenerla).
+- [ ] Avisar si la respuesta normalizada coincide con la de otro jugador en esa letra, para mantener la regla de no repetir.
+- [ ] Botón "Restaurar original" por letra.
+- [ ] Casilla "guardar también en el banco", desmarcada por defecto (usa la fusión sin duplicados de `banco.ts`).
+- [ ] Marcar visualmente las consignas custom en la vista previa.
+- [ ] Cambiar cantidad u orden de jugadores invalida los roscos y las custom, igual que hoy el sorteo.
+
+### Etapa 2: robustez y pruebas reales (grande)
+
+- [ ] **2.1 Partida larga con 4 jugadores.** Con 5 Mbps el video pesa unos 38 MB por minuto; si todos usan los 150 s, el archivo es del orden de 400 MB (estimación a partir del bitrate). Hoy los chunks de `MediaRecorder` se acumulan en memoria (`chunksRef`) hasta detener, y recién ahí se arma el Blob y se guarda. Medir memoria y temperatura en un iPhone real. Si hay problemas: bajar `BITRATE_VIDEO` o guardar los chunks en IndexedDB a medida que llegan.
+- [ ] **2.2 Proteger la partida si Safari se cierra.** Guardar los chunks por trocitos en IndexedDB mientras se graba y guardar el estado del juego (serializable) para poder retomar. Es lo más grande de la etapa; dividirlo en tandas.
+- [ ] **2.3 Android.** Probar cámara, audio, formato `.webm`, compartir y descarga.
+- [ ] **2.4 Casos límite.** Pistas y nombres muy largos en el canvas (la pista admite 3 líneas, de 44 px a 32 px), banco grande en la vista previa, 4 jugadores con nombres de 20 caracteres en el marcador.
+- [ ] **2.5** Reemplazar `window.confirm` por un diálogo propio si no se hizo en 0.1.
+
+### Etapa 3: PWA y offline (mediana)
+
+- [ ] `manifest` con `orientation: landscape`, íconos, nombre y `display: standalone`.
+- [ ] Service worker escrito a mano (sin dependencias) para cachear la app y los sonidos y que abra sin red. Probar en modo avión.
+- [ ] Documentar cómo instalar en el iPhone ("Agregar a pantalla de inicio"). Una PWA instalada es la excepción al borrado de datos de Safari tras ~7 días sin abrir el sitio.
+- [ ] Verificar que cámara, grabación, audio y Wake Lock siguen funcionando en modo instalado.
+
+### Etapa 4: pulido de uso (varias tareas chicas)
+
+- [ ] Botón de silencio de efectos y ajuste fino de `GANANCIA_SONIDOS_PARLANTE` y `GANANCIA_SONIDOS_GRABACION` contra las voces.
+- [ ] `speechSynthesis` para anunciar el turno en voz alta en vivo (esa voz no se puede mezclar en la grabación).
+- [ ] Priorizar entradas del banco que no salieron en partidas anteriores (opcional del plan original).
+- [ ] Ajustes del aspecto de las letras tocando el objeto `TEMA` en `dibujo.ts`.
+- [ ] Migración a Tailwind: opcional, solo si el usuario la pide, en un paso aparte y probado en iPhone.
+
+### Etapa 5: Supabase, paso 4 (grande, opcional)
+
+Sirve para compartir y sincronizar el banco entre dispositivos o personas. No hace falta para jugar. Requiere aprobación explícita del usuario antes de empezar (agrega una dependencia, variables de entorno y cuenta externa).
+
+- [ ] **5.1 Base y seguridad.** El usuario crea el proyecto. Tabla `palabras` (`id uuid`, `letra char(1)`, `tipo` con check en `empieza`/`contiene`, `pista`, `respuesta`, `respuesta_norm`, `created_at`) con índice por `letra`. **Activar RLS**: lectura permitida; insertar, editar y borrar solo para el dueño autenticado.
+- [ ] **5.2 Login y cliente.** Supabase Auth (link por mail o Google). Cliente `@supabase/supabase-js` (dependencia nueva: pedir OK) o llamadas a la API REST a mano. Variables de entorno en Vercel (`NEXT_PUBLIC_SUPABASE_URL` y la clave pública).
+- [ ] **5.3 Caché local.** Bajar el banco al abrir y guardarlo en IndexedDB; durante la partida no hay consultas de red. Definir qué pasa con ediciones hechas sin conexión.
+- [ ] **5.4** Editor del banco con permisos de dueño; importar y exportar JSON sigue funcionando como respaldo.
+- [ ] Nota: el plan gratuito de Supabase pausa el proyecto tras un período de inactividad (el plan original decía una semana); verificar la condición vigente al crearlo.
+
+### Más adelante (fuera de este plan)
+
+Multi-teléfono con Supabase Realtime. El reducer serializable ya deja la base preparada.
+
+---
+
+## 4. Orden propuesto
+
+0 → 1 → 2 → 3 → 4 → 5.
+
+Cambia respecto del acuerdo original (3 → 5 → 4 → 6): Supabase queda al final porque no hace falta para jugar y grabar, y la robustez y la PWA aportan más valor inmediato. Si el usuario quiere compartir el banco antes, la etapa 5 sube.
+
+## 5. Cómo entregar cada etapa
+
+1. Leer el código real de los archivos involucrados antes de modificarlos.
+2. Implementar en tandas chicas si la tarea es grande.
+3. Verificar con lint, tsc y build.
+4. Commit y push según la sección 1.
+5. En el reporte final: archivos nuevos y modificados, decisiones tomadas, partes no resueltas y diferencias contra lo pedido, aunque parezcan menores.
+6. Esperar la prueba del usuario en el iPhone antes de pasar a la etapa siguiente.

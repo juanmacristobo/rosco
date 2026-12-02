@@ -97,7 +97,7 @@ export function useRenderLoop({
       fpsRef.current = 0
       framesRef.current = 0
     }
-  }, [activa])
+  }, [activa, canvasRef, videoRef, rafRef, dispatchRef, juegoRef])
 
   return { fpsRef }
 }

@@ -23,7 +23,8 @@ import {
   type EntradaBanco,
 } from './lib/banco'
 import { exportarBanco, importarArchivosBanco } from './lib/bancoArchivos'
-import { ALFABETO, MIN_OPCIONES_POR_LETRA } from './lib/config'
+import { ALFABETO } from './lib/config'
+import { cargarConfiguracion } from './lib/configuracion'
 import { BANCO_DEMO } from './lib/datosDemo'
 import type { TipoPista } from './lib/juego'
 
@@ -129,6 +130,10 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
   const [ocupado, setOcupado] = useState(false)
   const [guardando, setGuardando] = useState(false)
   const inputArchivoRef = useRef<HTMLInputElement>(null)
+  // Cada jugador necesita una opción distinta por letra para poder sortear.
+  const [minimoPorLetra] = useState(() =>
+    Math.max(1, cargarConfiguracion().nombres.length)
+  )
 
   useEffect(() => {
     let cancelado = false
@@ -470,7 +475,8 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
           <div style={{ display: 'grid', gap: 14 }}>
             <p style={{ margin: 0, color: '#c7c7cc', fontSize: 15, lineHeight: 1.4 }}>
               Elegí una letra para ver y editar sus opciones. Las letras en
-              rojo tienen menos de {MIN_OPCIONES_POR_LETRA} opciones.
+              rojo tienen menos de {textoCantidad(minimoPorLetra)}, que es lo
+              que hace falta para {minimoPorLetra === 1 ? '1 jugador' : `${minimoPorLetra} jugadores`}.
             </p>
 
             <div
@@ -482,7 +488,7 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
             >
               {ALFABETO.map((letra) => {
                 const cantidad = conteos.get(letra) ?? 0
-                const faltan = cantidad < MIN_OPCIONES_POR_LETRA
+                const faltan = cantidad < minimoPorLetra
 
                 return (
                   <button
