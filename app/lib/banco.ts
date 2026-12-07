@@ -8,6 +8,9 @@ export type EntradaBanco = {
   pista: string
   respuesta: string
   respuestaNorm: string
+  // true si es igual a la entrada de la nube (ver lib/nube.ts). Las entradas
+  // nuevas o editadas no la tienen hasta que se suben.
+  sincronizada?: boolean
 }
 
 export type EntradaNueva = {

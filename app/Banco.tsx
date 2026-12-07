@@ -23,6 +23,8 @@ import {
   type EntradaBanco,
 } from './lib/banco'
 import { DialogoConfirmacion } from './componentes/DialogoConfirmacion'
+import { SeccionNube } from './componentes/SeccionNube'
+import { leerSesion, marcarBorrada, sincronizar } from './lib/nube'
 import { exportarBanco, importarArchivosBanco } from './lib/bancoArchivos'
 import { ALFABETO } from './lib/config'
 import { cargarConfiguracion } from './lib/configuracion'
@@ -136,6 +138,18 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
   const [minimoPorLetra] = useState(() =>
     Math.max(1, cargarConfiguracion().nombres.length)
   )
+
+  function recargarEntradas() {
+    void cargarBanco().then(setEntradas)
+  }
+
+  // Con sesión de dueño, cada cambio local se sube en segundo plano.
+  function subirCambios() {
+    if (!leerSesion()) return
+    void sincronizar().then((resultado) => {
+      if (resultado.ok) recargarEntradas()
+    })
+  }
 
   useEffect(() => {
     let cancelado = false
@@ -267,6 +281,7 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
         formulario.id === null ? 'Entrada agregada.' : 'Entrada actualizada.',
       ],
     })
+    subirCambios()
   }
 
   async function borrar(entrada: EntradaBanco) {
@@ -279,9 +294,11 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
       return
     }
 
+    marcarBorrada(entrada)
     setEntradas((previas) =>
       previas.filter((previa) => previa.id !== entrada.id)
     )
+    subirCambios()
     if (formulario?.id === entrada.id) setFormulario(null)
     setAviso({ tipo: 'ok', lineas: ['Entrada borrada.'] })
   }
@@ -340,6 +357,7 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
           : 'ok',
       lineas,
     })
+    if (resultado.importadas > 0) subirCambios()
   }
 
   async function cargarEjemplo() {
@@ -387,6 +405,7 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
     }
 
     setAviso({ tipo: 'ok', lineas })
+    if (agregadas > 0) subirCambios()
   }
 
   return (
@@ -572,6 +591,8 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
                 Cargar banco de ejemplo
               </button>
             </div>
+
+            <SeccionNube onSincronizado={recargarEntradas} />
           </div>
         ) : (
           <div style={{ display: 'grid', gap: 12 }}>

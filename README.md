@@ -23,3 +23,15 @@ Notas:
 - Verificación: `npm run lint`, `npx tsc --noEmit` y `npm run build`.
 - El service worker (`public/sw.js`) solo se registra en producción.
 - Más detalle del proyecto y del plan en `rosco-traspaso.md`.
+
+## Banco compartido en Supabase (opcional)
+
+Sin configurar nada, la app funciona igual con el banco guardado en el teléfono. Para compartir el banco entre teléfonos:
+
+1. Crear un proyecto en [supabase.com](https://supabase.com).
+2. En **SQL Editor**, pegar y correr `supabase/esquema.sql`.
+3. En **Authentication → Users**, crear tu usuario (Add user → con tu mail). Después, en **Authentication → Sign In / Providers**, desactivar "Allow new users to sign up".
+4. En **Authentication → Emails**, en las plantillas "Magic link" y "Confirm sign up", poner el código en lugar del link, por ejemplo: `Tu código para Rosco: {{ .Token }}`.
+5. En **Project Settings → API Keys**, copiar la URL del proyecto y la clave publicable (`sb_publishable_...`).
+6. En Vercel, **Settings → Environment Variables**, agregar `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y volver a desplegar.
+7. En la app: Banco de palabras → Banco en la nube → Entrar como dueño. Al entrar se sube tu banco local.

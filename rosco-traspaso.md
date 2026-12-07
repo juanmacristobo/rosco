@@ -51,7 +51,7 @@ Hecho y probado en iPhone:
 - Etapa 0 y Etapa 1 probadas en iPhone por el usuario (2026-12-07): todo bien.
 - Etapa 2, tanda 1 (código): diálogo propio en lugar de `window.confirm`, textos largos ajustados en el canvas y respaldo por trozos de la grabación en IndexedDB.
 
-Etapa 3 (PWA) probada en iPhone: OK. Pendiente de prueba del usuario: Etapa 4.
+Etapa 3 (PWA) probada en iPhone: OK. Pendiente de prueba del usuario: Etapa 4 y Etapa 5 (necesita crear el proyecto Supabase).
 
 ---
 
@@ -109,11 +109,13 @@ Después de sortear, en la vista previa de `Preparacion.tsx`, el usuario puede e
 
 Sirve para compartir y sincronizar el banco entre dispositivos o personas. No hace falta para jugar. Requiere aprobación explícita del usuario antes de empezar (agrega una dependencia, variables de entorno y cuenta externa).
 
-- [ ] **5.1 Base y seguridad.** El usuario crea el proyecto. Tabla `palabras` (`id uuid`, `letra char(1)`, `tipo` con check en `empieza`/`contiene`, `pista`, `respuesta`, `respuesta_norm`, `created_at`) con índice por `letra`. **Activar RLS**: lectura permitida; insertar, editar y borrar solo para el dueño autenticado.
-- [ ] **5.2 Login y cliente.** Supabase Auth (link por mail o Google). Cliente `@supabase/supabase-js` (dependencia nueva: pedir OK) o llamadas a la API REST a mano. Variables de entorno en Vercel (`NEXT_PUBLIC_SUPABASE_URL` y la clave pública).
-- [ ] **5.3 Caché local.** Bajar el banco al abrir y guardarlo en IndexedDB; durante la partida no hay consultas de red. Definir qué pasa con ediciones hechas sin conexión.
-- [ ] **5.4** Editor del banco con permisos de dueño; importar y exportar JSON sigue funcionando como respaldo.
-- [ ] Nota: el plan gratuito de Supabase pausa el proyecto tras un período de inactividad (el plan original decía una semana); verificar la condición vigente al crearlo.
+Hecha la parte de código (2026-12-07), sin dependencias nuevas (API REST a mano):
+- [x] **5.1** `supabase/esquema.sql`: tabla `palabras` (con `owner uuid default auth.uid()`), índice por letra, RLS (lectura pública; insertar/editar/borrar solo `auth.uid() = owner`) y grants. Lo corre el usuario en el SQL Editor.
+- [x] **5.2** Login con código de 6 dígitos por mail (no link: un link abriría Safari y no la app instalada). `/auth/v1/otp` con `create_user: false`, `/auth/v1/verify` tipo `email`, renovación con `refresh_token`. Sesión en `localStorage` (`rosco-nube-sesion`). Variables: `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (o `..._ANON_KEY`); sin ellas la sección no aparece. La plantilla de mail de Supabase tiene que usar `{{ .Token }}`. Conviene desactivar los registros nuevos.
+- [x] **5.3** `lib/nube.ts`: al abrir la app se sincroniza en segundo plano; el juego nunca usa la red. Cada entrada local tiene `sincronizada`. Con sesión: borra en la nube lo borrado acá (lista `borradas` en `rosco-nube`), sube lo no sincronizado (upsert por id; si la nube ya tiene la misma consigna se usa la de la nube) y baja todo. Sin sesión: solo baja; lo local que nunca se subió se conserva y lo borrado acá queda oculto. Ediciones offline: quedan sin sincronizar y se suben en la próxima sincronización con sesión. `fusionarConNube` es pura.
+- [x] **5.4** En el banco, sección "Banco en la nube" (`componentes/SeccionNube.tsx`): sincronizar, entrar como dueño, salir. Con sesión, cada cambio del banco se sube solo. Importar y exportar JSON siguen igual.
+- Probado contra un servidor falso que imita la API (dos dispositivos: dueño sube, el otro baja, borrado y edición se propagan, lo local del otro se conserva). Falta probarlo con un proyecto Supabase real.
+- Nota: el plan gratuito de Supabase pausa el proyecto tras un período de inactividad; verificar la condición vigente.
 
 ### Más adelante (fuera de este plan)
 

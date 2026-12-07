@@ -40,6 +40,7 @@ import {
   siguienteModoEfectos,
   type Preferencias,
 } from './lib/preferencias'
+import { nubeConfigurada, sincronizar } from './lib/nube'
 import { anunciar } from './lib/voz'
 
 export default function Camara() {
@@ -58,6 +59,12 @@ export default function Camara() {
   const [preferencias, setPreferencias] = useState<Preferencias>(cargarPreferencias)
 
   const debug = useDebug()
+
+  // Al abrir la app se trae el banco de la nube (si está configurada). Durante
+  // la partida no se usa la red: el juego lee el banco local.
+  useEffect(() => {
+    if (nubeConfigurada()) void sincronizar()
+  }, [])
 
   const {
     videoRef,
