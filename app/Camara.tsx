@@ -157,6 +157,7 @@ export default function Camara() {
     grabarDeNuevo,
     compartir,
     descargar,
+    tiempoGrabadoMs,
   } = useGrabacion({
     activa,
     canvasRef,
@@ -182,6 +183,7 @@ export default function Camara() {
       reanudarGrabacionPorTurno,
       programarFinGrabacion,
       cancelarFinGrabacion,
+      tiempoGrabadoMs,
     }
   })
 
@@ -435,6 +437,7 @@ export default function Camara() {
         <DialogoTV
           sala={tv.sala}
           estado={tv.estado}
+          detalle={tv.detalle}
           onEmpezar={tv.empezar}
           onDetener={tv.detener}
           onCerrar={() => setMostrarTV(false)}

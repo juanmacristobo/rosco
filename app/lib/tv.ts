@@ -49,12 +49,14 @@ export class CanalTV {
   private ref = 0
   private joinRef: string | null = null
   private cerrado = false
+  private detalle: string | undefined
   private readonly topic: string
 
   constructor(
     sala: string,
     private readonly onEvento: (evento: string, datos: unknown) => void,
-    private readonly onEstado: (estado: EstadoConexion) => void
+    // detalle: motivo del último rechazo del servidor, si lo hubo.
+    private readonly onEstado: (estado: EstadoConexion, detalle?: string) => void
   ) {
     this.topic = `realtime:rosco-tv-${sala}`
     this.conectar()
@@ -121,8 +123,12 @@ export class CanalTV {
         const estado = (mensaje.payload as { status?: string }).status
         if (estado === 'ok') {
           this.intentos = 0
+          this.detalle = undefined
           this.onEstado('conectado')
         } else {
+          const respuesta = (mensaje.payload as { response?: { reason?: unknown } }).response
+          this.detalle =
+            typeof respuesta?.reason === 'string' ? respuesta.reason : 'El servidor rechazó la sala.'
           socket.close()
         }
         return
@@ -157,7 +163,7 @@ export class CanalTV {
 
   private programarReintento() {
     if (this.cerrado) return
-    this.onEstado('desconectado')
+    this.onEstado('desconectado', this.detalle)
     const espera = REINTENTOS_MS[Math.min(this.intentos, REINTENTOS_MS.length - 1)]
     this.intentos += 1
     this.reintento = window.setTimeout(() => {

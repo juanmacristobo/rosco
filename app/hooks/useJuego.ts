@@ -20,6 +20,7 @@ import {
 import type { NombreSonido, Sonidos } from '../lib/sonidos'
 
 import { registrarUsos } from '../lib/usoBanco'
+import { registrarMomento, type TipoMomento } from '../lib/resumen'
 
 const INTERVALO_GUARDADO_MS = 1000
 
@@ -34,6 +35,18 @@ export type GrabacionParaJuego = {
   reanudarGrabacionPorTurno: () => void
   programarFinGrabacion: () => void
   cancelarFinGrabacion: () => void
+  // Tiempo del video (sin las pausas entre turnos), para el resumen.
+  tiempoGrabadoMs: () => number
+}
+
+function tipoDeMomento(anterior: Juego, siguiente: Juego, accion: AccionJuego): TipoMomento | null {
+  if (anterior.fase !== 'fin' && siguiente.fase === 'fin') return 'fin'
+  if (anterior.fase !== 'jugando') return null
+  if (siguiente.fase === 'cola' && accion.tipo === 'TICK') return 'tiempo'
+  if (accion.tipo === 'ERROR') return 'error'
+  if (accion.tipo === 'PASAPALABRA') return 'pasapalabra'
+  if (accion.tipo === 'CORRECTA') return 'correcta'
+  return null
 }
 
 function textoRespuestaOperador(juego: Juego): string | null {
@@ -226,6 +239,9 @@ export function useJuego({
     }
 
     persistir(anterior, siguiente, accion)
+    const momento = tipoDeMomento(anterior, siguiente, accion)
+    const grabacion = grabacionRef.current
+    if (momento && grabacion) registrarMomento({ ms: grabacion.tiempoGrabadoMs(), tipo: momento })
     manejarTransicion(anterior, siguiente)
     reproducirEfectosSonido(anterior, siguiente, accion)
   }

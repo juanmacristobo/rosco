@@ -14,6 +14,7 @@ const MINIMO_ENTRE_ENVIOS_MS = 150
 export function useTransmisionTV() {
   const [sala, setSala] = useState<string | null>(null)
   const [estado, setEstado] = useState<EstadoConexion>('desconectado')
+  const [detalle, setDetalle] = useState<string | null>(null)
   const canalRef = useRef<CanalTV | null>(null)
   const ultimoTextoRef = useRef('')
   const ultimoEnvioRef = useRef(0)
@@ -52,7 +53,10 @@ export function useTransmisionTV() {
         const datos = ultimosDatosRef.current
         if (evento === 'pedir' && datos) enviarAhora(datos, JSON.stringify(datos))
       },
-      setEstado
+      (nuevo, motivo) => {
+        setEstado(nuevo)
+        setDetalle(motivo ?? null)
+      }
     )
     setSala(nueva)
   }
@@ -67,5 +71,5 @@ export function useTransmisionTV() {
 
   useEffect(() => () => canalRef.current?.cerrar(), [])
 
-  return { sala, estado, empezar, detener, publicarRef }
+  return { sala, estado, detalle, empezar, detener, publicarRef }
 }

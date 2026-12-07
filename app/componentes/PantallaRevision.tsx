@@ -1,5 +1,10 @@
 'use client'
 
+import { useState } from 'react'
+
+import { empezarResumen, type TrabajoResumen } from '../lib/clipResumen'
+import { cargarMomentos, elegirTramos } from '../lib/resumen'
+import { DialogoResumen } from './DialogoResumen'
 import type { InfoGrabacion, ResolucionGrabacion } from '../hooks/useGrabacion'
 import { BotonFlotante } from './BotonFlotante'
 import { formatearTiempo } from './formato'
@@ -37,6 +42,12 @@ export function PantallaRevision({
   onDescargar: () => void
   onGrabarDeNuevo: () => void
 }) {
+  const [trabajo, setTrabajo] = useState<TrabajoResumen | null>(null)
+  const puedeResumir =
+    typeof MediaRecorder !== 'undefined' &&
+    typeof HTMLCanvasElement !== 'undefined' &&
+    'captureStream' in HTMLCanvasElement.prototype
+
   const mbPorMinuto =
     infoGrabacion && infoGrabacion.duracion > 0
       ? ((parseFloat(infoGrabacion.tamanoMB) * 60) / infoGrabacion.duracion).toFixed(2)
@@ -98,6 +109,20 @@ export function PantallaRevision({
       <BotonFlotante variante="revisionClaro" onClick={onDescargar}>
         Descargar
       </BotonFlotante>
+
+      {puedeResumir && (
+        <BotonFlotante
+          variante="revisionClaro"
+          onClick={() =>
+            // Sin awaits: el video del resumen se desbloquea con este toque.
+            setTrabajo(empezarResumen(urlGrabacion, (duracion) => elegirTramos(cargarMomentos(), duracion)))
+          }
+        >
+          Hacer resumen corto
+        </BotonFlotante>
+      )}
+
+      {trabajo && <DialogoResumen trabajo={trabajo} onCerrar={() => setTrabajo(null)} />}
 
       <BotonFlotante variante="revisionClaro" onClick={onGrabarDeNuevo}>
         Descartar y grabar de nuevo

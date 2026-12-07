@@ -30,12 +30,14 @@ const TEXTO_ESTADO: Record<EstadoConexion, string> = {
 export function DialogoTV({
   sala,
   estado,
+  detalle,
   onEmpezar,
   onDetener,
   onCerrar,
 }: {
   sala: string | null
   estado: EstadoConexion
+  detalle?: string | null
   onEmpezar: () => void
   onDetener: () => void
   onCerrar: () => void
@@ -137,6 +139,9 @@ export function DialogoTV({
                 >
                   {TEXTO_ESTADO[estado]}
                 </span>
+                {detalle && estado !== 'conectado' && (
+                  <span style={{ color: '#ff6961', fontSize: 13 }}>{detalle}</span>
+                )}
               </div>
             </div>
             <div style={{ display: 'flex', gap: 8 }}>

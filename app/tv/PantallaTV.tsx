@@ -32,6 +32,7 @@ export default function PantallaTV() {
   })
   const [texto, setTexto] = useState('')
   const [estado, setEstado] = useState<EstadoConexion>('conectando')
+  const [detalle, setDetalle] = useState<string | null>(null)
   const [hayDatos, setHayDatos] = useState(false)
   const [terminada, setTerminada] = useState(false)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -50,8 +51,9 @@ export default function PantallaTV() {
         }
         if (evento === 'fin') setTerminada(true)
       },
-      (nuevo) => {
+      (nuevo, motivo) => {
         setEstado(nuevo)
+        setDetalle(motivo ?? null)
         // Al conectarse se pide el estado para no esperar al próximo cambio.
         if (nuevo === 'conectado') canal.enviar('pedir', null)
       }
@@ -201,6 +203,9 @@ export default function PantallaTV() {
             <span style={{ fontSize: 'min(3vw, 20px)', color: estado === 'conectado' ? '#30d158' : '#ff9f0a' }}>
               {estado === 'conectado' ? 'Conectado' : estado === 'conectando' ? 'Conectando…' : 'Sin conexión, reintentando…'}
             </span>
+            {detalle && estado !== 'conectado' && (
+              <span style={{ fontSize: 'min(3vw, 18px)', color: '#ff6961' }}>{detalle}</span>
+            )}
           </div>
         </div>
       )}

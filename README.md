@@ -29,8 +29,15 @@ Notas:
 Sin configurar nada, la app funciona igual con el banco guardado en el teléfono. Para compartir el banco entre teléfonos:
 
 1. Crear un proyecto en [supabase.com](https://supabase.com).
-2. En **SQL Editor**, pegar y correr `supabase/esquema.sql`.
+2. En **SQL Editor**, pegar y correr `supabase/esquema.sql`, `supabase/categorias.sql` y `supabase/propuestas.sql` (en ese orden).
 3. En **Authentication → Users**, crear tu usuario (Add user → Create new user, con tu mail, una contraseña y "Auto Confirm User" marcado). Después, en **Authentication → Sign In / Providers**, desactivar "Allow new users to sign up".
 4. En **Project Settings → API Keys**, copiar la URL del proyecto y la clave publicable (`sb_publishable_...`).
 5. En Vercel, **Settings → Environment Variables**, agregar `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y volver a desplegar.
 6. En la app: Banco de palabras → Banco en la nube → Entrar como dueño, con mail y contraseña. Al entrar se sube tu banco local.
+
+## Modo fiesta (requiere la nube)
+
+- **Preguntas de amigos:** cualquiera abre `/sumar` (o escanea el QR de Banco → Preguntas de amigos → Invitar) y manda una pregunta. El dueño la aprueba o la rechaza desde el Banco.
+- **Modo TV:** en la cámara, botón de la tele → Empezar a transmitir. En otra pantalla abrir `/tv` y poner el código de 4 letras. Usa Supabase Realtime (broadcast, sin tablas). Se ve el rosco, el reloj y la pista, nunca la respuesta.
+- **Resumen:** en la pantalla del video terminado, "Hacer resumen corto" arma un clip de hasta 40 segundos con el final, los errores y los pasapalabras. Se arma en el teléfono y tarda lo mismo que dura.
+- Sin la nube también hay AirPlay: Centro de control → Duplicar pantalla (se ven los botones).

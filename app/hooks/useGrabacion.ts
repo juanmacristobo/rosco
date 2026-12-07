@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 
+import { limpiarMomentos } from '../lib/resumen'
 import {
   agregarTramo,
   borrarGrabacion,
@@ -437,6 +438,7 @@ export function useGrabacion({
         liberarGrabacion()
       }
 
+      limpiarMomentos()
       acumuladoGrabadoRef.current = 0
       tramoInicioRef.current = ahoraMs()
       pausadoRef.current = false
@@ -865,5 +867,6 @@ export function useGrabacion({
     descargar,
     pedirWakeLock,
     soltarWakeLock,
+    tiempoGrabadoMs,
   }
 }

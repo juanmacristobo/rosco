@@ -69,10 +69,12 @@ Notas: botón redondo de tele en los controles de la cámara (solo con la nube c
 
 Objetivo: un clip corto para mandar al grupo.
 
-- [ ] Durante la grabación se marcan momentos: errores, el último pasapalabra, cada fin de turno y el final con resultados.
-- [ ] En la pantalla de revisión, botón **Hacer resumen**: arma un clip de 30 a 45 segundos con esos momentos (unos segundos antes y después de cada uno) y una placa final con el ranking.
-- [ ] Se arma en el teléfono reproduciendo el video y regrabando los tramos (tarda lo mismo que dura el clip; sin dependencias).
-- [ ] Compartir o descargar el clip igual que el video completo.
+- [x] Durante la grabación se marcan momentos: errores, el último pasapalabra, cada fin de turno y el final con resultados.
+- [x] En la pantalla de revisión, botón **Hacer resumen**: arma un clip de 30 a 45 segundos con esos momentos (unos segundos antes y después de cada uno) con un cartel inicial y el cartel de resultados que ya queda grabado al final.
+- [x] Se arma en el teléfono reproduciendo el video y regrabando los tramos (tarda lo mismo que dura el clip; sin dependencias).
+- [x] Compartir o descargar el clip igual que el video completo.
+
+Notas: los momentos se guardan en `localStorage` (`rosco-momentos`) con el tiempo del video sin pausas, así sirve también para un video recuperado. Máximo 40 s; prioridad: final, errores, tiempo agotado, pasapalabras, aciertos. El clip sale a 1280 px de ancho. Probado en Chromium; falta el iPhone.
 
 ---
 
