@@ -46,7 +46,9 @@ Hecho y probado en iPhone:
 
 - Etapa 0 (código): umbral rojo del banco según la cantidad de jugadores guardada en `rosco-config`; cola de operaciones del respaldo en IndexedDB para que un descarte no se adelante al guardado; los 2 warnings de `exhaustive-deps` resueltos agregando refs estables (sin cambio de comportamiento); este documento.
 
-Pendiente de prueba del usuario: `7fa2f99` y los cambios de la Etapa 0 (ver 0.1 a 0.3).
+- Etapa 1 (código): consignas propias en la vista previa de `Preparacion.tsx` (ver detalle en la etapa).
+
+Pendiente de prueba del usuario: `7fa2f99`, los cambios de la Etapa 0 (ver 0.1 a 0.3) y la Etapa 1.
 
 ---
 
@@ -69,12 +71,13 @@ Tamaños relativos: chica, mediana, grande.
 ### Etapa 1: 5C, palabra custom (mediana)
 
 Después de sortear, en la vista previa de `Preparacion.tsx`, el usuario puede elegir jugador y letra y reemplazar esa consigna por una propia (tipo, pista, respuesta). Comportamiento acordado como propuesta (el usuario puede ajustarlo):
-- [ ] Validar con `validarEntrada` (mismas reglas del banco: "empieza" debe empezar con la letra, "contiene" debe contenerla).
-- [ ] Avisar si la respuesta normalizada coincide con la de otro jugador en esa letra, para mantener la regla de no repetir.
-- [ ] Botón "Restaurar original" por letra.
-- [ ] Casilla "guardar también en el banco", desmarcada por defecto (usa la fusión sin duplicados de `banco.ts`).
-- [ ] Marcar visualmente las consignas custom en la vista previa.
-- [ ] Cambiar cantidad u orden de jugadores invalida los roscos y las custom, igual que hoy el sorteo.
+- [x] Validar con `validarEntrada` (mismas reglas del banco: "empieza" debe empezar con la letra, "contiene" debe contenerla).
+- [x] Avisar si la respuesta normalizada coincide con la de otro jugador en esa letra, para mantener la regla de no repetir. Decisión: el aviso bloquea el guardado (no hay "guardar igual").
+- [x] Botón "Restaurar original" por letra (↺ en la fila y botón en el formulario). El sorteo se copia en `originales` para poder restaurar.
+- [x] Casilla "guardar también en el banco", desmarcada por defecto (usa `fusionarEntradas` para detectar duplicados y `guardarEntrada` para agregar).
+- [x] Marcar visualmente las consignas custom en la vista previa (borde naranja y etiqueta PROPIA).
+- [x] Cambiar cantidad u orden de jugadores invalida los roscos y las custom, igual que hoy el sorteo. Volver a sortear también las borra.
+- Nota: mientras el formulario está abierto, "Listo" queda deshabilitado; cambiar de jugador en la vista previa lo cierra sin guardar.
 
 ### Etapa 2: robustez y pruebas reales (grande)
 

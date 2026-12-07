@@ -3,7 +3,13 @@
 import { useState, type CSSProperties } from 'react'
 
 import { BotonFlotante } from './componentes/BotonFlotante'
-import { cargarBanco } from './lib/almacenamiento'
+import { cargarBanco, guardarEntrada } from './lib/almacenamiento'
+import {
+  crearEntrada,
+  fusionarEntradas,
+  normalizar,
+  validarEntrada,
+} from './lib/banco'
 import {
   cargarConfiguracion,
   guardarConfiguracion,
@@ -15,7 +21,7 @@ import {
   TIEMPO_MAX_SEGUNDOS,
   TIEMPO_MIN_SEGUNDOS,
 } from './lib/config'
-import type { Jugador, LetraRosco } from './lib/juego'
+import type { Jugador, LetraRosco, TipoPista } from './lib/juego'
 import { mezclar, sortearRoscos, type LetraFaltante } from './lib/sorteo'
 
 const ESTILO_BOTON: CSSProperties = {
@@ -83,6 +89,30 @@ const ESTILO_AVISO_ERROR: CSSProperties = {
   lineHeight: 1.4,
 }
 
+type EdicionConsigna = {
+  jugador: number
+  letra: string
+  tipo: TipoPista
+  pista: string
+  respuesta: string
+  guardarEnBanco: boolean
+  error: string | null
+}
+
+function claveCustom(jugador: number, letra: string): string {
+  return `${jugador}|${letra}`
+}
+
+function estiloTipo(activo: boolean): CSSProperties {
+  return {
+    ...ESTILO_BOTON_SECUNDARIO,
+    flex: 1,
+    fontSize: 15,
+    border: activo ? '2px solid #0a84ff' : '2px solid transparent',
+    background: activo ? 'rgba(10, 132, 255, 0.25)' : ESTILO_BOTON_SECUNDARIO.background,
+  }
+}
+
 type ErrorSorteo =
   | { tipo: 'vacio' }
   | { tipo: 'faltantes'; faltantes: LetraFaltante[] }
@@ -106,6 +136,12 @@ export default function Preparacion({
     String(configInicial.segundos)
   )
   const [roscos, setRoscos] = useState<LetraRosco[][] | null>(null)
+  // Copia del sorteo para poder restaurar las consignas reemplazadas.
+  const [originales, setOriginales] = useState<LetraRosco[][] | null>(null)
+  const [custom, setCustom] = useState<ReadonlySet<string>>(() => new Set())
+  const [edicion, setEdicion] = useState<EdicionConsigna | null>(null)
+  const [guardandoCustom, setGuardandoCustom] = useState(false)
+  const [avisoCustom, setAvisoCustom] = useState<string | null>(null)
   const [indicePreview, setIndicePreview] = useState(0)
   const [sorteando, setSorteando] = useState(false)
   const [errorSorteo, setErrorSorteo] = useState<ErrorSorteo | null>(null)
@@ -119,11 +155,130 @@ export default function Preparacion({
   const nombresValidos = nombres.every((nombre) => nombre.trim().length > 0)
   const roscosListos =
     roscos !== null && roscos.length === nombres.length && nombres.length > 0
-  const puedeConfirmar = nombresValidos && roscosListos && segundosValidos
+  const puedeConfirmar =
+    nombresValidos && roscosListos && segundosValidos && edicion === null
+
+  function limpiarCustom() {
+    setOriginales(null)
+    setCustom(new Set())
+    setEdicion(null)
+    setAvisoCustom(null)
+  }
 
   function invalidarRoscos() {
     setRoscos(null)
     setErrorSorteo(null)
+    limpiarCustom()
+  }
+
+  function abrirEdicion(jugador: number, consigna: LetraRosco) {
+    setEdicion({
+      jugador,
+      letra: consigna.letra,
+      tipo: consigna.tipo,
+      pista: consigna.pista,
+      respuesta: consigna.respuesta,
+      guardarEnBanco: false,
+      error: null,
+    })
+    setAvisoCustom(null)
+  }
+
+  function restaurarOriginal(jugador: number, letra: string) {
+    if (!roscos || !originales) return
+    const original = originales[jugador]?.find((item) => item.letra === letra)
+    if (!original) return
+
+    setRoscos(
+      roscos.map((rosco, indice) =>
+        indice === jugador
+          ? rosco.map((item) => (item.letra === letra ? { ...original } : item))
+          : rosco
+      )
+    )
+    setCustom((actuales) => {
+      const copia = new Set(actuales)
+      copia.delete(claveCustom(jugador, letra))
+      return copia
+    })
+    if (edicion?.jugador === jugador && edicion.letra === letra) {
+      setEdicion(null)
+    }
+    setAvisoCustom(`Se restauró la consigna original de la letra ${letra}.`)
+  }
+
+  async function guardarConsigna() {
+    if (!edicion || !roscos || guardandoCustom) return
+
+    const { jugador, letra, tipo, pista, respuesta, guardarEnBanco } = edicion
+    const error = validarEntrada(letra, tipo, pista, respuesta)
+
+    if (error) {
+      setEdicion({ ...edicion, error })
+      return
+    }
+
+    const respuestaNorm = normalizar(respuesta)
+    const repetida = roscos.findIndex(
+      (rosco, indice) =>
+        indice !== jugador &&
+        rosco.some(
+          (item) =>
+            item.letra === letra && normalizar(item.respuesta) === respuestaNorm
+        )
+    )
+
+    if (repetida !== -1) {
+      const nombre = nombres[repetida]?.trim() || `Jugador ${repetida + 1}`
+      setEdicion({
+        ...edicion,
+        error: `${nombre} ya tiene esa respuesta en la letra ${letra}. Elegí otra para no repetir.`,
+      })
+      return
+    }
+
+    const nueva: LetraRosco = {
+      letra,
+      tipo,
+      pista: pista.trim(),
+      respuesta: respuesta.trim(),
+      estado: 'pendiente',
+    }
+
+    let mensaje = `Consigna propia guardada en la letra ${letra}.`
+
+    if (guardarEnBanco) {
+      setGuardandoCustom(true)
+      try {
+        const banco = await cargarBanco()
+        const entrada = crearEntrada(
+          { letra, tipo, pista, respuesta },
+          crypto.randomUUID()
+        )
+        const { duplicadas } = fusionarEntradas(banco, [entrada])
+
+        if (duplicadas > 0) {
+          mensaje += ' Ya estaba en el banco, no se duplicó.'
+        } else if (await guardarEntrada(entrada)) {
+          mensaje += ' También se agregó al banco.'
+        } else {
+          mensaje += ' No se pudo agregar al banco en este dispositivo.'
+        }
+      } finally {
+        setGuardandoCustom(false)
+      }
+    }
+
+    setRoscos(
+      roscos.map((rosco, indice) =>
+        indice === jugador
+          ? rosco.map((item) => (item.letra === letra ? nueva : item))
+          : rosco
+      )
+    )
+    setCustom((actuales) => new Set(actuales).add(claveCustom(jugador, letra)))
+    setEdicion(null)
+    setAvisoCustom(mensaje)
   }
 
   function cambiarNombre(indice: number, valor: string) {
@@ -172,6 +327,7 @@ export default function Preparacion({
     setSorteando(true)
     setErrorSorteo(null)
     setRoscos(null)
+    limpiarCustom()
 
     try {
       const banco = await cargarBanco()
@@ -189,6 +345,7 @@ export default function Preparacion({
       }
 
       setRoscos(resultado.roscos)
+      setOriginales(resultado.roscos.map((rosco) => rosco.map((item) => ({ ...item }))))
       setIndicePreview(0)
     } finally {
       setSorteando(false)
@@ -509,7 +666,10 @@ export default function Preparacion({
                     <button
                       key={indice}
                       type="button"
-                      onClick={() => setIndicePreview(indice)}
+                      onClick={() => {
+                        setIndicePreview(indice)
+                        setEdicion(null)
+                      }}
                       style={{
                         minHeight: 40,
                         padding: '0 12px',
@@ -535,53 +695,146 @@ export default function Preparacion({
                 })}
               </div>
 
-              <div
-                style={{
-                  maxHeight: 320,
-                  overflowY: 'auto',
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
-                  borderRadius: 10,
-                }}
-              >
-                {roscoActivo.map((letra) => (
+              {avisoCustom && !edicion && (
+                <p
+                  role="status"
+                  style={{ margin: 0, color: '#8fd19e', fontSize: 14 }}
+                >
+                  {avisoCustom}
+                </p>
+              )}
+
+              {edicion && edicion.jugador === indiceActivo ? (
+                <FormularioConsigna
+                  edicion={edicion}
+                  nombreJugador={
+                    nombres[edicion.jugador]?.trim() ||
+                    `Jugador ${edicion.jugador + 1}`
+                  }
+                  esCustom={custom.has(claveCustom(edicion.jugador, edicion.letra))}
+                  guardando={guardandoCustom}
+                  onCambiar={setEdicion}
+                  onGuardar={() => {
+                    void guardarConsigna()
+                  }}
+                  onRestaurar={() =>
+                    restaurarOriginal(edicion.jugador, edicion.letra)
+                  }
+                  onCancelar={() => setEdicion(null)}
+                />
+              ) : (
+                <>
+                  <p style={{ margin: 0, color: '#c7c7cc', fontSize: 14 }}>
+                    Tocá ✎ para reemplazar una consigna por una propia.
+                  </p>
                   <div
-                    key={letra.letra}
                     style={{
-                      display: 'flex',
-                      gap: 10,
-                      padding: '8px 12px',
-                      borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-                      fontSize: 14,
-                      lineHeight: 1.35,
+                      maxHeight: 320,
+                      overflowY: 'auto',
+                      border: '1px solid rgba(255, 255, 255, 0.12)',
+                      borderRadius: 10,
                     }}
                   >
-                    <span
-                      style={{
-                        minWidth: 22,
-                        fontWeight: 800,
-                        color: '#8ab4f8',
-                      }}
-                    >
-                      {letra.letra}
-                    </span>
-                    <span style={{ flex: 1, minWidth: 0 }}>
-                      <span style={{ color: '#c7c7cc' }}>
-                        {textoTipo(letra.tipo)}:
-                      </span>{' '}
-                      {letra.pista}
-                    </span>
-                    <span
-                      style={{
-                        fontWeight: 700,
-                        textAlign: 'right',
-                        overflowWrap: 'anywhere',
-                      }}
-                    >
-                      {letra.respuesta}
-                    </span>
+                    {roscoActivo.map((letra) => {
+                      const esCustom = custom.has(
+                        claveCustom(indiceActivo, letra.letra)
+                      )
+                      return (
+                        <div
+                          key={letra.letra}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 10,
+                            padding: '6px 8px 6px 12px',
+                            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                            borderLeft: esCustom
+                              ? '4px solid #ff9f0a'
+                              : '4px solid transparent',
+                            background: esCustom
+                              ? 'rgba(255, 159, 10, 0.1)'
+                              : 'transparent',
+                            fontSize: 14,
+                            lineHeight: 1.35,
+                          }}
+                        >
+                          <span
+                            style={{
+                              minWidth: 22,
+                              fontWeight: 800,
+                              color: '#8ab4f8',
+                            }}
+                          >
+                            {letra.letra}
+                          </span>
+                          <span style={{ flex: 1, minWidth: 0 }}>
+                            {esCustom && (
+                              <span
+                                style={{
+                                  marginRight: 6,
+                                  padding: '1px 6px',
+                                  borderRadius: 6,
+                                  background: '#ff9f0a',
+                                  color: '#111',
+                                  fontSize: 12,
+                                  fontWeight: 800,
+                                }}
+                              >
+                                PROPIA
+                              </span>
+                            )}
+                            <span style={{ color: '#c7c7cc' }}>
+                              {textoTipo(letra.tipo)}:
+                            </span>{' '}
+                            {letra.pista}
+                          </span>
+                          <span
+                            style={{
+                              fontWeight: 700,
+                              textAlign: 'right',
+                              overflowWrap: 'anywhere',
+                            }}
+                          >
+                            {letra.respuesta}
+                          </span>
+                          {esCustom && (
+                            <button
+                              type="button"
+                              aria-label={`Restaurar la consigna original de la letra ${letra.letra}`}
+                              onClick={() =>
+                                restaurarOriginal(indiceActivo, letra.letra)
+                              }
+                              style={{
+                                ...ESTILO_BOTON_SECUNDARIO,
+                                minHeight: 40,
+                                minWidth: 40,
+                                padding: 0,
+                                fontSize: 17,
+                              }}
+                            >
+                              ↺
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            aria-label={`Cambiar la consigna de la letra ${letra.letra}`}
+                            onClick={() => abrirEdicion(indiceActivo, letra)}
+                            style={{
+                              ...ESTILO_BOTON_SECUNDARIO,
+                              minHeight: 40,
+                              minWidth: 40,
+                              padding: 0,
+                              fontSize: 17,
+                            }}
+                          >
+                            ✎
+                          </button>
+                        </div>
+                      )
+                    })}
                   </div>
-                ))}
-              </div>
+                </>
+              )}
             </div>
           )}
         </section>
@@ -620,5 +873,153 @@ export default function Preparacion({
         </BotonFlotante>
       </footer>
     </div>
+  )
+}
+
+function FormularioConsigna({
+  edicion,
+  nombreJugador,
+  esCustom,
+  guardando,
+  onCambiar,
+  onGuardar,
+  onRestaurar,
+  onCancelar,
+}: {
+  edicion: EdicionConsigna
+  nombreJugador: string
+  esCustom: boolean
+  guardando: boolean
+  onCambiar: (edicion: EdicionConsigna) => void
+  onGuardar: () => void
+  onRestaurar: () => void
+  onCancelar: () => void
+}) {
+  const { letra } = edicion
+
+  function cambiar(parcial: Partial<EdicionConsigna>) {
+    onCambiar({ ...edicion, ...parcial, error: null })
+  }
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault()
+        onGuardar()
+      }}
+      style={{
+        display: 'grid',
+        gap: 10,
+        padding: 12,
+        border: '1px solid rgba(255, 159, 10, 0.6)',
+        borderRadius: 10,
+      }}
+    >
+      <h3 style={{ margin: 0, fontSize: 16 }}>
+        Consigna propia: letra {letra} de {nombreJugador}
+      </h3>
+
+      <div>
+        <span style={ESTILO_ETIQUETA}>Tipo</span>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button
+            type="button"
+            aria-pressed={edicion.tipo === 'empieza'}
+            onClick={() => cambiar({ tipo: 'empieza' })}
+            style={estiloTipo(edicion.tipo === 'empieza')}
+          >
+            Empieza con {letra}
+          </button>
+          <button
+            type="button"
+            aria-pressed={edicion.tipo === 'contiene'}
+            onClick={() => cambiar({ tipo: 'contiene' })}
+            style={estiloTipo(edicion.tipo === 'contiene')}
+          >
+            Contiene la {letra}
+          </button>
+        </div>
+      </div>
+
+      <label>
+        <span style={ESTILO_ETIQUETA}>Pista</span>
+        <textarea
+          value={edicion.pista}
+          onChange={(event) => cambiar({ pista: event.target.value })}
+          rows={2}
+          autoComplete="off"
+          style={{ ...ESTILO_CAMPO, resize: 'vertical' }}
+        />
+      </label>
+
+      <label>
+        <span style={ESTILO_ETIQUETA}>Respuesta</span>
+        <input
+          type="text"
+          value={edicion.respuesta}
+          onChange={(event) => cambiar({ respuesta: event.target.value })}
+          autoComplete="off"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          style={ESTILO_CAMPO}
+        />
+      </label>
+
+      <label
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 10,
+          minHeight: 44,
+          fontSize: 15,
+        }}
+      >
+        <input
+          type="checkbox"
+          checked={edicion.guardarEnBanco}
+          onChange={(event) =>
+            cambiar({ guardarEnBanco: event.target.checked })
+          }
+          style={{ width: 22, height: 22 }}
+        />
+        Guardar también en el banco
+      </label>
+
+      {edicion.error && (
+        <p
+          role="alert"
+          style={{ margin: 0, color: '#ff6961', fontSize: 15, lineHeight: 1.35 }}
+        >
+          {edicion.error}
+        </p>
+      )}
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <button
+          type="submit"
+          disabled={guardando}
+          style={{ ...ESTILO_BOTON, flex: '1 1 120px' }}
+        >
+          {guardando ? 'Guardando…' : 'Guardar'}
+        </button>
+        <button
+          type="button"
+          onClick={onCancelar}
+          style={{ ...ESTILO_BOTON_SECUNDARIO, flex: '1 1 120px' }}
+        >
+          Cancelar
+        </button>
+        {esCustom && (
+          <button
+            type="button"
+            onClick={onRestaurar}
+            style={{ ...ESTILO_BOTON_PELIGRO, flex: '1 1 100%' }}
+          >
+            Restaurar original
+          </button>
+        )}
+      </div>
+    </form>
   )
 }
