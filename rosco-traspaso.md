@@ -51,7 +51,7 @@ Hecho y probado en iPhone:
 - Etapa 0 y Etapa 1 probadas en iPhone por el usuario (2026-12-07): todo bien.
 - Etapa 2, tanda 1 (código): diálogo propio en lugar de `window.confirm`, textos largos ajustados en el canvas y respaldo por trozos de la grabación en IndexedDB.
 
-Pendiente de prueba del usuario: Etapa 2, tandas 1 y 2.
+Pendiente de prueba del usuario: Etapa 2 (retomar y consumo) y Etapa 3 (PWA).
 
 ---
 
@@ -92,9 +92,9 @@ Después de sortear, en la vista previa de `Preparacion.tsx`, el usuario puede e
 
 ### Etapa 3: PWA y offline (mediana)
 
-- [ ] `manifest` con `orientation: landscape`, íconos, nombre y `display: standalone`.
-- [ ] Service worker escrito a mano (sin dependencias) para cachear la app y los sonidos y que abra sin red. Probar en modo avión.
-- [ ] Documentar cómo instalar en el iPhone ("Agregar a pantalla de inicio"). Una PWA instalada es la excepción al borrado de datos de Safari tras ~7 días sin abrir el sitio.
+- [x] `manifest` con `orientation: landscape`, íconos, nombre y `display: standalone`. Hecho: `app/manifest.ts`, íconos en `public/icon-*.png` (generados con un script, rosco con una R) y `app/apple-icon.png`; `appleWebApp` y `themeColor` en `layout.tsx`. iOS ignora `orientation` del manifest.
+- [x] Service worker escrito a mano (sin dependencias) para cachear la app y los sonidos y que abra sin red. Hecho: `public/sw.js` (cache `rosco-v1-app`): página con red primero y 3 s de límite, `/_next/static` con caché primero, sonidos/íconos/manifest con caché primero y actualización. `componentes/RegistroServiceWorker.tsx` lo registra solo en producción y a los 4 s le pasa los archivos ya cargados. Cuidado: una respuesta 404 sin leer el cuerpo dejaba trabada la instalación; se cancela el cuerpo. Los archivos viejos de `/_next/static` se acumulan hasta cambiar `VERSION`. Probado offline en Chromium; falta modo avión en iPhone.
+- [x] Documentar cómo instalar en el iPhone: `README.md`. Una PWA instalada es la excepción al borrado de datos de Safari tras ~7 días sin abrir el sitio.
 - [ ] Verificar que cámara, grabación, audio y Wake Lock siguen funcionando en modo instalado.
 
 ### Etapa 4: pulido de uso (varias tareas chicas)
