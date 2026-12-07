@@ -545,7 +545,13 @@ export function useGrabacion({
 
   function reanudarGrabacionPorTurno() {
     const recorder = recorderRef.current
-    if (!recorder || recorder.state !== 'paused') return
+    // Partida retomada: no hay grabación pausada, así que empieza un video nuevo.
+    if (!recorder) {
+      void pedirWakeLock()
+      void empezarGrabacion()
+      return
+    }
+    if (recorder.state !== 'paused') return
 
     try {
       recorder.resume()
@@ -748,7 +754,7 @@ export function useGrabacion({
           duracion,
         })
         setAvisoRecuperada(
-          `Recuperamos una grabación que se cortó (${formatearFecha(cortada.creadoEn)}). Puede faltarle el final.`
+          `Recuperamos una grabación que se cortó (${formatearFecha(cortada.creadoEn)}). Puede faltarle el final. Guardalo antes de seguir: después vas a poder retomar la partida.`
         )
         setEstadoGrabacion('revisando')
         setEstadoRespaldo('guardando')

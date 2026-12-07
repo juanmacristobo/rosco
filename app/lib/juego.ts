@@ -50,6 +50,7 @@ export type AccionJuego =
   | { tipo: 'TICK'; ahora: number }
   | { tipo: 'SIGUIENTE_TURNO'; ahora: number }
   | { tipo: 'CONFIGURAR'; jugadores: Jugador[] }
+  | { tipo: 'RETOMAR'; juego: Juego }
   | { tipo: 'REINICIAR' }
 
 export type FilaResultado = {
@@ -243,7 +244,36 @@ function avanzarFaseAutomatica(juego: Juego, ahora: number): Juego {
   return juego
 }
 
+// Prepara una partida guardada para seguirla: queda esperando el turno de
+// quien estaba jugando (o del siguiente, si ese ya terminó). Los tiempos de
+// performance.now() de la sesión anterior no sirven, así que se borran.
+export function prepararRetomar(guardado: Juego): Juego | null {
+  if (guardado.fase === 'listo' || guardado.fase === 'fin') return null
+
+  let turno = guardado.fase === 'cola' ? guardado.proximoTurno : guardado.turno
+  if (turno === null) return null
+
+  if (guardado.jugadores[turno]?.terminado !== false) {
+    turno = buscarProximoTurno(guardado.jugadores, turno)
+    if (turno === null) return null
+  }
+
+  return {
+    ...guardado,
+    fase: 'esperandoTurno',
+    turno,
+    proximoTurno: null,
+    ultimoTs: null,
+    finFaseTs: null,
+  }
+}
+
 export function reducirJuego(juego: Juego, accion: AccionJuego): Juego {
+  if (accion.tipo === 'RETOMAR') {
+    if (juego.fase !== 'listo') return juego
+    return prepararRetomar(accion.juego) ?? juego
+  }
+
   if (accion.tipo === 'CONFIGURAR') {
     if (juego.fase !== 'listo') return juego
     return crearJuego(

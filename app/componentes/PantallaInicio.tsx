@@ -11,14 +11,28 @@ export function PantallaInicio({
   onEmpezar,
   onAbrirBanco,
   onAbrirPreparacion,
+  onRetomar,
 }: {
   iniciando: boolean
   onEmpezar: () => void
   onAbrirBanco: () => void
   onAbrirPreparacion: () => void
+  // Solo si quedó una partida a medias.
+  onRetomar?: () => void
 }) {
   return (
     <div style={ESTILO_PANTALLA_INICIO}>
+      {onRetomar && (
+        <BotonFlotante
+          variante="nativo"
+          onClick={onRetomar}
+          disabled={iniciando}
+          estilo={{ background: '#ff9f0a', color: '#111' }}
+        >
+          Retomar partida
+        </BotonFlotante>
+      )}
+
       <BotonFlotante
         variante="nativo"
         tamano={TAMANO_EMPEZAR}

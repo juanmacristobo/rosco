@@ -6,12 +6,24 @@ import { SEGUNDOS_ALERTA_FINAL } from '../lib/config'
 import { crearJugadoresDemo } from '../lib/datosDemo'
 import {
   crearJuego,
+  prepararRetomar,
   reducirJuego,
   type AccionJuego,
   type FaseJuego,
   type Juego,
 } from '../lib/juego'
+import {
+  borrarPartida,
+  cargarPartida,
+  guardarPartida,
+} from '../lib/partidaGuardada'
 import type { NombreSonido, Sonidos } from '../lib/sonidos'
+
+const INTERVALO_GUARDADO_MS = 1000
+
+function enCurso(juego: Juego): boolean {
+  return juego.fase !== 'listo' && juego.fase !== 'fin'
+}
 
 export type GrabacionParaJuego = {
   pedirWakeLock: () => Promise<void>
@@ -55,10 +67,16 @@ export function useJuego({
   const ultimoNumeroCuentaRef = useRef<number | null>(null)
   const ultimoSegundoAvisoRef = useRef<number | null>(null)
   const respuestaOperadorRef = useRef<string | null>(null)
+  const ultimoGuardadoRef = useRef(0)
 
   const [faseJuego, setFaseJuego] = useState<FaseJuego>('listo')
   const [turnoJuego, setTurnoJuego] = useState(0)
   const [respuestaOperador, setRespuestaOperador] = useState<string | null>(null)
+  // Partida que quedó a medias en una sesión anterior (Safari se cerró).
+  const [partidaPendiente, setPartidaPendiente] = useState<Juego | null>(() => {
+    const guardada = cargarPartida()
+    return guardada && prepararRetomar(guardada) ? guardada : null
+  })
 
   function manejarTransicion(anterior: Juego, siguiente: Juego) {
     if (anterior.fase === siguiente.fase) return
@@ -100,7 +118,8 @@ export function useJuego({
     if (
       !sonidos ||
       accion.tipo === 'REINICIAR' ||
-      accion.tipo === 'CONFIGURAR'
+      accion.tipo === 'CONFIGURAR' ||
+      accion.tipo === 'RETOMAR'
     )
       return
 
@@ -198,8 +217,42 @@ export function useJuego({
       setRespuestaOperador(respuesta)
     }
 
+    persistir(anterior, siguiente, accion)
     manejarTransicion(anterior, siguiente)
     reproducirEfectosSonido(anterior, siguiente, accion)
+  }
+
+  function persistir(anterior: Juego, siguiente: Juego, accion: AccionJuego) {
+    if (anterior.fase === 'listo' && siguiente.fase !== 'listo') {
+      // Empezó una partida (nueva o retomada): la pendiente ya no se ofrece.
+      setPartidaPendiente(null)
+    }
+
+    if (!enCurso(siguiente)) {
+      // Terminó o se reinició en plena partida: no queda nada para retomar.
+      if (enCurso(anterior)) borrarPartida()
+      return
+    }
+
+    if (accion.tipo === 'TICK') {
+      const cambioFase = anterior.fase !== siguiente.fase
+      if (!cambioFase && accion.ahora - ultimoGuardadoRef.current < INTERVALO_GUARDADO_MS) {
+        return
+      }
+      ultimoGuardadoRef.current = accion.ahora
+    }
+
+    guardarPartida(siguiente)
+  }
+
+  function retomarPartida() {
+    if (!partidaPendiente) return
+    dispatch({ tipo: 'RETOMAR', juego: partidaPendiente })
+  }
+
+  function descartarPartidaPendiente() {
+    borrarPartida()
+    setPartidaPendiente(null)
   }
 
   useEffect(() => {
@@ -216,5 +269,8 @@ export function useJuego({
     sonidosRef,
     ultimoNumeroCuentaRef,
     ultimoSegundoAvisoRef,
+    partidaPendiente,
+    retomarPartida,
+    descartarPartidaPendiente,
   }
 }

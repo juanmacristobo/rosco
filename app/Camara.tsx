@@ -79,6 +79,8 @@ export default function Camara() {
     sonidosRef,
     ultimoNumeroCuentaRef,
     ultimoSegundoAvisoRef,
+    partidaPendiente,
+    retomarPartida,
   } = useJuego({ grabacionRef })
 
   const {
@@ -221,6 +223,14 @@ export default function Camara() {
           onEmpezar={empezar}
           onAbrirBanco={() => setMostrarBanco(true)}
           onAbrirPreparacion={() => setMostrarPreparacion(true)}
+          onRetomar={
+            partidaPendiente
+              ? () => {
+                  retomarPartida()
+                  void empezar()
+                }
+              : undefined
+          }
         />
       )}
 
@@ -236,6 +246,15 @@ export default function Camara() {
 
       {activa && faseJuego === 'listo' && estadoGrabacion === 'inactivo' && (
         <div style={ESTILO_BOTONES_JUEGO_COLUMNA}>
+          {partidaPendiente && (
+            <BotonFlotante
+              variante="banco"
+              onClick={retomarPartida}
+              estilo={{ background: '#ff9f0a', color: '#111' }}
+            >
+              Retomar partida
+            </BotonFlotante>
+          )}
           <BotonFlotante
             variante="banco"
             onClick={() => setMostrarPreparacion(true)}
