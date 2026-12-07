@@ -2,6 +2,7 @@ import {
   GANANCIA_SONIDOS_GRABACION,
   GANANCIA_SONIDOS_PARLANTE,
 } from './config'
+import { cargarPreferencias, type ModoEfectos } from './preferencias'
 
 export const NOMBRES_SONIDOS = [
   'acierto',
@@ -18,6 +19,8 @@ export type OrigenSonido = 'archivo' | 'sintetico'
 
 export type Sonidos = {
   reproducir: (nombre: NombreSonido) => void
+  // Dónde suenan los efectos: parlante y video, solo video o en ningún lado.
+  ajustarModo: (modo: ModoEfectos) => void
   cargados: Record<NombreSonido, OrigenSonido>
 }
 
@@ -136,6 +139,15 @@ export function crearSonidos(
 
   const destinos = [gananciaGrabacion, gananciaParlante]
 
+  function ajustarModo(modo: ModoEfectos) {
+    gananciaParlante.gain.value =
+      modo === 'parlanteYVideo' ? GANANCIA_SONIDOS_PARLANTE : 0
+    gananciaGrabacion.gain.value =
+      modo === 'apagados' ? 0 : GANANCIA_SONIDOS_GRABACION
+  }
+
+  ajustarModo(cargarPreferencias().efectos)
+
   for (const nombre of NOMBRES_SONIDOS) {
     void (async () => {
       try {
@@ -185,5 +197,5 @@ export function crearSonidos(
     }
   }
 
-  return { reproducir, cargados }
+  return { reproducir, ajustarModo, cargados }
 }

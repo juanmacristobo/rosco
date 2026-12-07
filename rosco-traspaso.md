@@ -51,7 +51,7 @@ Hecho y probado en iPhone:
 - Etapa 0 y Etapa 1 probadas en iPhone por el usuario (2026-12-07): todo bien.
 - Etapa 2, tanda 1 (código): diálogo propio en lugar de `window.confirm`, textos largos ajustados en el canvas y respaldo por trozos de la grabación en IndexedDB.
 
-Pendiente de prueba del usuario: Etapa 2 (retomar y consumo) y Etapa 3 (PWA).
+Etapa 3 (PWA) probada en iPhone: OK. Pendiente de prueba del usuario: Etapa 4.
 
 ---
 
@@ -99,9 +99,9 @@ Después de sortear, en la vista previa de `Preparacion.tsx`, el usuario puede e
 
 ### Etapa 4: pulido de uso (varias tareas chicas)
 
-- [ ] Botón de silencio de efectos y ajuste fino de `GANANCIA_SONIDOS_PARLANTE` y `GANANCIA_SONIDOS_GRABACION` contra las voces.
-- [ ] `speechSynthesis` para anunciar el turno en voz alta en vivo (esa voz no se puede mezclar en la grabación).
-- [ ] Priorizar entradas del banco que no salieron en partidas anteriores (opcional del plan original).
+- [x] Botón de efectos (abajo a la izquierda, con la cámara abierta): parlante y video / solo video / apagados. `lib/preferencias.ts` (`rosco-preferencias`) y `Sonidos.ajustarModo`. Falta: ajuste fino de `GANANCIA_SONIDOS_PARLANTE` y `GANANCIA_SONIDOS_GRABACION` según lo que el usuario escuche.
+- [x] Botón "Voz": `lib/voz.ts` anuncia "Turno de X" con `speechSynthesis` al iniciar, al pasar a esperar turno y al retomar. Solo en vivo. Desactivada por defecto; al activarla dice "Voz activada" dentro del toque (iOS lo exige).
+- [x] Priorizar entradas que menos salieron: `lib/usoBanco.ts` (`rosco-usos`, clave letra + respuesta normalizada) suma usos al iniciar cada partida; `sortearRoscos` ordena (estable) por usos después de mezclar.
 - [ ] Ajustes del aspecto de las letras tocando el objeto `TEMA` en `dibujo.ts`.
 - [ ] Migración a Tailwind: opcional, solo si el usuario la pide, en un paso aparte y probado en iPhone.
 

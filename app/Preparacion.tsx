@@ -23,6 +23,7 @@ import {
 } from './lib/config'
 import type { Jugador, LetraRosco, TipoPista } from './lib/juego'
 import { mezclar, sortearRoscos, type LetraFaltante } from './lib/sorteo'
+import { cargarUsos } from './lib/usoBanco'
 
 const ESTILO_BOTON: CSSProperties = {
   minHeight: 48,
@@ -337,7 +338,12 @@ export default function Preparacion({
         return
       }
 
-      const resultado = sortearRoscos(banco, nombres.length)
+      const resultado = sortearRoscos(
+        banco,
+        nombres.length,
+        Math.random,
+        cargarUsos()
+      )
 
       if (!resultado.ok) {
         setErrorSorteo({ tipo: 'faltantes', faltantes: resultado.faltantes })

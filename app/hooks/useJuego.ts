@@ -19,7 +19,17 @@ import {
 } from '../lib/partidaGuardada'
 import type { NombreSonido, Sonidos } from '../lib/sonidos'
 
+import { cargarPreferencias } from '../lib/preferencias'
+import { registrarUsos } from '../lib/usoBanco'
+import { anunciar } from '../lib/voz'
+
 const INTERVALO_GUARDADO_MS = 1000
+
+function anunciarTurno(juego: Juego) {
+  if (!cargarPreferencias().voz) return
+  const nombre = juego.jugadores[juego.turno]?.nombre
+  if (nombre) anunciar(`Turno de ${nombre}`)
+}
 
 function enCurso(juego: Juego): boolean {
   return juego.fase !== 'listo' && juego.fase !== 'fin'
@@ -82,13 +92,22 @@ export function useJuego({
     if (anterior.fase === siguiente.fase) return
 
     if (anterior.fase === 'listo' && siguiente.fase === 'cuentaRegresiva') {
+      registrarUsos(siguiente.jugadores.map((jugador) => jugador.rosco))
+      anunciarTurno(siguiente)
       void grabacionRef.current?.pedirWakeLock()
       void grabacionRef.current?.empezarGrabacion()
       return
     }
 
     if (anterior.fase === 'cola' && siguiente.fase === 'esperandoTurno') {
+      anunciarTurno(siguiente)
       grabacionRef.current?.pausarGrabacionPorTurno()
+      return
+    }
+
+    if (anterior.fase === 'listo' && siguiente.fase === 'esperandoTurno') {
+      // Partida retomada.
+      anunciarTurno(siguiente)
       return
     }
 

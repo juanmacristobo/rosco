@@ -34,6 +34,13 @@ import { useJuego, type GrabacionParaJuego } from './hooks/useJuego'
 import { useOrientacion } from './hooks/useOrientacion'
 import { useRenderLoop } from './hooks/useRenderLoop'
 import { CANVAS_ALTO, CANVAS_ANCHO } from './lib/config'
+import {
+  cargarPreferencias,
+  guardarPreferencias,
+  siguienteModoEfectos,
+  type Preferencias,
+} from './lib/preferencias'
+import { anunciar } from './lib/voz'
 
 export default function Camara() {
   const desmontadoRef = useRef(false)
@@ -48,6 +55,7 @@ export default function Camara() {
   const [mostrarBanco, setMostrarBanco] = useState(false)
   const [mostrarPreparacion, setMostrarPreparacion] = useState(false)
   const [confirmandoDescarte, setConfirmandoDescarte] = useState(false)
+  const [preferencias, setPreferencias] = useState<Preferencias>(cargarPreferencias)
 
   const debug = useDebug()
 
@@ -242,6 +250,22 @@ export default function Camara() {
           grabando={estadoGrabacion === 'grabando'}
           onCambiarCamara={cambiarCamara}
           onDetener={detenerYReiniciar}
+          modoEfectos={preferencias.efectos}
+          voz={preferencias.voz}
+          onCambiarEfectos={() => {
+            const efectos = siguienteModoEfectos(preferencias.efectos)
+            const nuevas = { ...preferencias, efectos }
+            guardarPreferencias(nuevas)
+            setPreferencias(nuevas)
+            sonidosRef.current?.ajustarModo(efectos)
+          }}
+          onCambiarVoz={() => {
+            const nuevas = { ...preferencias, voz: !preferencias.voz }
+            guardarPreferencias(nuevas)
+            setPreferencias(nuevas)
+            // Se dice algo dentro del toque: iOS habilita la voz recién ahí.
+            if (nuevas.voz) anunciar('Voz activada')
+          }}
         />
       )}
 

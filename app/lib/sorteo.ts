@@ -1,6 +1,7 @@
 import type { EntradaBanco } from './banco'
 import { ALFABETO } from './config'
 import type { LetraRosco } from './juego'
+import { claveUso, type UsosBanco } from './usoBanco'
 
 export type LetraFaltante = {
   letra: string
@@ -52,7 +53,10 @@ function entradasUnicasPorLetra(
 export function sortearRoscos(
   banco: readonly EntradaBanco[],
   cantidadJugadores: number,
-  aleatorio: () => number = Math.random
+  aleatorio: () => number = Math.random,
+  // Si se pasa, primero salen las consignas que menos se usaron; entre las
+  // que tienen la misma cantidad de usos el orden sigue siendo al azar.
+  usos: UsosBanco = {}
 ): ResultadoSorteo {
   const cantidad = Math.max(0, Math.floor(cantidadJugadores))
   const roscos: LetraRosco[][] = Array.from({ length: cantidad }, () => [])
@@ -66,7 +70,12 @@ export function sortearRoscos(
       continue
     }
 
-    const mezcladas = mezclar(unicas, aleatorio)
+    const usosDe = (entrada: EntradaBanco) =>
+      usos[claveUso(entrada.letra, entrada.respuesta)] ?? 0
+    // sort es estable: mantiene el azar de mezclar entre los empates.
+    const mezcladas = mezclar(unicas, aleatorio).sort(
+      (a, b) => usosDe(a) - usosDe(b)
+    )
 
     for (let jugador = 0; jugador < cantidad; jugador += 1) {
       const entrada = mezcladas[jugador]
