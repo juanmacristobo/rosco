@@ -276,7 +276,15 @@ export default function Camara() {
                 }
               : undefined
           }
-          nombresRapida={configRapida?.nombres}
+          detalleRapida={
+            configRapida
+              ? `${configRapida.nombres.join(', ')} · ${
+                  configRapida.categorias.length > 0
+                    ? configRapida.categorias.join(', ')
+                    : 'todas las categorías'
+                }`
+              : undefined
+          }
           aviso={avisoRapida}
           onRetomar={
             partidaPendiente

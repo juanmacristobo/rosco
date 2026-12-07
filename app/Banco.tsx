@@ -16,14 +16,20 @@ import {
   reemplazarBanco,
 } from './lib/almacenamiento'
 import {
+  categoriasDe,
   claveDuplicado,
   crearEntrada,
   fusionarEntradas,
+  listarCategorias,
+  normalizar,
   validarEntrada,
   type EntradaBanco,
+  type EntradaNueva,
 } from './lib/banco'
 import { DialogoConfirmacion } from './componentes/DialogoConfirmacion'
 import { SeccionNube } from './componentes/SeccionNube'
+import { SelectorCategorias } from './componentes/SelectorCategorias'
+import bancoPersonalizado from '../data/banco-personalizado.json'
 import { leerSesion, marcarBorrada, sincronizar } from './lib/nube'
 import { exportarBanco, importarArchivosBanco } from './lib/bancoArchivos'
 import { ALFABETO } from './lib/config'
@@ -37,6 +43,7 @@ type Formulario = {
   tipo: TipoPista
   pista: string
   respuesta: string
+  categorias: string[]
 }
 
 type Aviso = {
@@ -133,6 +140,8 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
   const [aBorrar, setABorrar] = useState<EntradaBanco | null>(null)
   const [ocupado, setOcupado] = useState(false)
   const [guardando, setGuardando] = useState(false)
+  // Filtro por categorías: vacío muestra todo.
+  const [filtro, setFiltro] = useState<string[]>([])
   const inputArchivoRef = useRef<HTMLInputElement>(null)
   // Cada jugador necesita una opción distinta por letra para poder sortear.
   const [minimoPorLetra] = useState(() =>
@@ -165,13 +174,30 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
     }
   }, [])
 
-  const conteos = new Map<string, number>()
+  const clavesFiltro = new Set(filtro.map(normalizar))
+  const visibles =
+    clavesFiltro.size === 0
+      ? entradas
+      : entradas.filter((entrada) =>
+          categoriasDe(entrada).some((categoria) => clavesFiltro.has(normalizar(categoria)))
+        )
+  const categorias = listarCategorias(entradas)
+  const conteosCategoria = new Map<string, number>()
   for (const entrada of entradas) {
+    for (const categoria of categoriasDe(entrada)) {
+      const clave = normalizar(categoria)
+      conteosCategoria.set(clave, (conteosCategoria.get(clave) ?? 0) + 1)
+    }
+  }
+  const sinCategoria = entradas.filter((entrada) => categoriasDe(entrada).length === 0).length
+
+  const conteos = new Map<string, number>()
+  for (const entrada of visibles) {
     conteos.set(entrada.letra, (conteos.get(entrada.letra) ?? 0) + 1)
   }
 
   const entradasLetra = letraSeleccionada
-    ? entradas
+    ? visibles
         .filter((entrada) => entrada.letra === letraSeleccionada)
         .sort(
           (a, b) =>
@@ -195,6 +221,7 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
       tipo: 'empieza',
       pista: '',
       respuesta: '',
+      categorias: filtro,
     })
     setErrorFormulario(null)
     setAviso(null)
@@ -207,6 +234,7 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
       tipo: entrada.tipo,
       pista: entrada.pista,
       respuesta: entrada.respuesta,
+      categorias: categoriasDe(entrada),
     })
     setErrorFormulario(null)
     setAviso(null)
@@ -239,6 +267,7 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
         tipo: formulario.tipo,
         pista: formulario.pista,
         respuesta: formulario.respuesta,
+        categorias: formulario.categorias,
       },
       formulario.id ?? crypto.randomUUID()
     )
@@ -339,6 +368,14 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
       )
     }
 
+    if (resultado.actualizadas > 0) {
+      lineas.push(
+        resultado.actualizadas === 1
+          ? '1 entrada que ya estaba sumó categorías.'
+          : `${resultado.actualizadas} entradas que ya estaban sumaron categorías.`
+      )
+    }
+
     if (resultado.invalidas > 0) {
       lineas.push(
         resultado.invalidas === 1
@@ -357,7 +394,7 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
           : 'ok',
       lineas,
     })
-    if (resultado.importadas > 0) subirCambios()
+    if (resultado.importadas > 0 || resultado.actualizadas > 0) subirCambios()
   }
 
   async function cargarEjemplo() {
@@ -365,11 +402,11 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
     setAviso(null)
 
     // El rosco no incluye la Ñ, así que sus entradas de ejemplo no se cargan.
-    const candidatas = BANCO_DEMO.filter((entrada) =>
-      ALFABETO.includes(entrada.letra)
-    ).map((entrada) => crearEntrada(entrada, crypto.randomUUID()))
+    const candidatas = [...BANCO_DEMO, ...(bancoPersonalizado as EntradaNueva[])]
+      .filter((entrada) => ALFABETO.includes(entrada.letra))
+      .map((entrada) => crearEntrada(entrada, crypto.randomUUID()))
 
-    const { entradas: fusionadas, duplicadas } = fusionarEntradas(
+    const { entradas: fusionadas, duplicadas, actualizadas } = fusionarEntradas(
       entradas,
       candidatas
     )
@@ -396,6 +433,14 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
           ]
         : ['El banco de ejemplo ya estaba cargado.']
 
+    if (actualizadas > 0) {
+      lineas.push(
+        actualizadas === 1
+          ? '1 entrada que ya estaba sumó categorías.'
+          : `${actualizadas} entradas que ya estaban sumaron categorías.`
+      )
+    }
+
     if (agregadas > 0 && duplicadas > 0) {
       lineas.push(
         duplicadas === 1
@@ -405,7 +450,7 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
     }
 
     setAviso({ tipo: 'ok', lineas })
-    if (agregadas > 0) subirCambios()
+    if (agregadas > 0 || actualizadas > 0) subirCambios()
   }
 
   return (
@@ -494,6 +539,24 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
               rojo tienen menos de {textoCantidad(minimoPorLetra)}, que es lo
               que hace falta para {minimoPorLetra === 1 ? '1 jugador' : `${minimoPorLetra} jugadores`}.
             </p>
+
+            <div style={{ display: 'grid', gap: 8 }}>
+              <span style={{ ...ESTILO_ETIQUETA, marginBottom: 0 }}>
+                Filtrar por categoría
+                {filtro.length === 0 ? ' (mostrando todas)' : ''}
+              </span>
+              <SelectorCategorias
+                opciones={categorias}
+                elegidas={filtro}
+                onCambiar={setFiltro}
+                conteos={conteosCategoria}
+              />
+              {sinCategoria > 0 && (
+                <span style={{ color: '#8e8e93', fontSize: 13 }}>
+                  {sinCategoria === 1 ? '1 entrada no tiene' : `${sinCategoria} entradas no tienen`} categoría.
+                </span>
+              )}
+            </div>
 
             <div
               style={{
@@ -608,6 +671,7 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
                 formulario={formulario}
                 error={errorFormulario}
                 guardando={guardando}
+                categorias={categorias}
                 onCambiar={setFormulario}
                 onGuardar={guardarFormulario}
                 onCancelar={cerrarFormulario}
@@ -674,6 +738,11 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
                     >
                       {entrada.respuesta}
                     </p>
+                    {categoriasDe(entrada).length > 0 && (
+                      <p style={{ margin: '4px 0 0', color: '#8e8e93', fontSize: 13 }}>
+                        {categoriasDe(entrada).join(' · ')}
+                      </p>
+                    )}
                     <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
                       <button
                         type="button"
@@ -747,6 +816,7 @@ function FormularioBanco({
   formulario,
   error,
   guardando,
+  categorias,
   onCambiar,
   onGuardar,
   onCancelar,
@@ -754,6 +824,7 @@ function FormularioBanco({
   formulario: Formulario
   error: string | null
   guardando: boolean
+  categorias: string[]
   onCambiar: (formulario: Formulario) => void
   onGuardar: (event: FormEvent<HTMLFormElement>) => Promise<void>
   onCancelar: () => void
@@ -827,6 +898,16 @@ function FormularioBanco({
           style={ESTILO_CAMPO}
         />
       </label>
+
+      <div>
+        <span style={ESTILO_ETIQUETA}>Categorías</span>
+        <SelectorCategorias
+          opciones={categorias}
+          elegidas={formulario.categorias}
+          onCambiar={(elegidas) => onCambiar({ ...formulario, categorias: elegidas })}
+          permitirNueva
+        />
+      </div>
 
       {error && (
         <p

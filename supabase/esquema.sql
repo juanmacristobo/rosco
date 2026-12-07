@@ -10,6 +10,7 @@ create table if not exists public.palabras (
   pista text not null check (length(trim(pista)) > 0),
   respuesta text not null check (length(trim(respuesta)) > 0),
   respuesta_norm text not null,
+  categorias text[] not null default '{}',
   owner uuid not null default auth.uid() references auth.users (id) on delete cascade,
   created_at timestamptz not null default now()
 );

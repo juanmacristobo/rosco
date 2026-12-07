@@ -11,7 +11,13 @@
 //   se borró acá queda oculto aunque siga en la nube.
 
 import { cargarBanco, reemplazarBanco } from './almacenamiento'
-import { claveDuplicado, normalizar, type EntradaBanco } from './banco'
+import {
+  categoriasDe,
+  claveDuplicado,
+  limpiarCategorias,
+  normalizar,
+  type EntradaBanco,
+} from './banco'
 import type { TipoPista } from './juego'
 
 const URL_SUPABASE = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
@@ -51,6 +57,7 @@ type FilaNube = {
   pista: string
   respuesta: string
   respuesta_norm: string
+  categorias?: string[] | null
 }
 
 export function nubeConfigurada(): boolean {
@@ -229,6 +236,7 @@ function aFila(entrada: EntradaBanco): FilaNube {
     pista: entrada.pista,
     respuesta: entrada.respuesta,
     respuesta_norm: entrada.respuestaNorm || normalizar(entrada.respuesta),
+    categorias: categoriasDe(entrada),
   }
 }
 
@@ -240,6 +248,7 @@ function aEntrada(fila: FilaNube): EntradaBanco {
     pista: fila.pista,
     respuesta: fila.respuesta,
     respuestaNorm: fila.respuesta_norm || normalizar(fila.respuesta),
+    categorias: limpiarCategorias(fila.categorias),
     sincronizada: true,
   }
 }
@@ -249,7 +258,7 @@ async function bajarNube(token: string | null): Promise<EntradaBanco[]> {
 
   for (let desde = 0; ; desde += TAMANO_PAGINA) {
     const respuesta = await fetch(
-      `${URL_SUPABASE}/rest/v1/palabras?select=id,letra,tipo,pista,respuesta,respuesta_norm&order=id`,
+      `${URL_SUPABASE}/rest/v1/palabras?select=*&order=id`,
       {
         headers: encabezados(token, {
           Range: `${desde}-${desde + TAMANO_PAGINA - 1}`,

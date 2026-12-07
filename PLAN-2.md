@@ -20,12 +20,14 @@ Objetivo: de abrir la app a jugar en unos 5 segundos.
 
 Objetivo: elegir "solo farándula", "solo pop", "mezcla", según el grupo.
 
-- [ ] `EntradaBanco` suma `categorias: string[]` (una entrada puede tener varias). Exportar e importar JSON las incluye; los JSON viejos sin categorías siguen entrando.
-- [ ] Lista inicial de categorías: Farándula, Pop y música, Orgullo LGBTIQ+, Argentina, Cultura general (editable: se pueden crear nuevas escribiendo el nombre).
-- [ ] Etiquetar las 189 entradas de `data/banco-personalizado.json` con esas categorías (propuesta mía, revisable en el Banco).
-- [ ] Banco: chips de categoría al crear o editar, y filtro por categoría en la lista.
-- [ ] Preparar partida: elegir una o varias categorías (o "Todas"). El sorteo usa solo esas; si una letra no alcanza, completa con otras categorías y lo avisa en la vista previa.
-- [ ] Supabase: columna `categorias text[]` en `palabras` (SQL para correr en el SQL Editor, lo corro yo desde tu navegador si me das acceso) y sincronización.
+- [x] `EntradaBanco` suma `categorias: string[]` (una entrada puede tener varias). Exportar e importar JSON las incluye; los JSON viejos sin categorías siguen entrando.
+- [x] Lista inicial de categorías: Farándula, Pop y música, Orgullo LGBTIQ+, Argentina, Cultura general (editable: se pueden crear nuevas escribiendo el nombre).
+- [x] Etiquetar las 189 entradas de `data/banco-personalizado.json` con esas categorías (propuesta mía, revisable en el Banco).
+- [x] Banco: chips de categoría al crear o editar, y filtro por categoría en la lista.
+- [x] Preparar partida: elegir una o varias categorías (o "Todas"). El sorteo usa solo esas; si una letra no alcanza, completa con otras categorías y lo avisa en la vista previa.
+- [x] Supabase: columna `categorias text[]` en `palabras` (`supabase/categorias.sql`, se corre una vez en el SQL Editor) y sincronización.
+
+Notas: "Cargar banco de ejemplo" ahora suma también `data/banco-personalizado.json`; si una entrada ya estaba, le agrega las categorías (lo mismo al importar un JSON). La bajada de la nube usa `select=*` para no romperse si falta la columna; la subida sí la necesita.
 
 ## Etapa 3: modo equipos (mediana)
 

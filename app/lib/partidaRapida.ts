@@ -13,13 +13,13 @@ export type ResultadoPartidaRapida =
 // banco se carga antes) para que la cámara se abra dentro del mismo toque, como
 // pide iOS.
 export function armarPartidaRapida(banco: readonly EntradaBanco[]): ResultadoPartidaRapida {
-  const { nombres, segundos } = cargarConfiguracion()
+  const { nombres, segundos, categorias } = cargarConfiguracion()
 
   if (banco.length === 0) {
     return { ok: false, aviso: 'El banco está vacío. Cargá palabras en el Banco.' }
   }
 
-  const resultado = sortearRoscos(banco, nombres.length, Math.random, cargarUsos())
+  const resultado = sortearRoscos(banco, nombres.length, Math.random, cargarUsos(), categorias)
 
   if (!resultado.ok) {
     const letras = resultado.faltantes.map((falta) => falta.letra).join(', ')

@@ -4,6 +4,7 @@ import {
   TIEMPO_MIN_SEGUNDOS,
   TIEMPO_POR_JUGADOR_MS,
 } from './config'
+import { limpiarCategorias } from './banco'
 
 export const CLAVE_CONFIGURACION = 'rosco-config'
 
@@ -13,6 +14,8 @@ export const JUGADORES_POR_DEFECTO = Math.min(2, MAX_JUGADORES)
 export type ConfiguracionGuardada = {
   nombres: string[]
   segundos: number
+  // Vacío: todas las categorías.
+  categorias: string[]
 }
 
 export function nombrePorDefecto(indice: number): string {
@@ -35,6 +38,7 @@ export function configuracionPorDefecto(): ConfiguracionGuardada {
   return {
     nombres: nombresPorDefecto(JUGADORES_POR_DEFECTO),
     segundos: SEGUNDOS_POR_DEFECTO,
+    categorias: [],
   }
 }
 
@@ -69,6 +73,7 @@ export function cargarConfiguracion(): ConfiguracionGuardada {
     return {
       nombres: nombres.length > 0 ? nombres : porDefecto.nombres,
       segundos,
+      categorias: limpiarCategorias(registro.categorias),
     }
   } catch {
     return porDefecto
@@ -84,6 +89,7 @@ export function guardarConfiguracion(configuracion: ConfiguracionGuardada): void
       JSON.stringify({
         nombres: configuracion.nombres.slice(0, MAX_JUGADORES),
         segundos: limitarSegundos(configuracion.segundos),
+        categorias: limpiarCategorias(configuracion.categorias),
       })
     )
   } catch {

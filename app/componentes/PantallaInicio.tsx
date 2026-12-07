@@ -13,7 +13,7 @@ export function PantallaInicio({
   onAbrirPreparacion,
   onRetomar,
   onPartidaRapida,
-  nombresRapida,
+  detalleRapida,
   aviso,
 }: {
   iniciando: boolean
@@ -24,7 +24,7 @@ export function PantallaInicio({
   onRetomar?: () => void
   // Solo si ya se preparó una partida antes en este dispositivo.
   onPartidaRapida?: () => void
-  nombresRapida?: string[]
+  detalleRapida?: string
   aviso?: string | null
 }) {
   return (
@@ -52,9 +52,9 @@ export function PantallaInicio({
         </BotonFlotante>
       )}
 
-      {onPartidaRapida && nombresRapida && nombresRapida.length > 0 && (
+      {onPartidaRapida && detalleRapida && (
         <p style={{ margin: 0, maxWidth: 420, textAlign: 'center', color: '#c7c7cc', fontSize: 14, lineHeight: 1.4 }}>
-          {nombresRapida.join(', ')}
+          {detalleRapida}
         </p>
       )}
 

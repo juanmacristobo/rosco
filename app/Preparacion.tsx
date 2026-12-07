@@ -1,12 +1,14 @@
 'use client'
 
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 
 import { BotonFlotante } from './componentes/BotonFlotante'
 import { cargarBanco, guardarEntrada } from './lib/almacenamiento'
 import {
+  CATEGORIAS_BASE,
   crearEntrada,
   fusionarEntradas,
+  listarCategorias,
   normalizar,
   validarEntrada,
 } from './lib/banco'
@@ -23,6 +25,7 @@ import {
 } from './lib/config'
 import type { Jugador, LetraRosco, TipoPista } from './lib/juego'
 import { mezclar, sortearRoscos, type LetraFaltante } from './lib/sorteo'
+import { SelectorCategorias } from './componentes/SelectorCategorias'
 import { cargarUsos } from './lib/usoBanco'
 
 const ESTILO_BOTON: CSSProperties = {
@@ -146,6 +149,19 @@ export default function Preparacion({
   const [indicePreview, setIndicePreview] = useState(0)
   const [sorteando, setSorteando] = useState(false)
   const [errorSorteo, setErrorSorteo] = useState<ErrorSorteo | null>(null)
+  const [categorias, setCategorias] = useState<string[]>(configInicial.categorias)
+  const [opcionesCategoria, setOpcionesCategoria] = useState<string[]>(CATEGORIAS_BASE)
+  const [completadas, setCompletadas] = useState<string[]>([])
+
+  useEffect(() => {
+    let cancelado = false
+    void cargarBanco().then((banco) => {
+      if (!cancelado) setOpcionesCategoria(listarCategorias(banco))
+    })
+    return () => {
+      cancelado = true
+    }
+  }, [])
 
   const segundosNumero = Number(segundosTexto)
   const segundosValidos =
@@ -342,7 +358,8 @@ export default function Preparacion({
         banco,
         nombres.length,
         Math.random,
-        cargarUsos()
+        cargarUsos(),
+        categorias
       )
 
       if (!resultado.ok) {
@@ -350,6 +367,7 @@ export default function Preparacion({
         return
       }
 
+      setCompletadas(resultado.completadas)
       setRoscos(resultado.roscos)
       setOriginales(resultado.roscos.map((rosco) => rosco.map((item) => ({ ...item }))))
       setIndicePreview(0)
@@ -364,7 +382,7 @@ export default function Preparacion({
     const nombresLimpios = nombres.map((nombre) => nombre.trim())
     const segundos = limitarSegundos(segundosNumero)
 
-    guardarConfiguracion({ nombres: nombresLimpios, segundos })
+    guardarConfiguracion({ nombres: nombresLimpios, segundos, categorias })
 
     onConfirmar(
       nombresLimpios.map((nombre, indice) => ({
@@ -582,7 +600,34 @@ export default function Preparacion({
         </section>
 
         <section style={ESTILO_TARJETA}>
+          <h2 style={{ margin: '0 0 6px', fontSize: 17 }}>Categorías</h2>
+          <p style={{ margin: '0 0 10px', color: '#c7c7cc', fontSize: 14, lineHeight: 1.4 }}>
+            {categorias.length === 0
+              ? 'Juegan todas. Tocá una o varias para jugar solo con esas.'
+              : 'Se sortea solo de estas. Si una letra no alcanza, se completa con otras.'}
+          </p>
+          <SelectorCategorias
+            opciones={opcionesCategoria}
+            elegidas={categorias}
+            onCambiar={(elegidas) => {
+              setCategorias(elegidas)
+              // Los roscos sorteados ya no corresponden a la elección.
+              setRoscos(null)
+              setCompletadas([])
+              limpiarCustom()
+            }}
+          />
+        </section>
+
+        <section style={ESTILO_TARJETA}>
           <h2 style={{ margin: '0 0 10px', fontSize: 17 }}>Roscos</h2>
+
+          {roscos && completadas.length > 0 && (
+            <p style={{ margin: '0 0 10px', color: '#ff9f0a', fontSize: 14, lineHeight: 1.4 }}>
+              No alcanzó con las categorías elegidas en {completadas.join(', ')}: ahí hay
+              preguntas de otras categorías.
+            </p>
+          )}
 
           {errorSorteo?.tipo === 'vacio' && (
             <p style={ESTILO_AVISO_ERROR}>

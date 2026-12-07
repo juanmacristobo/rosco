@@ -12,6 +12,7 @@ export type ResultadoImportacion = {
   entradas: EntradaBanco[]
   importadas: number
   duplicadas: number
+  actualizadas: number
   invalidas: number
   motivosInvalidos: string[]
   erroresArchivos: string[]
@@ -87,16 +88,22 @@ export async function importarArchivosBanco(
 
       // El id se genera acá porque la importación siempre corre en un evento
       // del cliente, nunca durante el render.
-      candidatas.push(crearEntrada({ letra, tipo, pista, respuesta }, crypto.randomUUID()))
+      candidatas.push(
+        crearEntrada(
+          { letra, tipo, pista, respuesta, categorias: datos.categorias as string[] | undefined },
+          crypto.randomUUID()
+        )
+      )
     })
   }
 
-  const { entradas, duplicadas } = fusionarEntradas(existentes, candidatas)
+  const { entradas, duplicadas, actualizadas } = fusionarEntradas(existentes, candidatas)
 
   return {
     entradas,
     importadas: candidatas.length - duplicadas,
     duplicadas,
+    actualizadas,
     invalidas,
     motivosInvalidos,
     erroresArchivos,
