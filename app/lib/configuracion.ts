@@ -90,3 +90,13 @@ export function guardarConfiguracion(configuracion: ConfiguracionGuardada): void
     // Si no se puede guardar (modo privado o cuota), la partida sigue igual.
   }
 }
+
+// true si ya se preparó al menos una partida en este dispositivo.
+export function hayConfiguracionGuardada(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    return window.localStorage.getItem(CLAVE_CONFIGURACION) !== null
+  } catch {
+    return false
+  }
+}

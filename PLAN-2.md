@@ -10,10 +10,10 @@ Funciones elegidas por el usuario: 1 partida rápida, 3 modo TV, 4 modo equipos,
 
 Objetivo: de abrir la app a jugar en unos 5 segundos.
 
-- [ ] Botón **Partida rápida** en la pantalla de inicio (si ya hay una configuración guardada).
-- [ ] Usa los jugadores y el tiempo de la última vez (`rosco-config`), sortea solo con el banco local y abre la cámara con la partida lista para el botón de iniciar. Sin pasar por la vista previa.
-- [ ] Si el banco no alcanza para sortear, abre Preparar partida con el aviso de las letras que faltan.
-- [ ] En Preparar partida, botón **Mezclar orden** de jugadores (para que no empiece siempre el mismo).
+- [x] Botón **Partida rápida** en la pantalla de inicio (si ya hay una configuración guardada).
+- [x] Usa los jugadores y el tiempo de la última vez (`rosco-config`), sortea solo con el banco local y abre la cámara con la partida lista para el botón de iniciar. Sin pasar por la vista previa.
+- [x] Si el banco no alcanza para sortear, muestra en la pantalla de inicio las letras que faltan.
+- [x] Mezclar orden de jugadores: ya existía en Preparar partida.
 - [ ] Las etapas 2 y 3 suman a lo recordado las categorías y el modo equipos.
 
 ## Etapa 2: categorías (mediana)

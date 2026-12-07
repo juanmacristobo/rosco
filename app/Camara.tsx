@@ -25,6 +25,10 @@ import { EtiquetaDebug } from './componentes/EtiquetaDebug'
 import { EtiquetaGrabacion } from './componentes/EtiquetaGrabacion'
 import { MensajesError } from './componentes/MensajesError'
 import { PantallaInicio } from './componentes/PantallaInicio'
+import { cargarConfiguracion, hayConfiguracionGuardada } from './lib/configuracion'
+import { armarPartidaRapida } from './lib/partidaRapida'
+import { cargarBanco } from './lib/almacenamiento'
+import type { EntradaBanco } from './lib/banco'
 import { PantallaRevision } from './componentes/PantallaRevision'
 import { VideoInvisible } from './componentes/VideoInvisible'
 import { useCamara } from './hooks/useCamara'
@@ -57,13 +61,32 @@ export default function Camara() {
   const [mostrarPreparacion, setMostrarPreparacion] = useState(false)
   const [confirmandoDescarte, setConfirmandoDescarte] = useState(false)
   const [preferencias, setPreferencias] = useState<Preferencias>(cargarPreferencias)
+  const [avisoRapida, setAvisoRapida] = useState<string | null>(null)
+  // Se relee al volver de Preparar partida, que guarda la configuración.
+  const [configRapida, setConfigRapida] = useState(() =>
+    hayConfiguracionGuardada() ? cargarConfiguracion() : null
+  )
 
   const debug = useDebug()
+
+  // Banco local cargado de antemano para la partida rápida. Se recarga al
+  // volver del Banco o de Preparar partida.
+  const bancoRef = useRef<EntradaBanco[]>([])
+  useEffect(() => {
+    if (mostrarBanco || mostrarPreparacion) return
+    void cargarBanco().then((banco) => {
+      bancoRef.current = banco
+    })
+  }, [mostrarBanco, mostrarPreparacion])
 
   // Al abrir la app se trae el banco de la nube (si está configurada). Durante
   // la partida no se usa la red: el juego lee el banco local.
   useEffect(() => {
-    if (nubeConfigurada()) void sincronizar()
+    if (nubeConfigurada()) {
+      void sincronizar().then(() => cargarBanco()).then((banco) => {
+        bancoRef.current = banco
+      })
+    }
   }, [])
 
   const {
@@ -239,6 +262,22 @@ export default function Camara() {
           onEmpezar={empezar}
           onAbrirBanco={() => setMostrarBanco(true)}
           onAbrirPreparacion={() => setMostrarPreparacion(true)}
+          onPartidaRapida={
+            configRapida
+              ? () => {
+                  const resultado = armarPartidaRapida(bancoRef.current)
+                  if (!resultado.ok) {
+                    setAvisoRapida(resultado.aviso)
+                    return
+                  }
+                  setAvisoRapida(null)
+                  dispatch({ tipo: 'CONFIGURAR', jugadores: resultado.jugadores })
+                  void empezar()
+                }
+              : undefined
+          }
+          nombresRapida={configRapida?.nombres}
+          aviso={avisoRapida}
           onRetomar={
             partidaPendiente
               ? () => {
@@ -375,6 +414,8 @@ export default function Camara() {
           onConfirmar={(jugadores) => {
             dispatch({ tipo: 'CONFIGURAR', jugadores })
             setMostrarPreparacion(false)
+            setConfigRapida(cargarConfiguracion())
+            setAvisoRapida(null)
           }}
         />
       )}
