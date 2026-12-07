@@ -20,6 +20,10 @@ export const SEGUNDOS_ALERTA_FINAL = 10
 
 // Grabación
 export const FPS_GRABACION = 30
+// El canvas se dibuja a lo sumo a este ritmo. requestAnimationFrame va a 60 Hz
+// (120 Hz en iPhones con ProMotion): dibujar más seguido que lo que se graba
+// solo calienta el teléfono.
+export const FPS_DIBUJO = FPS_GRABACION
 export const BITRATE_VIDEO = 5_000_000
 export const BITRATE_AUDIO = 128_000
 export const AUDIO_CONSTRAINTS = {

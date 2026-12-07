@@ -368,6 +368,59 @@ function dibujarRosco(
   }
 }
 
+type SpriteTexto = {
+  canvas: HTMLCanvasElement
+  ancho: number
+  alto: number
+  margen: number
+}
+
+// Margen alrededor del texto para que entren el contorno y la sombra.
+const MARGEN_SPRITE_TEXTO = GROSOR_CONTORNO + 24
+const MAX_SPRITES_TEXTO = 300
+
+// El contorno con sombra difuminada es de lo más caro de dibujar en canvas.
+// Cada texto se dibuja una sola vez en un canvas aparte y después se copia.
+const cacheTextos = new Map<string, SpriteTexto>()
+
+function crearSpriteTexto(
+  texto: string,
+  fuente: string,
+  color: string
+): SpriteTexto | null {
+  if (typeof document === 'undefined') return null
+
+  const canvas = document.createElement('canvas')
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return null
+
+  ctx.font = fuente
+  const ancho = Math.ceil(ctx.measureText(texto).width)
+  const tamano = Number(/(\d+)px/.exec(fuente)?.[1] ?? 40)
+  const margen = MARGEN_SPRITE_TEXTO
+  const alto = Math.ceil(tamano * 1.4)
+
+  canvas.width = ancho + margen * 2
+  canvas.height = alto + margen * 2
+
+  ctx.font = fuente
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'middle'
+  ctx.lineJoin = 'round'
+  ctx.miterLimit = 2
+  ctx.shadowColor = COLOR_CONTORNO
+  ctx.shadowBlur = 10
+  ctx.lineWidth = GROSOR_CONTORNO
+  ctx.strokeStyle = COLOR_CONTORNO
+  ctx.strokeText(texto, margen, margen + alto / 2)
+  ctx.shadowBlur = 0
+  ctx.fillStyle = color
+  ctx.fillText(texto, margen, margen + alto / 2)
+
+  return { canvas, ancho, alto, margen }
+}
+
+// Usa la fuente que tenga ctx.font en ese momento, igual que fillText.
 function dibujarTextoConContorno(
   ctx: CanvasRenderingContext2D,
   texto: string,
@@ -376,18 +429,39 @@ function dibujarTextoConContorno(
   alineacion: CanvasTextAlign,
   color: string = COLOR_TEXTO
 ) {
-  ctx.textAlign = alineacion
-  ctx.textBaseline = 'middle'
-  ctx.lineJoin = 'round'
-  ctx.miterLimit = 2
-  ctx.shadowColor = COLOR_CONTORNO
-  ctx.shadowBlur = 10
-  ctx.lineWidth = GROSOR_CONTORNO
-  ctx.strokeStyle = COLOR_CONTORNO
-  ctx.strokeText(texto, x, y)
-  ctx.shadowBlur = 0
-  ctx.fillStyle = color
-  ctx.fillText(texto, x, y)
+  if (!texto) return
+
+  const fuente = ctx.font
+  const clave = `${fuente}|${color}|${texto}`
+  let sprite = cacheTextos.get(clave)
+
+  if (!sprite) {
+    const nuevo = crearSpriteTexto(texto, fuente, color)
+    if (!nuevo) return
+    if (cacheTextos.size >= MAX_SPRITES_TEXTO) cacheTextos.clear()
+    cacheTextos.set(clave, nuevo)
+    sprite = nuevo
+  }
+
+  const desplazamiento =
+    alineacion === 'center'
+      ? sprite.ancho / 2
+      : alineacion === 'right' || alineacion === 'end'
+        ? sprite.ancho
+        : 0
+
+  ctx.drawImage(
+    sprite.canvas,
+    x - desplazamiento - sprite.margen,
+    y - sprite.alto / 2 - sprite.margen
+  )
+}
+
+function formatearReloj(segundos: number) {
+  const total = Math.max(0, Math.floor(segundos))
+  const minutos = Math.floor(total / 60)
+  const resto = total % 60
+  return `${String(minutos).padStart(2, '0')}:${String(resto).padStart(2, '0')}`
 }
 
 type TextoAjustado = { texto: string; fuente: string }
@@ -442,13 +516,6 @@ function ajustarTexto(
 
 function plural(cantidad: number, singular: string, pluralTexto: string) {
   return `${cantidad} ${cantidad === 1 ? singular : pluralTexto}`
-}
-
-function formatearReloj(segundos: number) {
-  const total = Math.max(0, Math.floor(segundos))
-  const minutos = Math.floor(total / 60)
-  const resto = total % 60
-  return `${String(minutos).padStart(2, '0')}:${String(resto).padStart(2, '0')}`
 }
 
 function envolverTexto(ctx: CanvasRenderingContext2D, texto: string, anchoMax: number) {

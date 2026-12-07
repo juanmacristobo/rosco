@@ -146,6 +146,7 @@ export default function Camara() {
 
   const { fpsRef } = useRenderLoop({
     activa,
+    pausado: estadoGrabacion === 'revisando' || mostrarBanco || mostrarPreparacion,
     canvasRef,
     videoRef,
     rafRef,

@@ -2,7 +2,12 @@
 
 import { useEffect, useRef, type RefObject } from 'react'
 
+import { FPS_DIBUJO } from '../lib/config'
 import { dibujarFrame, type DatosDibujo } from '../lib/dibujo'
+
+const INTERVALO_DIBUJO_MS = 1000 / FPS_DIBUJO
+// Margen para no saltear cuadros por diferencias chicas entre los rAF.
+const TOLERANCIA_DIBUJO_MS = 4
 import { resultados, type AccionJuego, type Juego } from '../lib/juego'
 
 function construirDatosDibujo(juego: Juego, ahora: number): DatosDibujo {
@@ -38,6 +43,7 @@ function construirDatosDibujo(juego: Juego, ahora: number): DatosDibujo {
 
 export function useRenderLoop({
   activa,
+  pausado,
   canvasRef,
   videoRef,
   rafRef,
@@ -45,6 +51,9 @@ export function useRenderLoop({
   juegoRef,
 }: {
   activa: boolean
+  // Con una pantalla que tapa todo el canvas (revisión, banco, preparación) no
+  // se dibuja: no se ve ni se graba nada.
+  pausado: boolean
   canvasRef: RefObject<HTMLCanvasElement | null>
   videoRef: RefObject<HTMLVideoElement | null>
   rafRef: RefObject<number | null>
@@ -58,7 +67,7 @@ export function useRenderLoop({
   const inicioFpsRef = useRef(0)
 
   useEffect(() => {
-    if (!activa) return
+    if (!activa || pausado) return
 
     const canvas = canvasRef.current
     const video = videoRef.current
@@ -70,9 +79,19 @@ export function useRenderLoop({
     framesRef.current = 0
     inicioFpsRef.current = performance.now()
     fpsRef.current = 0
+    let ultimoDibujo = -Infinity
 
     const dibujar = () => {
       const ahora = performance.now()
+      rafRef.current = requestAnimationFrame(dibujar)
+
+      if (ahora - ultimoDibujo < INTERVALO_DIBUJO_MS - TOLERANCIA_DIBUJO_MS) return
+      // Se avanza de a intervalos fijos para mantener un ritmo parejo.
+      ultimoDibujo =
+        ahora - ultimoDibujo > INTERVALO_DIBUJO_MS * 2
+          ? ahora
+          : ultimoDibujo + INTERVALO_DIBUJO_MS
+
       dispatchRef.current({ tipo: 'TICK', ahora })
       dibujarFrame(ctx, video, construirDatosDibujo(juegoRef.current, ahora))
 
@@ -83,8 +102,6 @@ export function useRenderLoop({
         framesRef.current = 0
         inicioFpsRef.current = ahora
       }
-
-      rafRef.current = requestAnimationFrame(dibujar)
     }
 
     rafRef.current = requestAnimationFrame(dibujar)
@@ -97,7 +114,7 @@ export function useRenderLoop({
       fpsRef.current = 0
       framesRef.current = 0
     }
-  }, [activa, canvasRef, videoRef, rafRef, dispatchRef, juegoRef])
+  }, [activa, pausado, canvasRef, videoRef, rafRef, dispatchRef, juegoRef])
 
   return { fpsRef }
 }

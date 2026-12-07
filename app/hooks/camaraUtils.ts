@@ -44,6 +44,8 @@ export async function pedirVideo(facingMode: FacingMode) {
       facingMode: { ideal: facingMode },
       width: { ideal: 1920 },
       height: { ideal: 1080 },
+      // Más cuadros de cámara que los que se graban no sirven y gastan batería.
+      frameRate: { ideal: 30 },
     },
     audio: false,
   })
