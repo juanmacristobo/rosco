@@ -154,36 +154,17 @@ function sesionDesdeRespuesta(datos: Record<string, unknown>, email: string): Se
   }
 }
 
-// ---------- Sesión (código por mail) ----------
+// ---------- Sesión (mail y contraseña) ----------
 
-export async function pedirCodigo(email: string): Promise<string | null> {
-  try {
-    const respuesta = await fetch(`${URL_SUPABASE}/auth/v1/otp`, {
-      method: 'POST',
-      headers: encabezados(null),
-      // create_user: false -> solo entra quien ya tiene cuenta (el dueño).
-      body: JSON.stringify({ email: email.trim(), create_user: false }),
-    })
-    if (respuesta.ok) return null
-    return await mensajeDeError(respuesta)
-  } catch {
-    return 'No hay conexión.'
-  }
-}
-
-export async function verificarCodigo(
+export async function entrarConContrasena(
   email: string,
-  codigo: string
+  contrasena: string
 ): Promise<{ sesion: Sesion } | { error: string }> {
   try {
-    const respuesta = await fetch(`${URL_SUPABASE}/auth/v1/verify`, {
+    const respuesta = await fetch(`${URL_SUPABASE}/auth/v1/token?grant_type=password`, {
       method: 'POST',
       headers: encabezados(null),
-      body: JSON.stringify({
-        type: 'email',
-        email: email.trim(),
-        token: codigo.trim(),
-      }),
+      body: JSON.stringify({ email: email.trim(), password: contrasena }),
     })
     if (!respuesta.ok) return { error: await mensajeDeError(respuesta) }
     const datos = (await respuesta.json()) as Record<string, unknown>

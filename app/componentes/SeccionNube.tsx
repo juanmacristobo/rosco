@@ -4,12 +4,11 @@ import { useState, type CSSProperties } from 'react'
 
 import {
   cerrarSesion,
+  entrarConContrasena,
   leerSesion,
   nubeConfigurada,
-  pedirCodigo,
   sincronizar,
   ultimaSincronizacion,
-  verificarCodigo,
   type ResultadoSincronizacion,
 } from '../lib/nube'
 
@@ -60,7 +59,7 @@ function textoResultado(resultado: ResultadoSincronizacion): string {
   return partes.join(' ')
 }
 
-type Paso = 'inicio' | 'email' | 'codigo'
+type Paso = 'inicio' | 'login'
 
 // Sección del banco para sincronizar con Supabase. Si la app no tiene las
 // variables de entorno de Supabase, no se muestra.
@@ -72,7 +71,7 @@ export function SeccionNube({
   const [email, setEmail] = useState(() => leerSesion()?.email ?? '')
   const [sesionEmail, setSesionEmail] = useState(() => leerSesion()?.email ?? null)
   const [paso, setPaso] = useState<Paso>('inicio')
-  const [codigo, setCodigo] = useState('')
+  const [contrasena, setContrasena] = useState('')
   const [ocupado, setOcupado] = useState(false)
   const [mensaje, setMensaje] = useState<{ ok: boolean; texto: string } | null>(null)
   const [ultima, setUltima] = useState(ultimaSincronizacion)
@@ -91,33 +90,19 @@ export function SeccionNube({
     if (resultado.ok) onSincronizado()
   }
 
-  async function mandarCodigo() {
-    if (!email.trim()) return
-    setOcupado(true)
-    setMensaje(null)
-    const error = await pedirCodigo(email)
-    setOcupado(false)
-    if (error) {
-      setMensaje({ ok: false, texto: `No se pudo mandar el código: ${error}` })
-      return
-    }
-    setPaso('codigo')
-    setMensaje({ ok: true, texto: 'Te mandamos un código por mail.' })
-  }
-
   async function entrar() {
-    if (!codigo.trim()) return
+    if (!email.trim() || !contrasena) return
     setOcupado(true)
     setMensaje(null)
-    const resultado = await verificarCodigo(email, codigo)
+    const resultado = await entrarConContrasena(email, contrasena)
     setOcupado(false)
     if ('error' in resultado) {
-      setMensaje({ ok: false, texto: `Código incorrecto o vencido: ${resultado.error}` })
+      setMensaje({ ok: false, texto: `No se pudo entrar: ${resultado.error}` })
       return
     }
     setSesionEmail(resultado.sesion.email)
     setPaso('inicio')
-    setCodigo('')
+    setContrasena('')
     // Al entrar se sube lo local y se baja lo de la nube.
     await sincronizarAhora()
   }
@@ -163,11 +148,11 @@ export function SeccionNube({
         </p>
       )}
 
-      {paso === 'email' && (
+      {paso === 'login' && (
         <form
           onSubmit={(event) => {
             event.preventDefault()
-            void mandarCodigo()
+            void entrar()
           }}
           style={{ display: 'grid', gap: 8 }}
         >
@@ -180,40 +165,20 @@ export function SeccionNube({
             inputMode="email"
             style={ESTILO_CAMPO}
           />
-          <div style={{ display: 'flex', gap: 8 }}>
-            <button type="submit" disabled={ocupado} style={{ ...ESTILO_BOTON, flex: 1, background: '#f5f5f7', color: '#111' }}>
-              {ocupado ? 'Mandando…' : 'Mandarme el código'}
-            </button>
-            <button type="button" onClick={() => setPaso('inicio')} style={{ ...ESTILO_BOTON, flex: 1 }}>
-              Cancelar
-            </button>
-          </div>
-        </form>
-      )}
-
-      {paso === 'codigo' && (
-        <form
-          onSubmit={(event) => {
-            event.preventDefault()
-            void entrar()
-          }}
-          style={{ display: 'grid', gap: 8 }}
-        >
           <input
-            type="text"
-            value={codigo}
-            onChange={(event) => setCodigo(event.target.value)}
-            placeholder="Código del mail"
-            autoComplete="one-time-code"
-            inputMode="numeric"
+            type="password"
+            value={contrasena}
+            onChange={(event) => setContrasena(event.target.value)}
+            placeholder="Contraseña"
+            autoComplete="current-password"
             style={ESTILO_CAMPO}
           />
           <div style={{ display: 'flex', gap: 8 }}>
             <button type="submit" disabled={ocupado} style={{ ...ESTILO_BOTON, flex: 1, background: '#f5f5f7', color: '#111' }}>
               {ocupado ? 'Entrando…' : 'Entrar'}
             </button>
-            <button type="button" onClick={() => setPaso('email')} style={{ ...ESTILO_BOTON, flex: 1 }}>
-              Volver
+            <button type="button" onClick={() => setPaso('inicio')} style={{ ...ESTILO_BOTON, flex: 1 }}>
+              Cancelar
             </button>
           </div>
         </form>
@@ -245,7 +210,7 @@ export function SeccionNube({
           ) : (
             <button
               type="button"
-              onClick={() => setPaso('email')}
+              onClick={() => setPaso('login')}
               disabled={ocupado}
               style={{ ...ESTILO_BOTON, flex: '1 1 150px' }}
             >
