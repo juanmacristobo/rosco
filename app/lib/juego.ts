@@ -22,6 +22,10 @@ export type Jugador = {
   tiempoRestanteMs: number
   letraActual: number
   terminado: boolean
+  // Modo equipos: el jugador es un equipo y responde un integrante por letra,
+  // rotando. En individual no están.
+  integrantes?: string[]
+  responde?: number
 }
 
 export type FaseJuego =
@@ -58,6 +62,7 @@ export type FilaResultado = {
   aciertos: number
   errores: number
   tiempoRestanteMs: number
+  integrantes?: string[]
 }
 
 export type ResultadoJuego = {
@@ -70,6 +75,18 @@ export type JugadorInicial = {
   nombre: string
   rosco: LetraRosco[]
   tiempoRestanteMs?: number
+  integrantes?: string[]
+}
+
+// Integrante que responde la letra actual (modo equipos), o null.
+export function quienResponde(jugador: Jugador | undefined): string | null {
+  const integrantes = jugador?.integrantes
+  if (!integrantes || integrantes.length === 0) return null
+  return integrantes[(jugador.responde ?? 0) % integrantes.length] ?? null
+}
+
+function conIntegrantes(integrantes: string[] | undefined) {
+  return integrantes && integrantes.length > 0 ? { integrantes: [...integrantes] } : {}
 }
 
 export function contarAciertos(jugador: Jugador): number {
@@ -82,21 +99,25 @@ function contarErrores(jugador: Jugador): number {
 
 export function crearJuego(jugadores: JugadorInicial[]): Juego {
   const iniciales: JugadorInicial[] = jugadores.map(
-    ({ nombre, rosco, tiempoRestanteMs }) => ({
+    ({ nombre, rosco, tiempoRestanteMs, integrantes }) => ({
       nombre,
       rosco: rosco.map((letra) => ({ ...letra, estado: 'pendiente' as const })),
       tiempoRestanteMs: tiempoRestanteMs ?? TIEMPO_POR_JUGADOR_MS,
+      ...conIntegrantes(integrantes),
     })
   )
 
   return {
     fase: 'listo',
-    jugadores: iniciales.map(({ nombre, rosco, tiempoRestanteMs }) => ({
+    jugadores: iniciales.map(({ nombre, rosco, tiempoRestanteMs, integrantes }) => ({
       nombre,
       rosco: rosco.map((letra) => ({ ...letra, estado: 'pendiente' as const })),
       tiempoRestanteMs: tiempoRestanteMs ?? TIEMPO_POR_JUGADOR_MS,
       letraActual: 0,
       terminado: false,
+      ...(integrantes && integrantes.length > 0
+        ? { integrantes: [...integrantes], responde: 0 }
+        : {}),
     })),
     iniciales,
     turno: 0,
@@ -197,7 +218,12 @@ function jugarAccion(juego: Juego, accion: AccionJuego): Juego {
     indice === jugador.letraActual ? { ...letra, estado } : letra
   )
 
-  const actualizado = avanzar({ ...jugador, rosco })
+  // En equipos, la letra siguiente la responde otro integrante.
+  const responde =
+    jugador.integrantes && jugador.integrantes.length > 0
+      ? { responde: ((jugador.responde ?? 0) + 1) % jugador.integrantes.length }
+      : {}
+  const actualizado = avanzar({ ...jugador, rosco, ...responde })
   const jugadores = juego.jugadores.map((actual, indice) =>
     indice === juego.turno ? actualizado : actual
   )
@@ -277,10 +303,11 @@ export function reducirJuego(juego: Juego, accion: AccionJuego): Juego {
   if (accion.tipo === 'CONFIGURAR') {
     if (juego.fase !== 'listo') return juego
     return crearJuego(
-      accion.jugadores.map(({ nombre, rosco, tiempoRestanteMs }) => ({
+      accion.jugadores.map(({ nombre, rosco, tiempoRestanteMs, integrantes }) => ({
         nombre,
         rosco,
         tiempoRestanteMs,
+        integrantes,
       }))
     )
   }
@@ -332,6 +359,7 @@ export function resultados(juego: Juego): ResultadoJuego {
       aciertos: contarAciertos(jugador),
       errores: contarErrores(jugador),
       tiempoRestanteMs: jugador.tiempoRestanteMs,
+      ...(jugador.integrantes ? { integrantes: jugador.integrantes } : {}),
     }))
     .sort(
       (a, b) =>

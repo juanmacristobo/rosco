@@ -144,9 +144,11 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
   const [filtro, setFiltro] = useState<string[]>([])
   const inputArchivoRef = useRef<HTMLInputElement>(null)
   // Cada jugador necesita una opción distinta por letra para poder sortear.
-  const [minimoPorLetra] = useState(() =>
-    Math.max(1, cargarConfiguracion().nombres.length)
-  )
+  const [minimoPorLetra] = useState(() => {
+    const configuracion = cargarConfiguracion()
+    if (configuracion.modo === 'equipos') return configuracion.equipos.length
+    return Math.max(1, configuracion.nombres.length)
+  })
 
   function recargarEntradas() {
     void cargarBanco().then(setEntradas)

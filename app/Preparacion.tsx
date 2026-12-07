@@ -14,9 +14,12 @@ import {
 } from './lib/banco'
 import {
   cargarConfiguracion,
+  equiposValidos,
   guardarConfiguracion,
   limitarSegundos,
   nombrePorDefecto,
+  type Equipo,
+  type ModoJuego,
 } from './lib/configuracion'
 import {
   MAX_JUGADORES,
@@ -26,6 +29,7 @@ import {
 import type { Jugador, LetraRosco, TipoPista } from './lib/juego'
 import { mezclar, sortearRoscos, type LetraFaltante } from './lib/sorteo'
 import { SelectorCategorias } from './componentes/SelectorCategorias'
+import { EditorEquipos } from './componentes/EditorEquipos'
 import { cargarUsos } from './lib/usoBanco'
 
 const ESTILO_BOTON: CSSProperties = {
@@ -149,6 +153,8 @@ export default function Preparacion({
   const [indicePreview, setIndicePreview] = useState(0)
   const [sorteando, setSorteando] = useState(false)
   const [errorSorteo, setErrorSorteo] = useState<ErrorSorteo | null>(null)
+  const [modo, setModo] = useState<ModoJuego>(configInicial.modo)
+  const [equipos, setEquipos] = useState<Equipo[]>(configInicial.equipos)
   const [categorias, setCategorias] = useState<string[]>(configInicial.categorias)
   const [opcionesCategoria, setOpcionesCategoria] = useState<string[]>(CATEGORIAS_BASE)
   const [completadas, setCompletadas] = useState<string[]>([])
@@ -169,9 +175,13 @@ export default function Preparacion({
     segundosNumero >= TIEMPO_MIN_SEGUNDOS &&
     segundosNumero <= TIEMPO_MAX_SEGUNDOS
 
-  const nombresValidos = nombres.every((nombre) => nombre.trim().length > 0)
+  const enEquipos = modo === 'equipos'
+  const participantes = enEquipos ? equipos.map((equipo) => equipo.nombre) : nombres
+  const nombresValidos = enEquipos
+    ? equiposValidos(equipos)
+    : nombres.every((nombre) => nombre.trim().length > 0)
   const roscosListos =
-    roscos !== null && roscos.length === nombres.length && nombres.length > 0
+    roscos !== null && roscos.length === participantes.length && participantes.length > 0
   const puedeConfirmar =
     nombresValidos && roscosListos && segundosValidos && edicion === null
 
@@ -246,7 +256,7 @@ export default function Preparacion({
     )
 
     if (repetida !== -1) {
-      const nombre = nombres[repetida]?.trim() || `Jugador ${repetida + 1}`
+      const nombre = participantes[repetida]?.trim() || `Jugador ${repetida + 1}`
       setEdicion({
         ...edicion,
         error: `${nombre} ya tiene esa respuesta en la letra ${letra}. Elegí otra para no repetir.`,
@@ -356,7 +366,7 @@ export default function Preparacion({
 
       const resultado = sortearRoscos(
         banco,
-        nombres.length,
+        participantes.length,
         Math.random,
         cargarUsos(),
         categorias
@@ -379,23 +389,33 @@ export default function Preparacion({
   function confirmar() {
     if (!puedeConfirmar || !roscos) return
 
-    const nombresLimpios = nombres.map((nombre) => nombre.trim())
     const segundos = limitarSegundos(segundosNumero)
+    const equiposLimpios = equipos.map((equipo) => ({
+      nombre: equipo.nombre.trim(),
+      integrantes: equipo.integrantes,
+    }))
 
-    guardarConfiguracion({ nombres: nombresLimpios, segundos, categorias })
+    guardarConfiguracion({
+      nombres: nombres.map((nombre) => nombre.trim()),
+      segundos,
+      categorias,
+      modo,
+      equipos: equiposLimpios,
+    })
 
     onConfirmar(
-      nombresLimpios.map((nombre, indice) => ({
-        nombre,
+      participantes.map((nombre, indice) => ({
         rosco: roscos[indice],
+        nombre: nombre.trim(),
         tiempoRestanteMs: segundos * 1000,
         letraActual: 0,
         terminado: false,
+        ...(enEquipos ? { integrantes: equiposLimpios[indice].integrantes } : {}),
       }))
     )
   }
 
-  const indiceActivo = Math.min(indicePreview, nombres.length - 1)
+  const indiceActivo = Math.min(indicePreview, participantes.length - 1)
   const roscoActivo = roscos ? roscos[indiceActivo] : null
 
   return (
@@ -464,6 +484,34 @@ export default function Preparacion({
           alignContent: 'start',
         }}
       >
+        <section style={ESTILO_TARJETA}>
+          <h2 style={{ margin: '0 0 10px', fontSize: 17 }}>Modo</h2>
+          <div style={{ display: 'flex', gap: 8 }}>
+            {(['individual', 'equipos'] as const).map((opcion) => (
+              <button
+                key={opcion}
+                type="button"
+                aria-pressed={modo === opcion}
+                onClick={() => {
+                  if (modo === opcion) return
+                  setModo(opcion)
+                  setIndicePreview(0)
+                  invalidarRoscos()
+                }}
+                style={estiloTipo(modo === opcion)}
+              >
+                {opcion === 'individual' ? 'Individual' : 'Equipos'}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {enEquipos ? (
+          <section style={ESTILO_TARJETA}>
+            <h2 style={{ margin: '0 0 10px', fontSize: 17 }}>Equipos</h2>
+            <EditorEquipos equipos={equipos} onCambiar={setEquipos} />
+          </section>
+        ) : (
         <section style={ESTILO_TARJETA}>
           <h2 style={{ margin: '0 0 10px', fontSize: 17 }}>Jugadores</h2>
 
@@ -570,10 +618,11 @@ export default function Preparacion({
             </button>
           </div>
         </section>
+        )}
 
         <section style={ESTILO_TARJETA}>
           <label style={ESTILO_ETIQUETA} htmlFor="segundos">
-            Tiempo por jugador (segundos)
+            Tiempo por {enEquipos ? 'equipo' : 'jugador'} (segundos)
           </label>
           <input
             id="segundos"
@@ -639,8 +688,8 @@ export default function Preparacion({
             <div style={{ display: 'grid', gap: 10 }}>
               <p style={ESTILO_AVISO_ERROR}>
                 No alcanzan las opciones para sortear. Se necesitan{' '}
-                {nombres.length}{' '}
-                {nombres.length === 1 ? 'opción' : 'opciones'} por letra:
+                {participantes.length}{' '}
+                {participantes.length === 1 ? 'opción' : 'opciones'} por letra:
               </p>
               <ul
                 style={{
@@ -655,7 +704,7 @@ export default function Preparacion({
                   <li key={falta.letra}>
                     {falta.letra}: {falta.disponibles}{' '}
                     {falta.disponibles === 1 ? 'opción' : 'opciones'}{' '}
-                    (se necesitan {nombres.length})
+                    (se necesitan {participantes.length})
                   </li>
                 ))}
               </ul>
@@ -698,7 +747,7 @@ export default function Preparacion({
 
           {!roscos && !errorSorteo && (
             <p style={{ margin: '10px 0 0', color: '#c7c7cc', fontSize: 14 }}>
-              Se reparte una respuesta distinta por letra a cada jugador.
+              Se reparte una respuesta distinta por letra a cada {enEquipos ? 'equipo' : 'jugador'}.
             </p>
           )}
 
@@ -711,7 +760,7 @@ export default function Preparacion({
                   gap: 6,
                 }}
               >
-                {nombres.map((nombre, indice) => {
+                {participantes.map((nombre, indice) => {
                   const activo = indice === indiceActivo
                   return (
                     <button
@@ -759,7 +808,7 @@ export default function Preparacion({
                 <FormularioConsigna
                   edicion={edicion}
                   nombreJugador={
-                    nombres[edicion.jugador]?.trim() ||
+                    participantes[edicion.jugador]?.trim() ||
                     `Jugador ${edicion.jugador + 1}`
                   }
                   esCustom={custom.has(claveCustom(edicion.jugador, edicion.letra))}

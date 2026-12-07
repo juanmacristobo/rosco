@@ -8,7 +8,7 @@ import { dibujarFrame, type DatosDibujo } from '../lib/dibujo'
 const INTERVALO_DIBUJO_MS = 1000 / FPS_DIBUJO
 // Margen para no saltear cuadros por diferencias chicas entre los rAF.
 const TOLERANCIA_DIBUJO_MS = 4
-import { resultados, type AccionJuego, type Juego } from '../lib/juego'
+import { quienResponde, resultados, type AccionJuego, type Juego } from '../lib/juego'
 
 function construirDatosDibujo(juego: Juego, ahora: number): DatosDibujo {
   const jugador = juego.jugadores[juego.turno]
@@ -22,6 +22,7 @@ function construirDatosDibujo(juego: Juego, ahora: number): DatosDibujo {
     estados: jugador ? jugador.rosco.map((item) => item.estado) : [],
     letraActiva: jugador && !jugador.terminado ? jugador.letraActual : -1,
     jugador: jugador?.nombre ?? '',
+    responde: quienResponde(jugador),
     segundos: Math.ceil((jugador?.tiempoRestanteMs ?? 0) / 1000),
     pista: letra
       ? `${letra.tipo === 'empieza' ? 'Empieza' : 'Contiene'} con la ${letra.letra}: ${letra.pista}`

@@ -1,5 +1,5 @@
 import type { EntradaBanco } from './banco'
-import { cargarConfiguracion } from './configuracion'
+import { cargarConfiguracion, equiposValidos } from './configuracion'
 import type { Jugador } from './juego'
 import { sortearRoscos } from './sorteo'
 import { cargarUsos } from './usoBanco'
@@ -13,7 +13,9 @@ export type ResultadoPartidaRapida =
 // banco se carga antes) para que la cámara se abra dentro del mismo toque, como
 // pide iOS.
 export function armarPartidaRapida(banco: readonly EntradaBanco[]): ResultadoPartidaRapida {
-  const { nombres, segundos, categorias } = cargarConfiguracion()
+  const { nombres: individuales, segundos, categorias, modo, equipos } = cargarConfiguracion()
+  const enEquipos = modo === 'equipos' && equiposValidos(equipos)
+  const nombres = enEquipos ? equipos.map((equipo) => equipo.nombre) : individuales
 
   if (banco.length === 0) {
     return { ok: false, aviso: 'El banco está vacío. Cargá palabras en el Banco.' }
@@ -25,7 +27,7 @@ export function armarPartidaRapida(banco: readonly EntradaBanco[]): ResultadoPar
     const letras = resultado.faltantes.map((falta) => falta.letra).join(', ')
     return {
       ok: false,
-      aviso: `Faltan palabras para ${nombres.length} jugadores en: ${letras}. Sumalas en el Banco o prepará la partida con menos jugadores.`,
+      aviso: `Faltan palabras para ${nombres.length} ${enEquipos ? 'equipos' : 'jugadores'} en: ${letras}. Sumalas en el Banco o prepará la partida con menos jugadores.`,
     }
   }
 
@@ -37,6 +39,7 @@ export function armarPartidaRapida(banco: readonly EntradaBanco[]): ResultadoPar
       tiempoRestanteMs: segundos * 1000,
       letraActual: 0,
       terminado: false,
+      ...(enEquipos ? { integrantes: equipos[indice].integrantes } : {}),
     })),
   }
 }

@@ -11,11 +11,61 @@ export const CLAVE_CONFIGURACION = 'rosco-config'
 export const SEGUNDOS_POR_DEFECTO = TIEMPO_POR_JUGADOR_MS / 1000
 export const JUGADORES_POR_DEFECTO = Math.min(2, MAX_JUGADORES)
 
+export type ModoJuego = 'individual' | 'equipos'
+
+export type Equipo = {
+  nombre: string
+  integrantes: string[]
+}
+
+export const MAX_INTEGRANTES = 8
+const MAX_LARGO_NOMBRE = 40
+
 export type ConfiguracionGuardada = {
+  // Jugadores del modo individual.
   nombres: string[]
   segundos: number
   // Vacío: todas las categorías.
   categorias: string[]
+  modo: ModoJuego
+  // Siempre 2, aunque se juegue individual (así no se pierden al cambiar).
+  equipos: Equipo[]
+}
+
+export function equiposPorDefecto(): Equipo[] {
+  return [
+    { nombre: 'Equipo A', integrantes: [] },
+    { nombre: 'Equipo B', integrantes: [] },
+  ]
+}
+
+function leerEquipos(datos: unknown): Equipo[] {
+  const porDefecto = equiposPorDefecto()
+  if (!Array.isArray(datos)) return porDefecto
+  return porDefecto.map((equipo, indice) => {
+    const crudo = datos[indice] as Record<string, unknown> | undefined
+    if (!crudo || typeof crudo !== 'object') return equipo
+    const nombre =
+      typeof crudo.nombre === 'string' && crudo.nombre.trim()
+        ? crudo.nombre.trim().slice(0, MAX_LARGO_NOMBRE)
+        : equipo.nombre
+    const integrantes = Array.isArray(crudo.integrantes)
+      ? crudo.integrantes
+          .filter((valor): valor is string => typeof valor === 'string')
+          .map((valor) => valor.trim().slice(0, MAX_LARGO_NOMBRE))
+          .filter((valor) => valor.length > 0)
+          .slice(0, MAX_INTEGRANTES)
+      : []
+    return { nombre, integrantes }
+  })
+}
+
+// Un equipo puede jugar con al menos 1 integrante.
+export function equiposValidos(equipos: Equipo[]): boolean {
+  return (
+    equipos.length === 2 &&
+    equipos.every((equipo) => equipo.nombre.trim().length > 0 && equipo.integrantes.length > 0)
+  )
 }
 
 export function nombrePorDefecto(indice: number): string {
@@ -39,6 +89,8 @@ export function configuracionPorDefecto(): ConfiguracionGuardada {
     nombres: nombresPorDefecto(JUGADORES_POR_DEFECTO),
     segundos: SEGUNDOS_POR_DEFECTO,
     categorias: [],
+    modo: 'individual',
+    equipos: equiposPorDefecto(),
   }
 }
 
@@ -74,6 +126,8 @@ export function cargarConfiguracion(): ConfiguracionGuardada {
       nombres: nombres.length > 0 ? nombres : porDefecto.nombres,
       segundos,
       categorias: limpiarCategorias(registro.categorias),
+      modo: registro.modo === 'equipos' ? 'equipos' : 'individual',
+      equipos: leerEquipos(registro.equipos),
     }
   } catch {
     return porDefecto
@@ -90,6 +144,8 @@ export function guardarConfiguracion(configuracion: ConfiguracionGuardada): void
         nombres: configuracion.nombres.slice(0, MAX_JUGADORES),
         segundos: limitarSegundos(configuracion.segundos),
         categorias: limpiarCategorias(configuracion.categorias),
+        modo: configuracion.modo,
+        equipos: leerEquipos(configuracion.equipos),
       })
     )
   } catch {

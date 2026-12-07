@@ -24,6 +24,8 @@ export type DatosDibujo = {
   estados: EstadoLetra[]
   letraActiva: number
   jugador: string
+  // Modo equipos: integrante que responde la letra actual.
+  responde: string | null
   segundos: number
   pista: string
   fase: FaseJuego
@@ -108,6 +110,8 @@ const MARCADOR_X = MARGEN_TEXTO
 const MARCADOR_Y = 124
 const MARCADOR_ALTO = 36
 const FUENTE_MARCADOR = 'bold 26px sans-serif'
+// La letra más a la izquierda del rosco arranca cerca de x = 568.
+const RESPONDE_ANCHO_MAX = 500
 const MARCADOR_NOMBRE_ANCHO_MAX = 430
 
 // Cuadro de la pista
@@ -670,6 +674,13 @@ function dibujarTextos(
 
   dibujarMarcador(ctx, datos.marcador)
   if (datos.pista) dibujarCuadroPista(ctx, datos.pista)
+
+  if (datos.responde && datos.fase === 'jugando') {
+    // Debajo del marcador, a la izquierda: no pisa el rosco ni la pista.
+    const y = MARCADOR_Y + datos.marcador.length * MARCADOR_ALTO + 36
+    const texto = ajustarTexto(ctx, `Responde: ${datos.responde}`, RESPONDE_ANCHO_MAX, 40, 26)
+    dibujarTextoConContorno(ctx, texto, MARCADOR_X, y, 'left', COLOR_DESTACADO)
+  }
 }
 
 function dibujarCartel(
@@ -761,6 +772,23 @@ function dibujarResultados(
       'left',
       color
     )
+    if (fila.integrantes && fila.integrantes.length > 0) {
+      const integrantes = ajustarTexto(
+        ctx,
+        fila.integrantes.join(', '),
+        RESULTADOS_NOMBRE_ANCHO_MAX,
+        24,
+        18
+      )
+      dibujarTextoConContorno(
+        ctx,
+        integrantes,
+        RESULTADOS_NOMBRE_X + 40,
+        y + 40,
+        'left',
+        COLOR_TEXTO_SECUNDARIO
+      )
+    }
     ctx.font = `bold ${TAM_RESULTADOS}px sans-serif`
     dibujarTextoConContorno(
       ctx,

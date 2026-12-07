@@ -33,12 +33,14 @@ Notas: "Cargar banco de ejemplo" ahora suma también `data/banco-personalizado.j
 
 Objetivo: jugar de a muchos en 2 equipos.
 
-- [ ] En Preparar partida, selector **Individual / Equipos**.
-- [ ] En equipos: 2 equipos con nombre editable y lista de integrantes (hasta 8 por equipo). Botón **Armar equipos al azar** a partir de una lista de nombres.
-- [ ] Cada equipo juega un rosco con un reloj, como hoy un jugador.
-- [ ] Dentro del equipo responde un integrante por letra, rotando: el canvas muestra "Responde: Nombre" y la voz del turno lo dice. Así todos participan.
-- [ ] Resultados por equipo, con los integrantes abajo del nombre.
-- [ ] Partida rápida recuerda el modo y los equipos.
+- [x] En Preparar partida, selector **Individual / Equipos**.
+- [x] En equipos: 2 equipos con nombre editable y lista de integrantes (hasta 8 por equipo). Botón **Armar equipos al azar** a partir de una lista de nombres.
+- [x] Cada equipo juega un rosco con un reloj, como hoy un jugador.
+- [x] Dentro del equipo responde un integrante por letra, rotando: el canvas muestra "Responde: Nombre" y la voz del turno lo dice. Así todos participan.
+- [x] Resultados por equipo, con los integrantes abajo del nombre.
+- [x] Partida rápida recuerda el modo y los equipos.
+
+Notas: el integrante que responde se muestra debajo del marcador y, con la voz activada, se dice su nombre en cada letra nueva. La rotación sigue entre turnos (no vuelve al primero).
 
 ## Etapa 4: preguntas de amigos por QR (mediana)
 

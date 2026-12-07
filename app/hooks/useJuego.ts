@@ -7,6 +7,7 @@ import { crearJugadoresDemo } from '../lib/datosDemo'
 import {
   crearJuego,
   prepararRetomar,
+  quienResponde,
   reducirJuego,
   type AccionJuego,
   type FaseJuego,
@@ -27,8 +28,17 @@ const INTERVALO_GUARDADO_MS = 1000
 
 function anunciarTurno(juego: Juego) {
   if (!cargarPreferencias().voz) return
-  const nombre = juego.jugadores[juego.turno]?.nombre
-  if (nombre) anunciar(`Turno de ${nombre}`)
+  const jugador = juego.jugadores[juego.turno]
+  if (!jugador) return
+  const responde = quienResponde(jugador)
+  anunciar(responde ? `Turno de ${jugador.nombre}. Responde ${responde}` : `Turno de ${jugador.nombre}`)
+}
+
+// En equipos, cada letra nueva la responde otro integrante: se dice el nombre.
+function anunciarQuienResponde(juego: Juego) {
+  if (!cargarPreferencias().voz) return
+  const responde = quienResponde(juego.jugadores[juego.turno])
+  if (responde) anunciar(responde)
 }
 
 function enCurso(juego: Juego): boolean {
@@ -89,6 +99,16 @@ export function useJuego({
   })
 
   function manejarTransicion(anterior: Juego, siguiente: Juego) {
+    if (
+      anterior.fase === 'jugando' &&
+      siguiente.fase === 'jugando' &&
+      anterior.turno === siguiente.turno &&
+      anterior.jugadores[anterior.turno]?.responde !==
+        siguiente.jugadores[siguiente.turno]?.responde
+    ) {
+      anunciarQuienResponde(siguiente)
+      return
+    }
     if (anterior.fase === siguiente.fase) return
 
     if (anterior.fase === 'listo' && siguiente.fase === 'cuentaRegresiva') {
