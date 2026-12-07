@@ -50,7 +50,7 @@ Objetivo: que los amigos sumen preguntas desde su celular y vos las apruebes.
 - [x] Supabase: tabla `propuestas` (`supabase/propuestas.sql`) (cualquiera puede insertar, solo el dueño puede leer, aprobar o borrar), con límites de largo en la base para frenar spam.
 - [x] En el Banco, con sesión de dueño: sección **Propuestas** con contador; aprobar (pasa a `palabras` y al banco local), editar antes de aprobar, o rechazar.
 - [x] Botón **Invitar a sumar preguntas** en el Banco con el link a `/sumar` (compartir o copiar).
-- [ ] QR en ese mismo cartel (espera la decisión de la dependencia).
+- [x] QR en ese mismo cartel (dependencia `qrcode`, aprobada por el usuario).
 - [ ] Decisión pendiente: generar el QR con una dependencia chica (`qrcode`) o escribirlo a mano. Lo pregunto al llegar a esta etapa.
 
 ## Etapa 5: modo TV (grande)

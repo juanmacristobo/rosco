@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
+import QRCode from 'qrcode'
 
 const ESTILO_FONDO: CSSProperties = {
   position: 'fixed',
@@ -37,6 +38,21 @@ export function urlSumar(): string {
 export function DialogoInvitar({ onCerrar }: { onCerrar: () => void }) {
   const [url] = useState(urlSumar)
   const [aviso, setAviso] = useState<string | null>(null)
+  const [qr, setQr] = useState<string | null>(null)
+
+  useEffect(() => {
+    let cancelado = false
+    QRCode.toDataURL(url, { margin: 2, width: 480, errorCorrectionLevel: 'M' })
+      .then((datos) => {
+        if (!cancelado) setQr(datos)
+      })
+      .catch(() => {
+        // Sin QR queda el link para compartir.
+      })
+    return () => {
+      cancelado = true
+    }
+  }, [url])
   const puedeCompartir = typeof navigator !== 'undefined' && typeof navigator.share === 'function'
 
   return (
@@ -60,8 +76,18 @@ export function DialogoInvitar({ onCerrar }: { onCerrar: () => void }) {
       >
         <h2 style={{ margin: 0, fontSize: 20 }}>Sumá preguntas al Rosco</h2>
         <p style={{ margin: 0, color: '#c7c7cc', fontSize: 15, lineHeight: 1.4 }}>
-          Mandales este link. Las preguntas te llegan acá para que las apruebes.
+          Que escaneen el QR con la cámara o mandales el link. Las preguntas te llegan acá para que las apruebes.
         </p>
+        {qr && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={qr}
+            alt="Código QR del link para sumar preguntas"
+            width={240}
+            height={240}
+            style={{ width: 240, height: 240, borderRadius: 10, background: '#fff' }}
+          />
+        )}
         <p style={{ margin: 0, fontSize: 17, fontWeight: 700, wordBreak: 'break-all' }}>{url}</p>
 
         {aviso && <p style={{ margin: 0, color: '#8fd19e', fontSize: 14 }}>{aviso}</p>}
