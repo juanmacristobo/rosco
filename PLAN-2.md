@@ -46,10 +46,11 @@ Notas: el integrante que responde se muestra debajo del marcador y, con la voz a
 
 Objetivo: que los amigos sumen preguntas desde su celular y vos las apruebes.
 
-- [ ] Página pública `/sumar`: el amigo pone su nombre, letra, tipo (empieza/contiene), pista, respuesta y categoría. Misma validación que el Banco.
-- [ ] Supabase: tabla `propuestas` (cualquiera puede insertar, solo el dueño puede leer, aprobar o borrar), con límites de largo en la base para frenar spam.
-- [ ] En el Banco, con sesión de dueño: sección **Propuestas** con contador; aprobar (pasa a `palabras` y al banco local), editar antes de aprobar, o rechazar.
-- [ ] Botón **Mostrar QR** en el Banco que lleva a `/sumar`.
+- [x] Página pública `/sumar`: el amigo pone su nombre, letra, tipo (empieza/contiene), pista, respuesta y categoría. Misma validación que el Banco.
+- [x] Supabase: tabla `propuestas` (`supabase/propuestas.sql`) (cualquiera puede insertar, solo el dueño puede leer, aprobar o borrar), con límites de largo en la base para frenar spam.
+- [x] En el Banco, con sesión de dueño: sección **Propuestas** con contador; aprobar (pasa a `palabras` y al banco local), editar antes de aprobar, o rechazar.
+- [x] Botón **Invitar a sumar preguntas** en el Banco con el link a `/sumar` (compartir o copiar).
+- [ ] QR en ese mismo cartel (espera la decisión de la dependencia).
 - [ ] Decisión pendiente: generar el QR con una dependencia chica (`qrcode`) o escribirlo a mano. Lo pregunto al llegar a esta etapa.
 
 ## Etapa 5: modo TV (grande)

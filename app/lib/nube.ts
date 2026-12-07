@@ -425,3 +425,86 @@ async function sincronizarAhora(): Promise<ResultadoSincronizacion> {
     return { ok: false, error: texto || 'No se pudo sincronizar.' }
   }
 }
+
+// ---------- Propuestas de amigos (página /sumar) ----------
+
+export type Propuesta = {
+  id: string
+  letra: string
+  tipo: TipoPista
+  pista: string
+  respuesta: string
+  categorias: string[]
+  autor: string
+  creada: string
+}
+
+export type PropuestaNueva = Omit<Propuesta, 'id' | 'creada'>
+
+// Sin sesión: cualquiera con el link puede proponer.
+export async function enviarPropuesta(propuesta: PropuestaNueva): Promise<string | null> {
+  try {
+    const respuesta = await fetch(`${URL_SUPABASE}/rest/v1/propuestas`, {
+      method: 'POST',
+      // return=minimal: quien propone no puede leer la tabla.
+      headers: encabezados(null, { Prefer: 'return=minimal' }),
+      body: JSON.stringify({
+        letra: propuesta.letra,
+        tipo: propuesta.tipo,
+        pista: propuesta.pista.trim(),
+        respuesta: propuesta.respuesta.trim(),
+        categorias: limpiarCategorias(propuesta.categorias),
+        autor: propuesta.autor.trim().slice(0, 40),
+      }),
+    })
+    if (respuesta.ok) return null
+    return await mensajeDeError(respuesta)
+  } catch {
+    return 'No hay conexión.'
+  }
+}
+
+export async function bajarPropuestas(): Promise<
+  { ok: true; propuestas: Propuesta[] } | { ok: false; error: string }
+> {
+  try {
+    const sesion = await sesionVigente()
+    if (!sesion) return { ok: false, error: 'Entrá como dueño para ver las propuestas.' }
+    const respuesta = await fetch(
+      `${URL_SUPABASE}/rest/v1/propuestas?select=*&order=created_at`,
+      { headers: encabezados(sesion.accessToken) }
+    )
+    if (!respuesta.ok) return { ok: false, error: await mensajeDeError(respuesta) }
+    const filas = (await respuesta.json()) as Record<string, unknown>[]
+    return {
+      ok: true,
+      propuestas: filas.map((fila) => ({
+        id: String(fila.id),
+        letra: String(fila.letra).trim().toUpperCase(),
+        tipo: fila.tipo === 'contiene' ? 'contiene' : 'empieza',
+        pista: String(fila.pista),
+        respuesta: String(fila.respuesta),
+        categorias: limpiarCategorias(fila.categorias),
+        autor: typeof fila.autor === 'string' ? fila.autor : '',
+        creada: String(fila.created_at),
+      })),
+    }
+  } catch {
+    return { ok: false, error: 'No hay conexión.' }
+  }
+}
+
+export async function borrarPropuesta(id: string): Promise<string | null> {
+  try {
+    const sesion = await sesionVigente()
+    if (!sesion) return 'Entrá como dueño.'
+    const respuesta = await fetch(`${URL_SUPABASE}/rest/v1/propuestas?id=eq.${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: encabezados(sesion.accessToken),
+    })
+    if (respuesta.ok) return null
+    return await mensajeDeError(respuesta)
+  } catch {
+    return 'No hay conexión.'
+  }
+}

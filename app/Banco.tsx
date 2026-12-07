@@ -30,7 +30,14 @@ import { DialogoConfirmacion } from './componentes/DialogoConfirmacion'
 import { SeccionNube } from './componentes/SeccionNube'
 import { SelectorCategorias } from './componentes/SelectorCategorias'
 import bancoPersonalizado from '../data/banco-personalizado.json'
-import { leerSesion, marcarBorrada, sincronizar } from './lib/nube'
+import {
+  borrarPropuesta,
+  leerSesion,
+  marcarBorrada,
+  sincronizar,
+  type Propuesta,
+} from './lib/nube'
+import { SeccionPropuestas } from './componentes/SeccionPropuestas'
 import { exportarBanco, importarArchivosBanco } from './lib/bancoArchivos'
 import { ALFABETO } from './lib/config'
 import { cargarConfiguracion } from './lib/configuracion'
@@ -44,6 +51,8 @@ type Formulario = {
   pista: string
   respuesta: string
   categorias: string[]
+  // Si viene de una propuesta de un amigo: se borra al guardarla.
+  propuestaId?: string
 }
 
 type Aviso = {
@@ -142,6 +151,7 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
   const [guardando, setGuardando] = useState(false)
   // Filtro por categorías: vacío muestra todo.
   const [filtro, setFiltro] = useState<string[]>([])
+  const [versionPropuestas, setVersionPropuestas] = useState(0)
   const inputArchivoRef = useRef<HTMLInputElement>(null)
   // Cada jugador necesita una opción distinta por letra para poder sortear.
   const [minimoPorLetra] = useState(() => {
@@ -309,10 +319,35 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
     setAviso({
       tipo: 'ok',
       lineas: [
-        formulario.id === null ? 'Entrada agregada.' : 'Entrada actualizada.',
+        formulario.propuestaId
+          ? 'Pregunta del amigo sumada al banco.'
+          : formulario.id === null
+            ? 'Entrada agregada.'
+            : 'Entrada actualizada.',
       ],
     })
     subirCambios()
+    if (formulario.propuestaId) {
+      void borrarPropuesta(formulario.propuestaId).then(() =>
+        setVersionPropuestas((version) => version + 1)
+      )
+    }
+  }
+
+  function revisarPropuesta(propuesta: Propuesta) {
+    setLetraSeleccionada(propuesta.letra)
+    setFiltro([])
+    setAviso(null)
+    setErrorFormulario(null)
+    setFormulario({
+      id: null,
+      letra: propuesta.letra,
+      tipo: propuesta.tipo,
+      pista: propuesta.pista,
+      respuesta: propuesta.respuesta,
+      categorias: propuesta.categorias,
+      propuestaId: propuesta.id,
+    })
   }
 
   async function borrar(entrada: EntradaBanco) {
@@ -658,6 +693,8 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
             </div>
 
             <SeccionNube onSincronizado={recargarEntradas} />
+
+            <SeccionPropuestas onRevisar={revisarPropuesta} version={versionPropuestas} />
           </div>
         ) : (
           <div style={{ display: 'grid', gap: 12 }}>
@@ -845,7 +882,9 @@ function FormularioBanco({
       }}
     >
       <h2 style={{ margin: 0, fontSize: 18 }}>
-        {formulario.id === null
+        {formulario.propuestaId
+          ? `Pregunta de un amigo para la letra ${letra}`
+          : formulario.id === null
           ? `Nueva opción para la letra ${letra}`
           : `Editar opción de la letra ${letra}`}
       </h2>
