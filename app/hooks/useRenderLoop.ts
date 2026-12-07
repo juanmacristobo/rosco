@@ -50,6 +50,7 @@ export function useRenderLoop({
   rafRef,
   dispatchRef,
   juegoRef,
+  publicarRef,
 }: {
   activa: boolean
   // Con una pantalla que tapa todo el canvas (revisión, banco, preparación) no
@@ -60,6 +61,8 @@ export function useRenderLoop({
   rafRef: RefObject<number | null>
   dispatchRef: RefObject<(accion: AccionJuego) => void>
   juegoRef: RefObject<Juego>
+  // Modo TV: recibe lo que se dibuja en cada frame.
+  publicarRef?: RefObject<(datos: DatosDibujo) => void>
 }) {
   // DEBUG TEMPORAL: FPS reales. El contador se incrementa en cada frame sin
   // provocar renders; el valor se recalcula una vez por segundo.
@@ -94,7 +97,9 @@ export function useRenderLoop({
           : ultimoDibujo + INTERVALO_DIBUJO_MS
 
       dispatchRef.current({ tipo: 'TICK', ahora })
-      dibujarFrame(ctx, video, construirDatosDibujo(juegoRef.current, ahora))
+      const datos = construirDatosDibujo(juegoRef.current, ahora)
+      dibujarFrame(ctx, video, datos)
+      publicarRef?.current(datos)
 
       framesRef.current += 1
       const transcurrido = ahora - inicioFpsRef.current
@@ -115,7 +120,7 @@ export function useRenderLoop({
       fpsRef.current = 0
       framesRef.current = 0
     }
-  }, [activa, pausado, canvasRef, videoRef, rafRef, dispatchRef, juegoRef])
+  }, [activa, pausado, canvasRef, videoRef, rafRef, dispatchRef, juegoRef, publicarRef])
 
   return { fpsRef }
 }

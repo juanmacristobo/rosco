@@ -100,7 +100,7 @@ Después de sortear, en la vista previa de `Preparacion.tsx`, el usuario puede e
 ### Etapa 4: pulido de uso (varias tareas chicas)
 
 - [x] Botón de efectos (abajo a la izquierda, con la cámara abierta): parlante y video / solo video / apagados. `lib/preferencias.ts` (`rosco-preferencias`) y `Sonidos.ajustarModo`. Falta: ajuste fino de `GANANCIA_SONIDOS_PARLANTE` y `GANANCIA_SONIDOS_GRABACION` según lo que el usuario escuche.
-- [x] Botón "Voz": `lib/voz.ts` anuncia "Turno de X" con `speechSynthesis` al iniciar, al pasar a esperar turno y al retomar. Solo en vivo. Desactivada por defecto; al activarla dice "Voz activada" dentro del toque (iOS lo exige).
+- [x] ~~Botón "Voz"~~: se sacó en el plan 2 a pedido del usuario (en el iPhone no se escuchaba y no la quiere).
 - [x] Priorizar entradas que menos salieron: `lib/usoBanco.ts` (`rosco-usos`, clave letra + respuesta normalizada) suma usos al iniciar cada partida; `sortearRoscos` ordena (estable) por usos después de mezclar.
 - [ ] Ajustes del aspecto de las letras tocando el objeto `TEMA` en `dibujo.ts`.
 - [ ] Migración a Tailwind: opcional, solo si el usuario la pide, en un paso aparte y probado en iPhone.

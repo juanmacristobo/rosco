@@ -36,11 +36,11 @@ Objetivo: jugar de a muchos en 2 equipos.
 - [x] En Preparar partida, selector **Individual / Equipos**.
 - [x] En equipos: 2 equipos con nombre editable y lista de integrantes (hasta 8 por equipo). Botón **Armar equipos al azar** a partir de una lista de nombres.
 - [x] Cada equipo juega un rosco con un reloj, como hoy un jugador.
-- [x] Dentro del equipo responde un integrante por letra, rotando: el canvas muestra "Responde: Nombre" y la voz del turno lo dice. Así todos participan.
+- [x] Dentro del equipo responde un integrante por letra, rotando: el canvas muestra "Responde: Nombre" y el botón de empezar turno también. Así todos participan.
 - [x] Resultados por equipo, con los integrantes abajo del nombre.
 - [x] Partida rápida recuerda el modo y los equipos.
 
-Notas: el integrante que responde se muestra debajo del marcador y, con la voz activada, se dice su nombre en cada letra nueva. La rotación sigue entre turnos (no vuelve al primero).
+Notas: el integrante que responde se muestra debajo del marcador, en el cartel del turno y en el botón de empezar turno. La rotación sigue entre turnos (no vuelve al primero). La voz (speechSynthesis) se sacó entera a pedido del usuario: en el iPhone no se escuchaba y no la quiere.
 
 ## Etapa 4: preguntas de amigos por QR (mediana)
 
@@ -57,11 +57,13 @@ Objetivo: que los amigos sumen preguntas desde su celular y vos las apruebes.
 
 Objetivo: que todos vean el rosco en la tele.
 
-- [ ] Opción inmediata, sin código: duplicar pantalla del iPhone con AirPlay (Centro de control → Duplicar pantalla). Queda documentado en el README.
-- [ ] Opción buena: página `/tv` para abrir en una tele, una compu o una tablet. Muestra el rosco grande, el reloj, la pista y el turno, sin la cámara.
-- [ ] El iPhone abre una **sala** (código de 4 letras con QR) y manda el estado del juego en vivo por Supabase Realtime (canal de broadcast, sin tabla y sin dependencias: WebSocket a mano). La tele se une con el código.
-- [ ] La respuesta correcta nunca se manda a la tele hasta que se revela.
-- [ ] Si se corta la conexión, el juego en el iPhone sigue igual; la tele se reconecta sola.
+- [x] Opción inmediata, sin código: duplicar pantalla del iPhone con AirPlay (Centro de control → Duplicar pantalla). Queda documentado en el README.
+- [x] Opción buena: página `/tv` para abrir en una tele, una compu o una tablet. Muestra el rosco grande, el reloj, la pista y el turno, sin la cámara.
+- [x] El iPhone abre una **sala** (código de 4 letras con QR) y manda el estado del juego en vivo por Supabase Realtime (canal de broadcast, sin tabla y sin dependencias: WebSocket a mano). La tele se une con el código.
+- [x] La respuesta correcta nunca se manda a la tele hasta que se revela.
+- [x] Si se corta la conexión, el juego en el iPhone sigue igual; la tele se reconecta sola.
+
+Notas: botón redondo de tele en los controles de la cámara (solo con la nube configurada). Se manda el mismo `DatosDibujo` que dibuja el canvas (sin respuestas), como mucho ~6 veces por segundo y un reenvío cada 3 s; la tele pide el estado al conectarse. Probado contra un servidor simulado; falta probar con Supabase real.
 
 ## Etapa 6: resumen compartible (grande)
 

@@ -45,7 +45,10 @@ import {
   type Preferencias,
 } from './lib/preferencias'
 import { nubeConfigurada, sincronizar } from './lib/nube'
-import { anunciar } from './lib/voz'
+import { tvDisponible } from './lib/tv'
+import { quienResponde } from './lib/juego'
+import { useTransmisionTV } from './hooks/useTransmisionTV'
+import { DialogoTV } from './componentes/DialogoTV'
 
 export default function Camara() {
   const desmontadoRef = useRef(false)
@@ -62,6 +65,8 @@ export default function Camara() {
   const [confirmandoDescarte, setConfirmandoDescarte] = useState(false)
   const [preferencias, setPreferencias] = useState<Preferencias>(cargarPreferencias)
   const [avisoRapida, setAvisoRapida] = useState<string | null>(null)
+  const [mostrarTV, setMostrarTV] = useState(false)
+  const tv = useTransmisionTV()
   // Se relee al volver de Preparar partida, que guarda la configuración.
   const [configRapida, setConfigRapida] = useState(() =>
     hayConfiguracionGuardada() ? cargarConfiguracion() : null
@@ -190,12 +195,15 @@ export default function Camara() {
     rafRef,
     dispatchRef,
     juegoRef,
+    publicarRef: tv.publicarRef,
   })
 
   // El nombre se lee del ref del juego, igual que en el original: solo cambia
   // cuando dispatch actualiza turnoJuego.
   // eslint-disable-next-line react-hooks/refs
   const nombreTurno = juegoRef.current.jugadores[turnoJuego]?.nombre ?? ''
+  // eslint-disable-next-line react-hooks/refs
+  const respondeTurno = quienResponde(juegoRef.current.jugadores[turnoJuego])
 
   // El aviso se muestra siempre en vertical mientras no haya partida en curso:
   // antes de abrir la cámara o con la cámara activa esperando para empezar.
@@ -305,7 +313,6 @@ export default function Camara() {
           onCambiarCamara={cambiarCamara}
           onDetener={detenerYReiniciar}
           modoEfectos={preferencias.efectos}
-          voz={preferencias.voz}
           onCambiarEfectos={() => {
             const efectos = siguienteModoEfectos(preferencias.efectos)
             const nuevas = { ...preferencias, efectos }
@@ -313,13 +320,8 @@ export default function Camara() {
             setPreferencias(nuevas)
             sonidosRef.current?.ajustarModo(efectos)
           }}
-          onCambiarVoz={() => {
-            const nuevas = { ...preferencias, voz: !preferencias.voz }
-            guardarPreferencias(nuevas)
-            setPreferencias(nuevas)
-            // Se dice algo dentro del toque: iOS habilita la voz recién ahí.
-            if (nuevas.voz) anunciar('Voz activada')
-          }}
+          onTV={tvDisponible() ? () => setMostrarTV(true) : undefined}
+          transmitiendo={tv.sala !== null}
         />
       )}
 
@@ -363,6 +365,7 @@ export default function Camara() {
         <BotonEmpezarTurno
           // eslint-disable-next-line react-hooks/refs
           nombreTurno={nombreTurno}
+          responde={respondeTurno}
           onClick={() => dispatch({ tipo: 'SIGUIENTE_TURNO', ahora: performance.now() })}
         />
       )}
@@ -425,6 +428,16 @@ export default function Camara() {
             setConfigRapida(cargarConfiguracion())
             setAvisoRapida(null)
           }}
+        />
+      )}
+
+      {mostrarTV && (
+        <DialogoTV
+          sala={tv.sala}
+          estado={tv.estado}
+          onEmpezar={tv.empezar}
+          onDetener={tv.detener}
+          onCerrar={() => setMostrarTV(false)}
         />
       )}
 

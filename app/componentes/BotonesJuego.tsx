@@ -64,9 +64,12 @@ export function BotonesJugando({
 
 export function BotonEmpezarTurno({
   nombreTurno,
+  responde,
   onClick,
 }: {
   nombreTurno: string
+  // Modo equipos: quién responde la primera letra, para enfocarlo antes.
+  responde?: string | null
   onClick: () => void
 }) {
   return (
@@ -76,7 +79,12 @@ export function BotonEmpezarTurno({
       tamano={TAMANO_EMPEZAR_TURNO}
       onClick={onClick}
     >
-      Empezar turno de {nombreTurno}
+      <span style={{ display: 'grid', gap: 4 }}>
+        <span>Empezar turno de {nombreTurno}</span>
+        {responde && (
+          <span style={{ fontSize: '0.75em', color: '#ffd60a' }}>Responde: {responde}</span>
+        )}
+      </span>
     </BotonFlotante>
   )
 }

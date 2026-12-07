@@ -80,15 +80,11 @@ function IconoEfectos({ modo }: { modo: ModoEfectos }) {
   )
 }
 
-function IconoVoz({ activa }: { activa: boolean }) {
+function IconoTV() {
   return (
     <Icono>
-      <path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />
-      {activa ? (
-        <path d="M8.5 10.5h7" />
-      ) : (
-        <path d="M3 3l18 18" />
-      )}
+      <rect x="3" y="5" width="18" height="12" rx="2" />
+      <path d="M8 21h8M12 17v4" />
     </Icono>
   )
 }
@@ -110,9 +106,9 @@ export function ControlesGrabacion({
   onCambiarCamara,
   onDetener,
   modoEfectos,
-  voz,
   onCambiarEfectos,
-  onCambiarVoz,
+  onTV,
+  transmitiendo,
 }: {
   cambiando: boolean
   iniciando: boolean
@@ -120,9 +116,10 @@ export function ControlesGrabacion({
   onCambiarCamara: () => void
   onDetener: () => void
   modoEfectos: ModoEfectos
-  voz: boolean
   onCambiarEfectos: () => void
-  onCambiarVoz: () => void
+  // Sin onTV (la nube no está configurada) no se muestra el botón.
+  onTV?: () => void
+  transmitiendo?: boolean
 }) {
   // Cartel corto que dice qué quedó elegido después de tocar un ícono.
   const [cartel, setCartel] = useState<string | null>(null)
@@ -132,8 +129,6 @@ export function ControlesGrabacion({
     const id = window.setTimeout(() => setCartel(null), 1800)
     return () => window.clearTimeout(id)
   }, [cartel])
-
-  const nombreVoz = voz ? 'Voz del turno: sí' : 'Voz del turno: no'
 
   return (
     <div style={ESTILO_CONTROLES_GRABACION}>
@@ -150,22 +145,25 @@ export function ControlesGrabacion({
           setCartel(NOMBRE_EFECTOS[siguienteModoEfectos(modoEfectos)])
         }}
         ariaLabel={NOMBRE_EFECTOS[modoEfectos]}
-        estilo={ESTILO_REDONDO}
+        estilo={{ ...ESTILO_REDONDO, marginRight: onTV ? undefined : 'auto' }}
       >
         <IconoEfectos modo={modoEfectos} />
       </BotonFlotante>
 
-      <BotonFlotante
-        variante="chicoClaro"
-        onClick={() => {
-          onCambiarVoz()
-          setCartel(voz ? 'Voz del turno: no' : 'Voz del turno: sí')
-        }}
-        ariaLabel={nombreVoz}
-        estilo={{ ...ESTILO_REDONDO, marginRight: 'auto', opacity: voz ? 1 : 0.7 }}
-      >
-        <IconoVoz activa={voz} />
-      </BotonFlotante>
+      {onTV && (
+        <BotonFlotante
+          variante="chicoClaro"
+          onClick={onTV}
+          ariaLabel={transmitiendo ? 'Modo TV: transmitiendo' : 'Modo TV'}
+          estilo={{
+            ...ESTILO_REDONDO,
+            marginRight: 'auto',
+            ...(transmitiendo ? { background: '#30d158', color: '#111' } : {}),
+          }}
+        >
+          <IconoTV />
+        </BotonFlotante>
+      )}
 
       <BotonFlotante
         variante="chicoClaro"

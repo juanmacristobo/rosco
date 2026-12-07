@@ -4,8 +4,6 @@ export type ModoEfectos = 'parlanteYVideo' | 'soloVideo' | 'apagados'
 
 export type Preferencias = {
   efectos: ModoEfectos
-  // Anunciar el turno en voz alta por el parlante (no queda en el video).
-  voz: boolean
 }
 
 export const CLAVE_PREFERENCIAS = 'rosco-preferencias'
@@ -14,7 +12,6 @@ const MODOS: ModoEfectos[] = ['parlanteYVideo', 'soloVideo', 'apagados']
 
 export const PREFERENCIAS_POR_DEFECTO: Preferencias = {
   efectos: 'parlanteYVideo',
-  voz: false,
 }
 
 export function siguienteModoEfectos(modo: ModoEfectos): ModoEfectos {
@@ -33,7 +30,6 @@ export function cargarPreferencias(): Preferencias {
       efectos: MODOS.includes(datos?.efectos as ModoEfectos)
         ? (datos?.efectos as ModoEfectos)
         : PREFERENCIAS_POR_DEFECTO.efectos,
-      voz: typeof datos?.voz === 'boolean' ? datos.voz : PREFERENCIAS_POR_DEFECTO.voz,
     }
   } catch {
     return PREFERENCIAS_POR_DEFECTO

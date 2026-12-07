@@ -7,7 +7,6 @@ import { crearJugadoresDemo } from '../lib/datosDemo'
 import {
   crearJuego,
   prepararRetomar,
-  quienResponde,
   reducirJuego,
   type AccionJuego,
   type FaseJuego,
@@ -20,27 +19,9 @@ import {
 } from '../lib/partidaGuardada'
 import type { NombreSonido, Sonidos } from '../lib/sonidos'
 
-import { cargarPreferencias } from '../lib/preferencias'
 import { registrarUsos } from '../lib/usoBanco'
-import { anunciar } from '../lib/voz'
 
 const INTERVALO_GUARDADO_MS = 1000
-
-function anunciarTurno(juego: Juego) {
-  if (!cargarPreferencias().voz) return
-  const jugador = juego.jugadores[juego.turno]
-  if (!jugador) return
-  const responde = quienResponde(jugador)
-  anunciar(responde ? `Turno de ${jugador.nombre}. Responde ${responde}` : `Turno de ${jugador.nombre}`)
-}
-
-// En equipos, cada letra nueva la responde otro integrante: se dice el nombre.
-function anunciarQuienResponde(juego: Juego) {
-  if (!cargarPreferencias().voz) return
-  const responde = quienResponde(juego.jugadores[juego.turno])
-  // Se espera a que termine el sonido de acierto.
-  if (responde) anunciar(`Responde ${responde}`, 700)
-}
 
 function enCurso(juego: Juego): boolean {
   return juego.fase !== 'listo' && juego.fase !== 'fin'
@@ -100,35 +81,22 @@ export function useJuego({
   })
 
   function manejarTransicion(anterior: Juego, siguiente: Juego) {
-    if (
-      anterior.fase === 'jugando' &&
-      siguiente.fase === 'jugando' &&
-      anterior.turno === siguiente.turno &&
-      anterior.jugadores[anterior.turno]?.responde !==
-        siguiente.jugadores[siguiente.turno]?.responde
-    ) {
-      anunciarQuienResponde(siguiente)
-      return
-    }
     if (anterior.fase === siguiente.fase) return
 
     if (anterior.fase === 'listo' && siguiente.fase === 'cuentaRegresiva') {
       registrarUsos(siguiente.jugadores.map((jugador) => jugador.rosco))
-      anunciarTurno(siguiente)
       void grabacionRef.current?.pedirWakeLock()
       void grabacionRef.current?.empezarGrabacion()
       return
     }
 
     if (anterior.fase === 'cola' && siguiente.fase === 'esperandoTurno') {
-      anunciarTurno(siguiente)
       grabacionRef.current?.pausarGrabacionPorTurno()
       return
     }
 
     if (anterior.fase === 'listo' && siguiente.fase === 'esperandoTurno') {
       // Partida retomada.
-      anunciarTurno(siguiente)
       return
     }
 
