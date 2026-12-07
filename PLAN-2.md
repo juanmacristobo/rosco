@@ -1,0 +1,76 @@
+# Rosco: plan 2, modo fiesta
+
+Continúa a `PLAN.md` (etapas 0 a 5 terminadas y probadas el 2026-12-07). Mismas reglas de trabajo: una etapa por vez, sin dependencias nuevas sin aprobación, commits como Juanma sin firma, todo a `main`, y al final de cada etapa una lista corta de qué probar en el iPhone.
+
+Funciones elegidas por el usuario: 1 partida rápida, 3 modo TV, 4 modo equipos, 5 categorías, 8 resumen compartible, 10 preguntas de amigos por QR.
+
+---
+
+## Etapa 1: partida rápida (chica)
+
+Objetivo: de abrir la app a jugar en unos 5 segundos.
+
+- [ ] Botón **Partida rápida** en la pantalla de inicio (si ya hay una configuración guardada).
+- [ ] Usa los jugadores y el tiempo de la última vez (`rosco-config`), sortea solo con el banco local y abre la cámara con la partida lista para el botón de iniciar. Sin pasar por la vista previa.
+- [ ] Si el banco no alcanza para sortear, abre Preparar partida con el aviso de las letras que faltan.
+- [ ] En Preparar partida, botón **Mezclar orden** de jugadores (para que no empiece siempre el mismo).
+- [ ] Las etapas 2 y 3 suman a lo recordado las categorías y el modo equipos.
+
+## Etapa 2: categorías (mediana)
+
+Objetivo: elegir "solo farándula", "solo pop", "mezcla", según el grupo.
+
+- [ ] `EntradaBanco` suma `categorias: string[]` (una entrada puede tener varias). Exportar e importar JSON las incluye; los JSON viejos sin categorías siguen entrando.
+- [ ] Lista inicial de categorías: Farándula, Pop y música, Orgullo LGBTIQ+, Argentina, Cultura general (editable: se pueden crear nuevas escribiendo el nombre).
+- [ ] Etiquetar las 189 entradas de `data/banco-personalizado.json` con esas categorías (propuesta mía, revisable en el Banco).
+- [ ] Banco: chips de categoría al crear o editar, y filtro por categoría en la lista.
+- [ ] Preparar partida: elegir una o varias categorías (o "Todas"). El sorteo usa solo esas; si una letra no alcanza, completa con otras categorías y lo avisa en la vista previa.
+- [ ] Supabase: columna `categorias text[]` en `palabras` (SQL para correr en el SQL Editor, lo corro yo desde tu navegador si me das acceso) y sincronización.
+
+## Etapa 3: modo equipos (mediana)
+
+Objetivo: jugar de a muchos en 2 equipos.
+
+- [ ] En Preparar partida, selector **Individual / Equipos**.
+- [ ] En equipos: 2 equipos con nombre editable y lista de integrantes (hasta 8 por equipo). Botón **Armar equipos al azar** a partir de una lista de nombres.
+- [ ] Cada equipo juega un rosco con un reloj, como hoy un jugador.
+- [ ] Dentro del equipo responde un integrante por letra, rotando: el canvas muestra "Responde: Nombre" y la voz del turno lo dice. Así todos participan.
+- [ ] Resultados por equipo, con los integrantes abajo del nombre.
+- [ ] Partida rápida recuerda el modo y los equipos.
+
+## Etapa 4: preguntas de amigos por QR (mediana)
+
+Objetivo: que los amigos sumen preguntas desde su celular y vos las apruebes.
+
+- [ ] Página pública `/sumar`: el amigo pone su nombre, letra, tipo (empieza/contiene), pista, respuesta y categoría. Misma validación que el Banco.
+- [ ] Supabase: tabla `propuestas` (cualquiera puede insertar, solo el dueño puede leer, aprobar o borrar), con límites de largo en la base para frenar spam.
+- [ ] En el Banco, con sesión de dueño: sección **Propuestas** con contador; aprobar (pasa a `palabras` y al banco local), editar antes de aprobar, o rechazar.
+- [ ] Botón **Mostrar QR** en el Banco que lleva a `/sumar`.
+- [ ] Decisión pendiente: generar el QR con una dependencia chica (`qrcode`) o escribirlo a mano. Lo pregunto al llegar a esta etapa.
+
+## Etapa 5: modo TV (grande)
+
+Objetivo: que todos vean el rosco en la tele.
+
+- [ ] Opción inmediata, sin código: duplicar pantalla del iPhone con AirPlay (Centro de control → Duplicar pantalla). Queda documentado en el README.
+- [ ] Opción buena: página `/tv` para abrir en una tele, una compu o una tablet. Muestra el rosco grande, el reloj, la pista y el turno, sin la cámara.
+- [ ] El iPhone abre una **sala** (código de 4 letras con QR) y manda el estado del juego en vivo por Supabase Realtime (canal de broadcast, sin tabla y sin dependencias: WebSocket a mano). La tele se une con el código.
+- [ ] La respuesta correcta nunca se manda a la tele hasta que se revela.
+- [ ] Si se corta la conexión, el juego en el iPhone sigue igual; la tele se reconecta sola.
+
+## Etapa 6: resumen compartible (grande)
+
+Objetivo: un clip corto para mandar al grupo.
+
+- [ ] Durante la grabación se marcan momentos: errores, el último pasapalabra, cada fin de turno y el final con resultados.
+- [ ] En la pantalla de revisión, botón **Hacer resumen**: arma un clip de 30 a 45 segundos con esos momentos (unos segundos antes y después de cada uno) y una placa final con el ranking.
+- [ ] Se arma en el teléfono reproduciendo el video y regrabando los tramos (tarda lo mismo que dura el clip; sin dependencias).
+- [ ] Compartir o descargar el clip igual que el video completo.
+
+---
+
+## Orden propuesto
+
+1 → 2 → 3 → 4 → 5 → 6.
+
+Partida rápida primero porque es chica y se nota en cada juntada. Categorías antes que QR para que los amigos ya puedan elegir categoría. TV y resumen al final porque son las más grandes y no cambian cómo se juega.
