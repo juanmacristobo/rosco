@@ -97,7 +97,10 @@ const JUGADOR_X = MARGEN_TEXTO
 const JUGADOR_Y = 64
 const RELOJ_X = CANVAS_ANCHO - MARGEN_TEXTO
 const RELOJ_Y = 80
-const FUENTE_JUGADOR = 'bold 52px sans-serif'
+const TAM_JUGADOR = 52
+const TAM_JUGADOR_MIN = 34
+// El nombre de arriba no puede pisar el rosco (la Z empieza cerca de x = 840).
+const JUGADOR_ANCHO_MAX = 740
 const FUENTE_RELOJ = 'bold 84px sans-serif'
 
 // Marcador
@@ -105,6 +108,7 @@ const MARCADOR_X = MARGEN_TEXTO
 const MARCADOR_Y = 124
 const MARCADOR_ALTO = 36
 const FUENTE_MARCADOR = 'bold 26px sans-serif'
+const MARCADOR_NOMBRE_ANCHO_MAX = 430
 
 // Cuadro de la pista
 const PISTA_CENTRO_X = 960
@@ -138,6 +142,12 @@ const RESULTADOS_ACIERTOS_X = 1120
 const RESULTADOS_ERRORES_X = 1360
 const RESULTADOS_TIEMPO_X = 1780
 const RESULTADOS_MENSAJE_Y = 860
+const TAM_RESULTADOS = 44
+const TAM_RESULTADOS_MIN = 30
+const RESULTADOS_NOMBRE_ANCHO_MAX = RESULTADOS_ACIERTOS_X - RESULTADOS_NOMBRE_X - 40
+const TAM_MENSAJE = 72
+const TAM_MENSAJE_MIN = 44
+const MENSAJE_ANCHO_MAX = CANVAS_ANCHO - MARGEN_TEXTO * 2
 
 const ESTADOS_LETRA: EstadoLetra[] = [
   'pendiente',
@@ -380,6 +390,60 @@ function dibujarTextoConContorno(
   ctx.fillText(texto, x, y)
 }
 
+type TextoAjustado = { texto: string; fuente: string }
+
+// Cache de medidas: los nombres no cambian entre frames, así que no se mide
+// el texto en cada uno.
+const cacheAjustes = new Map<string, TextoAjustado>()
+
+// Achica la fuente hasta que el texto entre en anchoMax; si ni con el tamaño
+// mínimo entra, lo corta con "…". Deja ctx.font con la fuente elegida.
+function ajustarTexto(
+  ctx: CanvasRenderingContext2D,
+  texto: string,
+  anchoMax: number,
+  tamInicial: number,
+  tamMinimo: number = tamInicial
+): string {
+  const clave = `${texto}|${anchoMax}|${tamInicial}|${tamMinimo}`
+  const guardado = cacheAjustes.get(clave)
+  if (guardado) {
+    ctx.font = guardado.fuente
+    return guardado.texto
+  }
+
+  let resultado: TextoAjustado | null = null
+
+  for (let tam = tamInicial; tam >= tamMinimo; tam -= 2) {
+    ctx.font = `bold ${tam}px sans-serif`
+    if (ctx.measureText(texto).width <= anchoMax) {
+      resultado = { texto, fuente: ctx.font }
+      break
+    }
+  }
+
+  if (!resultado) {
+    ctx.font = `bold ${tamMinimo}px sans-serif`
+    let recortado = texto
+    while (
+      recortado.length > 0 &&
+      ctx.measureText(`${recortado}…`).width > anchoMax
+    ) {
+      recortado = recortado.slice(0, -1)
+    }
+    resultado = { texto: `${recortado.trimEnd()}…`, fuente: ctx.font }
+  }
+
+  if (cacheAjustes.size > 200) cacheAjustes.clear()
+  cacheAjustes.set(clave, resultado)
+  ctx.font = resultado.fuente
+  return resultado.texto
+}
+
+function plural(cantidad: number, singular: string, pluralTexto: string) {
+  return `${cantidad} ${cantidad === 1 ? singular : pluralTexto}`
+}
+
 function formatearReloj(segundos: number) {
   const total = Math.max(0, Math.floor(segundos))
   const minutos = Math.floor(total / 60)
@@ -492,12 +556,12 @@ function dibujarCuadroPista(ctx: CanvasRenderingContext2D, texto: string) {
 }
 
 function dibujarMarcador(ctx: CanvasRenderingContext2D, marcador: MarcadorJugador[]) {
-  ctx.font = FUENTE_MARCADOR
-
   marcador.forEach((jugador, indice) => {
     const y = MARCADOR_Y + indice * MARCADOR_ALTO
     const prefijo = jugador.enTurno ? '▶ ' : '   '
-    const texto = `${prefijo}${jugador.nombre}  ${formatearReloj(jugador.segundos)}`
+    const nombre = ajustarTexto(ctx, jugador.nombre, MARCADOR_NOMBRE_ANCHO_MAX, 26)
+    ctx.font = FUENTE_MARCADOR
+    const texto = `${prefijo}${nombre}  ${formatearReloj(jugador.segundos)}`
     dibujarTextoConContorno(
       ctx,
       texto,
@@ -514,8 +578,14 @@ function dibujarTextos(
   datos: DatosDibujo,
   anim: Animaciones
 ) {
-  ctx.font = FUENTE_JUGADOR
-  dibujarTextoConContorno(ctx, datos.jugador, JUGADOR_X, JUGADOR_Y, 'left')
+  const jugador = ajustarTexto(
+    ctx,
+    datos.jugador,
+    JUGADOR_ANCHO_MAX,
+    TAM_JUGADOR,
+    TAM_JUGADOR_MIN
+  )
+  dibujarTextoConContorno(ctx, jugador, JUGADOR_X, JUGADOR_Y, 'left')
 
   ctx.save()
   ctx.translate(RELOJ_X, RELOJ_Y)
@@ -609,18 +679,25 @@ function dibujarResultados(
     ctx.save()
     ctx.globalAlpha = anim.resultados.alfaFilas[indice] ?? 1
 
-    ctx.font = 'bold 44px sans-serif'
-    dibujarTextoConContorno(
+    const nombre = ajustarTexto(
       ctx,
       `${indice + 1}. ${fila.nombre}`,
+      RESULTADOS_NOMBRE_ANCHO_MAX,
+      TAM_RESULTADOS,
+      TAM_RESULTADOS_MIN
+    )
+    dibujarTextoConContorno(
+      ctx,
+      nombre,
       RESULTADOS_NOMBRE_X,
       y,
       'left',
       color
     )
+    ctx.font = `bold ${TAM_RESULTADOS}px sans-serif`
     dibujarTextoConContorno(
       ctx,
-      `${fila.aciertos} aciertos`,
+      plural(fila.aciertos, 'acierto', 'aciertos'),
       RESULTADOS_ACIERTOS_X,
       y,
       'left',
@@ -628,7 +705,7 @@ function dibujarResultados(
     )
     dibujarTextoConContorno(
       ctx,
-      `${fila.errores} errores`,
+      plural(fila.errores, 'error', 'errores'),
       RESULTADOS_ERRORES_X,
       y,
       'left',
@@ -653,10 +730,16 @@ function dibujarResultados(
         ? 'Empate'
         : `Gana ${resultados.ganador}`
 
-  ctx.font = 'bold 72px sans-serif'
-  dibujarTextoConContorno(
+  const mensajeAjustado = ajustarTexto(
     ctx,
     mensaje,
+    MENSAJE_ANCHO_MAX,
+    TAM_MENSAJE,
+    TAM_MENSAJE_MIN
+  )
+  dibujarTextoConContorno(
+    ctx,
+    mensajeAjustado,
     CANVAS_ANCHO / 2,
     RESULTADOS_MENSAJE_Y,
     'center',

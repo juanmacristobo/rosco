@@ -8,11 +8,26 @@ export type GrabacionGuardada = {
   nombre: string
 }
 
+// Datos de una grabación que todavía está en curso. Sus trozos se guardan en
+// el store 'tramos' a medida que llegan, para no perderla si Safari se cierra.
+export type GrabacionEnCurso = {
+  mimeType: string
+  creadoEn: number
+  nombre: string
+}
+
+export type GrabacionCortada = GrabacionEnCurso & {
+  blob: Blob
+  tramos: number
+}
+
 const NOMBRE_BASE = 'rosco'
-const VERSION_BASE = 2
+const VERSION_BASE = 3
 const NOMBRE_STORE = 'grabaciones'
 const NOMBRE_STORE_BANCO = 'banco'
+const NOMBRE_STORE_TRAMOS = 'tramos'
 const CLAVE = 'ultima'
+const CLAVE_EN_CURSO = 'enCurso'
 
 function indexedDBDisponible() {
   return typeof indexedDB !== 'undefined'
@@ -32,6 +47,11 @@ function abrirBase(): Promise<IDBDatabase> {
 
       if (!base.objectStoreNames.contains(NOMBRE_STORE_BANCO)) {
         base.createObjectStore(NOMBRE_STORE_BANCO, { keyPath: 'id' })
+      }
+
+      // Clave: número de trozo (0, 1, 2…), así getAll los devuelve en orden.
+      if (!base.objectStoreNames.contains(NOMBRE_STORE_TRAMOS)) {
+        base.createObjectStore(NOMBRE_STORE_TRAMOS)
       }
     }
 
@@ -73,8 +93,8 @@ function ejecutar<T>(
 }
 
 function ejecutarLote(
-  nombreStore: string,
-  accion: (store: IDBObjectStore) => void
+  nombreStore: string | string[],
+  accion: (store: IDBObjectStore, transaccion: IDBTransaction) => void
 ): Promise<void> {
   return new Promise((resolve, reject) => {
     if (!indexedDBDisponible()) {
@@ -84,8 +104,8 @@ function ejecutarLote(
 
     abrirBase().then((base) => {
       const transaccion = base.transaction(nombreStore, 'readwrite')
-      const store = transaccion.objectStore(nombreStore)
-      accion(store)
+      const primero = Array.isArray(nombreStore) ? nombreStore[0] : nombreStore
+      accion(transaccion.objectStore(primero), transaccion)
 
       transaccion.oncomplete = () => {
         base.close()
@@ -173,5 +193,76 @@ export async function reemplazarBanco(entradas: EntradaBanco[]): Promise<boolean
     return true
   } catch {
     return false
+  }
+}
+
+// Empieza una grabación nueva: borra los trozos de la anterior y guarda sus datos.
+export async function iniciarGrabacionEnCurso(
+  datos: GrabacionEnCurso
+): Promise<boolean> {
+  try {
+    await ejecutarLote([NOMBRE_STORE_TRAMOS, NOMBRE_STORE], (tramos, transaccion) => {
+      tramos.clear()
+      transaccion.objectStore(NOMBRE_STORE).put(datos, CLAVE_EN_CURSO)
+    })
+    return true
+  } catch {
+    return false
+  }
+}
+
+export async function agregarTramo(indice: number, tramo: Blob): Promise<boolean> {
+  try {
+    await ejecutar(NOMBRE_STORE_TRAMOS, 'readwrite', (store) =>
+      store.put(tramo, indice)
+    )
+    return true
+  } catch {
+    return false
+  }
+}
+
+export async function borrarGrabacionEnCurso(): Promise<boolean> {
+  try {
+    await ejecutarLote([NOMBRE_STORE_TRAMOS, NOMBRE_STORE], (tramos, transaccion) => {
+      tramos.clear()
+      transaccion.objectStore(NOMBRE_STORE).delete(CLAVE_EN_CURSO)
+    })
+    return true
+  } catch {
+    return false
+  }
+}
+
+// Si quedó una grabación sin terminar (Safari se cerró o se recargó la página
+// mientras se grababa), arma el video con los trozos que llegaron a guardarse.
+export async function cargarGrabacionCortada(): Promise<GrabacionCortada | null> {
+  try {
+    const datos = await ejecutar<GrabacionEnCurso | undefined>(
+      NOMBRE_STORE,
+      'readonly',
+      (store) => store.get(CLAVE_EN_CURSO)
+    )
+    if (!datos) return null
+
+    const tramos = await ejecutar<unknown[]>(
+      NOMBRE_STORE_TRAMOS,
+      'readonly',
+      (store) => store.getAll()
+    )
+    const blobs = (Array.isArray(tramos) ? tramos : []).filter(
+      (tramo): tramo is Blob => tramo instanceof Blob
+    )
+    if (blobs.length === 0) return null
+
+    const tipo = datos.mimeType || blobs[0].type || 'video/mp4'
+    return {
+      ...datos,
+      mimeType: tipo,
+      blob: new Blob(blobs, { type: tipo }),
+      tramos: blobs.length,
+    }
+  } catch {
+    return null
   }
 }

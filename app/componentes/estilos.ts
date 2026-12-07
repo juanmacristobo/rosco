@@ -197,6 +197,7 @@ export const ESTILO_PANTALLA_REVISION: CSSProperties = {
   paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 16px)',
   paddingLeft: 'calc(env(safe-area-inset-left, 0px) + 16px)',
   background: 'rgba(0, 0, 0, 0.95)',
+  overflowY: 'auto',
 }
 
 export const ESTILO_AVISO_RECUPERADA: CSSProperties = {

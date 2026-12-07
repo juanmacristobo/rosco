@@ -3,9 +3,13 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 
 import {
+  agregarTramo,
   borrarGrabacion,
+  borrarGrabacionEnCurso,
   cargarGrabacion,
+  cargarGrabacionCortada,
   guardarGrabacion,
+  iniciarGrabacionEnCurso,
 } from '../lib/almacenamiento'
 import {
   AUDIO_CONSTRAINTS,
@@ -124,6 +128,10 @@ export function useGrabacion({
   // adelanta a un guardado que sigue en curso (si no, lo descartado reaparece).
   const colaRespaldoRef = useRef<Promise<void>>(Promise.resolve())
   const versionRespaldoRef = useRef(0)
+  // Cola de escrituras de trozos mientras se graba: mantiene el orden y deja
+  // que el borrado final espere a que termine la última escritura.
+  const colaTramosRef = useRef<Promise<unknown>>(Promise.resolve())
+  const indiceTramoRef = useRef(0)
 
   const [estadoGrabacion, setEstadoGrabacion] = useState<EstadoGrabacion>('inactivo')
   const [estadoRecorder, setEstadoRecorder] =
@@ -331,8 +339,28 @@ export function useGrabacion({
       recorderRef.current = recorder
       chunksRef.current = []
 
+      // Respaldo por trozos: si Safari se cierra en plena partida, al volver a
+      // abrir se arma el video con lo que alcanzó a guardarse.
+      const tipoInicial = recorder.mimeType || mimeType || ''
+      indiceTramoRef.current = 0
+      colaTramosRef.current = colaTramosRef.current
+        .catch(() => undefined)
+        .then(() =>
+          iniciarGrabacionEnCurso({
+            mimeType: tipoInicial,
+            creadoEn: Date.now(),
+            nombre: crearNombreArchivo(tipoInicial || 'video/mp4'),
+          })
+        )
+
       recorder.ondataavailable = (event) => {
-        if (event.data.size > 0) chunksRef.current.push(event.data)
+        if (event.data.size === 0) return
+        chunksRef.current.push(event.data)
+        const indice = indiceTramoRef.current++
+        const tramo = event.data
+        colaTramosRef.current = colaTramosRef.current
+          .catch(() => undefined)
+          .then(() => agregarTramo(indice, tramo))
       }
 
       recorder.onstart = () => {
@@ -394,6 +422,11 @@ export function useGrabacion({
               nombre: archivo.name,
             })
             await actualizarInfoPersistencia(false)
+            // Con el video completo a salvo ya no hacen falta los trozos.
+            if (ok) {
+              await colaTramosRef.current.catch(() => undefined)
+              await borrarGrabacionEnCurso()
+            }
             if (desmontadoRef.current) return
             // Si se descartó mientras se guardaba, no se muestra el estado viejo.
             if (version !== versionRespaldoRef.current) return
@@ -572,9 +605,8 @@ export function useGrabacion({
     dispatchRef.current({ tipo: 'REINICIAR' })
   }
 
+  // La confirmación la pide la pantalla con DialogoConfirmacion.
   function grabarDeNuevo() {
-    if (!window.confirm('¿Descartar este video? Si no lo guardaste, se pierde.')) return
-
     if (urlGrabacionRef.current) {
       URL.revokeObjectURL(urlGrabacionRef.current)
       urlGrabacionRef.current = null
@@ -583,6 +615,8 @@ export function useGrabacion({
     versionRespaldoRef.current += 1
     colaRespaldoRef.current = colaRespaldoRef.current
       .then(async () => {
+        await colaTramosRef.current.catch(() => undefined)
+        await borrarGrabacionEnCurso()
         await borrarGrabacion()
       })
       .catch(() => undefined)
@@ -692,6 +726,54 @@ export function useGrabacion({
     let cancelado = false
 
     void (async () => {
+      const cortada = await cargarGrabacionCortada()
+      if (cancelado || desmontadoRef.current) return
+
+      if (cortada) {
+        const tipo = cortada.mimeType
+        const archivo = new File([cortada.blob], cortada.nombre, {
+          type: tipo.split(';')[0],
+        })
+        const url = URL.createObjectURL(archivo)
+        urlGrabacionRef.current = url
+        fileRef.current = archivo
+        // Cada trozo es de 1 segundo, así que la duración es aproximada.
+        const duracion = cortada.tramos
+        setPuedeCompartir(navigator.canShare?.({ files: [archivo] }) ?? false)
+        setErrorCompartir(null)
+        setUrlGrabacion(url)
+        setInfoGrabacion({
+          mimeType: tipo,
+          tamanoMB: (cortada.blob.size / (1024 * 1024)).toFixed(2),
+          duracion,
+        })
+        setAvisoRecuperada(
+          `Recuperamos una grabación que se cortó (${formatearFecha(cortada.creadoEn)}). Puede faltarle el final.`
+        )
+        setEstadoGrabacion('revisando')
+        setEstadoRespaldo('guardando')
+        setCargandoRespaldo(false)
+
+        // Pasa a ser "la última grabación", como si hubiera terminado bien.
+        const version = ++versionRespaldoRef.current
+        colaRespaldoRef.current = colaRespaldoRef.current
+          .then(async () => {
+            const ok = await guardarGrabacion({
+              blob: cortada.blob,
+              mimeType: tipo,
+              duracionMs: duracion * 1000,
+              creadoEn: cortada.creadoEn,
+              nombre: cortada.nombre,
+            })
+            if (ok) await borrarGrabacionEnCurso()
+            if (desmontadoRef.current) return
+            if (version !== versionRespaldoRef.current) return
+            setEstadoRespaldo(ok ? 'ok' : 'error')
+          })
+          .catch(() => undefined)
+        return
+      }
+
       const registro = await cargarGrabacion()
       if (cancelado || desmontadoRef.current) return
 

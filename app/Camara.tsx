@@ -15,6 +15,7 @@ import {
 } from './componentes/BotonesJuego'
 import { CartelRespuestaOperador } from './componentes/CartelRespuestaOperador'
 import { ControlesGrabacion } from './componentes/ControlesGrabacion'
+import { DialogoConfirmacion } from './componentes/DialogoConfirmacion'
 import {
   ESTILO_BOTONES_JUEGO_COLUMNA,
   ESTILO_CANVAS,
@@ -46,6 +47,7 @@ export default function Camara() {
   const [errorAudio, setErrorAudio] = useState<string | null>(null)
   const [mostrarBanco, setMostrarBanco] = useState(false)
   const [mostrarPreparacion, setMostrarPreparacion] = useState(false)
+  const [confirmandoDescarte, setConfirmandoDescarte] = useState(false)
 
   const debug = useDebug()
 
@@ -298,7 +300,20 @@ export default function Camara() {
           onResolucion={(ancho, alto) => setResolucionGrabacion({ ancho, alto })}
           onCompartir={compartir}
           onDescargar={descargar}
-          onGrabarDeNuevo={grabarDeNuevo}
+          onGrabarDeNuevo={() => setConfirmandoDescarte(true)}
+        />
+      )}
+
+      {confirmandoDescarte && estadoGrabacion === 'revisando' && (
+        <DialogoConfirmacion
+          mensaje="¿Descartar este video? Si no lo guardaste, se pierde."
+          textoConfirmar="Descartar"
+          peligro
+          onCancelar={() => setConfirmandoDescarte(false)}
+          onConfirmar={() => {
+            setConfirmandoDescarte(false)
+            grabarDeNuevo()
+          }}
         />
       )}
 

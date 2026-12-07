@@ -22,6 +22,7 @@ import {
   validarEntrada,
   type EntradaBanco,
 } from './lib/banco'
+import { DialogoConfirmacion } from './componentes/DialogoConfirmacion'
 import { exportarBanco, importarArchivosBanco } from './lib/bancoArchivos'
 import { ALFABETO } from './lib/config'
 import { cargarConfiguracion } from './lib/configuracion'
@@ -127,6 +128,7 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
   const [formulario, setFormulario] = useState<Formulario | null>(null)
   const [errorFormulario, setErrorFormulario] = useState<string | null>(null)
   const [aviso, setAviso] = useState<Aviso | null>(null)
+  const [aBorrar, setABorrar] = useState<EntradaBanco | null>(null)
   const [ocupado, setOcupado] = useState(false)
   const [guardando, setGuardando] = useState(false)
   const inputArchivoRef = useRef<HTMLInputElement>(null)
@@ -267,12 +269,7 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
     })
   }
 
-  async function confirmarBorrado(entrada: EntradaBanco) {
-    const confirmado = window.confirm(
-      `¿Borrar la entrada "${entrada.respuesta}" de la letra ${entrada.letra}?`
-    )
-    if (!confirmado) return
-
+  async function borrar(entrada: EntradaBanco) {
     const borrado = await borrarEntrada(entrada.id)
     if (!borrado) {
       setAviso({
@@ -666,9 +663,7 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
                       </button>
                       <button
                         type="button"
-                        onClick={() => {
-                          void confirmarBorrado(entrada)
-                        }}
+                        onClick={() => setABorrar(entrada)}
                         style={{ ...ESTILO_BOTON_PELIGRO, flex: 1 }}
                       >
                         Borrar
@@ -681,6 +676,20 @@ export default function Banco({ onVolver }: { onVolver: () => void }) {
           </div>
         )}
       </div>
+
+      {aBorrar && (
+        <DialogoConfirmacion
+          mensaje={`¿Borrar la entrada "${aBorrar.respuesta}" de la letra ${aBorrar.letra}?`}
+          textoConfirmar="Borrar"
+          peligro
+          onCancelar={() => setABorrar(null)}
+          onConfirmar={() => {
+            const entrada = aBorrar
+            setABorrar(null)
+            void borrar(entrada)
+          }}
+        />
+      )}
     </div>
   )
 }
