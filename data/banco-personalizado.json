@@ -2637,5 +2637,319 @@
       "Argentina",
       "Difícil"
     ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Apellido de Benito, el pintor de los barcos de La Boca",
+    "respuesta": "Quinquela",
+    "categorias": [
+      "Argentina",
+      "Cultura general",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Nombre del jorobado de Notre Dame en la novela de Victor Hugo",
+    "respuesta": "Quasimodo",
+    "categorias": [
+      "Cultura general",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Tango de Gardel: 'Mi Buenos Aires ...'",
+    "respuesta": "querido",
+    "categorias": [
+      "Argentina",
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Apellido de Selena, la reina del tex-mex",
+    "respuesta": "Quintanilla",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Nombre de la Mancini, modelo y vedette de los 90",
+    "respuesta": "Raquel",
+    "categorias": [
+      "Farándula",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Cantante mexicana de 'Rata de dos patas'",
+    "respuesta": "Paquita",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Apodo cariñoso de Boca Juniors",
+    "respuesta": "Boquita",
+    "categorias": [
+      "Argentina",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Apellido de Mercedes, la Negra, voz de 'Gracias a la vida'",
+    "respuesta": "Sosa",
+    "categorias": [
+      "Argentina",
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Apellido de Luis Alberto, el Flaco, de Almendra y Pescado Rabioso",
+    "respuesta": "Spinetta",
+    "categorias": [
+      "Argentina",
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Apellido de Donna, la reina de la música disco",
+    "respuesta": "Summer",
+    "categorias": [
+      "Pop y música",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Cantante australiana de 'Chandelier' que se tapa la cara con una peluca",
+    "respuesta": "Sia",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "S",
+    "tipo": "contiene",
+    "pista": "Banda platense de Federico Moura, la de 'Wadu Wadu'",
+    "respuesta": "Virus",
+    "categorias": [
+      "Argentina",
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "S",
+    "tipo": "contiene",
+    "pista": "Apellido de Diego, el creador de Bombita Rodríguez",
+    "respuesta": "Capusotto",
+    "categorias": [
+      "Farándula",
+      "Argentina",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Apellido de Tina, la de 'The Best' y 'What's Love Got to Do with It'",
+    "respuesta": "Turner",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Apellido de Marcela, la hija de Mirtha Legrand",
+    "respuesta": "Tinayre",
+    "categorias": [
+      "Farándula",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Apellido de Quentin, director de 'Pulp Fiction' y 'Kill Bill'",
+    "respuesta": "Tarantino",
+    "categorias": [
+      "Cultura general",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "T",
+    "tipo": "contiene",
+    "pista": "Personaje inventado que da nombre a los Redondos: ... Rey y sus Redonditos de Ricota",
+    "respuesta": "Patricio",
+    "categorias": [
+      "Argentina",
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "T",
+    "tipo": "contiene",
+    "pista": "Apellido de Nito, el socio de Charly en Sui Generis",
+    "respuesta": "Mestre",
+    "categorias": [
+      "Argentina",
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "T",
+    "tipo": "contiene",
+    "pista": "Nombre de la Midler, la de 'The Rose' y 'Hocus Pocus'",
+    "respuesta": "Bette",
+    "categorias": [
+      "Pop y música",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Bruja de 'La sirenita' inspirada en la drag Divine",
+    "respuesta": "Úrsula",
+    "categorias": [
+      "Pop y música",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Ciudad del fin del mundo, capital de Tierra del Fuego",
+    "respuesta": "Ushuaia",
+    "categorias": [
+      "Argentina",
+      "Cultura general",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Apellido de Federico, la voz de Virus",
+    "respuesta": "Moura",
+    "categorias": [
+      "Argentina",
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Nombre artístico del Sol de México, el de 'La incondicional'",
+    "respuesta": "Luis Miguel",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Amiga de Mafalda que sueña con casarse y tener hijitos",
+    "respuesta": "Susanita",
+    "categorias": [
+      "Argentina",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Apellido de Daddy, el de 'Gasolina'",
+    "respuesta": "Yankee",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Nombre de la Ono, artista y esposa de John Lennon",
+    "respuesta": "Yoko",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "contiene",
+    "pista": "Apellido de Valeria, diva melódica argentina de los 80",
+    "respuesta": "Lynch",
+    "categorias": [
+      "Argentina",
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "contiene",
+    "pista": "Nombre del rapero West",
+    "respuesta": "Kanye",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "contiene",
+    "pista": "Apellido de Miley, la de 'Flowers'",
+    "respuesta": "Cyrus",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "contiene",
+    "pista": "Película por la que Hilary Swank ganó el Oscar en 2000: '... Don't Cry'",
+    "respuesta": "Boys",
+    "categorias": [
+      "Orgullo",
+      "Difícil"
+    ]
   }
 ]
