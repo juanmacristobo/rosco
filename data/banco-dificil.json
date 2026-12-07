@@ -1,0 +1,902 @@
+[
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Apellido de Christina, la de 'Genie in a Bottle' y 'Dirrty'",
+    "respuesta": "Aguilera",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Grupo sueco cuyo nombre sale de las iniciales de sus cuatro integrantes",
+    "respuesta": "ABBA",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Cantante de 'A quién le importa', ícono gay de la movida madrileña",
+    "respuesta": "Alaska",
+    "categorias": [
+      "Pop y música",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "A",
+    "tipo": "contiene",
+    "pista": "Apellido real de Lady Gaga: Stefani Joanne Angelina ...",
+    "respuesta": "Germanotta",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Apellido de Kate, la de 'Wuthering Heights' y 'Running Up That Hill'",
+    "respuesta": "Bush",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Grupo de chicas que salió del reality 'Popstars' en 2001",
+    "respuesta": "Bandana",
+    "categorias": [
+      "Argentina",
+      "Farándula",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Película de Ang Lee de 2005 sobre dos vaqueros enamorados: '... Mountain'",
+    "respuesta": "Brokeback",
+    "categorias": [
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "B",
+    "tipo": "contiene",
+    "pista": "Musical de Bob Fosse de 1972 por el que Liza Minnelli ganó el Oscar",
+    "respuesta": "Cabaret",
+    "categorias": [
+      "Pop y música",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "B",
+    "tipo": "contiene",
+    "pista": "Apellido del autor argentino de 'El Aleph' y 'Ficciones'",
+    "respuesta": "Borges",
+    "categorias": [
+      "Cultura general",
+      "Argentina",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Álbum de Lady Gaga de 2020 con 'Rain on Me' y 'Stupid Love'",
+    "respuesta": "Chromatica",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Nombre de la cantante británica cuyo álbum 'brat' pintó de verde lima el verano de 2024",
+    "respuesta": "Charli",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "C",
+    "tipo": "contiene",
+    "pista": "Trío español de 'Mujer contra mujer' y 'Hijo de la Luna'",
+    "respuesta": "Mecano",
+    "categorias": [
+      "Pop y música",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Drag queen musa de John Waters, protagonista de 'Pink Flamingos'",
+    "respuesta": "Divine",
+    "categorias": [
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Apellido de Celine, la de 'My Heart Will Go On'",
+    "respuesta": "Dion",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "D",
+    "tipo": "contiene",
+    "pista": "Canción de Lady Gaga de 2011 sobre el apóstol traidor",
+    "respuesta": "Judas",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "D",
+    "tipo": "contiene",
+    "pista": "Cantante británica de '21' y 'Rolling in the Deep'",
+    "respuesta": "Adele",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Apellido de Cynthia, la Elphaba de 'Wicked' en el cine",
+    "respuesta": "Erivo",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Apellido de Missy, la rapera de 'Get Ur Freak On'",
+    "respuesta": "Elliott",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Dúo británico de synth-pop de 'A Little Respect'",
+    "respuesta": "Erasure",
+    "categorias": [
+      "Pop y música",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "E",
+    "tipo": "contiene",
+    "pista": "Apellido de Tita, la actriz y cantante de 'Se dice de mí'",
+    "respuesta": "Merello",
+    "categorias": [
+      "Argentina",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Película de 1983 de la soldadora que soñaba con ser bailarina",
+    "respuesta": "Flashdance",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Álbum de Taylor Swift de 2020, grabado en pandemia, con 'cardigan'",
+    "respuesta": "folklore",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Nombre de la actriz que hizo de Laisa en 'Los Roldán', pionera trans de la tele",
+    "respuesta": "Florencia",
+    "categorias": [
+      "Farándula",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "F",
+    "tipo": "contiene",
+    "pista": "Apellido de Bob, director de 'Cabaret' y 'All That Jazz'",
+    "respuesta": "Fosse",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Apellido de Judy, la Dorothy de 'El mago de Oz'",
+    "respuesta": "Garland",
+    "categorias": [
+      "Pop y música",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Apellido de Gloria, la de 'I Will Survive'",
+    "respuesta": "Gaynor",
+    "categorias": [
+      "Pop y música",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Apellido del humorista que hizo de Mamá Cora en 'Esperando la carroza'",
+    "respuesta": "Gasalla",
+    "categorias": [
+      "Farándula",
+      "Argentina",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "G",
+    "tipo": "contiene",
+    "pista": "Apellido de Lizy, humorista y conductora trans argentina",
+    "respuesta": "Tagliani",
+    "categorias": [
+      "Farándula",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "G",
+    "tipo": "contiene",
+    "pista": "Dúo de Charly García y Nito Mestre: Sui ...",
+    "respuesta": "Generis",
+    "categorias": [
+      "Argentina",
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "H",
+    "tipo": "empieza",
+    "pista": "Serie de Netflix basada en el cómic de Alice Oseman sobre Nick y Charlie",
+    "respuesta": "Heartstopper",
+    "categorias": [
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "H",
+    "tipo": "empieza",
+    "pista": "Personaje de Miley Cyrus en Disney Channel: ... Montana",
+    "respuesta": "Hannah",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "H",
+    "tipo": "contiene",
+    "pista": "Apellido de Sandra, la de 'Puerto Pollensa'",
+    "respuesta": "Mihanovich",
+    "categorias": [
+      "Argentina",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "H",
+    "tipo": "contiene",
+    "pista": "Álbum de Michael Jackson de 1982, el más vendido de la historia",
+    "respuesta": "Thriller",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Apellido de Julio y de su hijo Enrique",
+    "respuesta": "Iglesias",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Personaje mitológico que voló tan cerca del sol que se le derritieron las alas de cera",
+    "respuesta": "Ícaro",
+    "categorias": [
+      "Cultura general",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "I",
+    "tipo": "contiene",
+    "pista": "Cantante de cumbia de 'No me arrepiento de este amor', venerada como santa popular",
+    "respuesta": "Gilda",
+    "categorias": [
+      "Argentina",
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "I",
+    "tipo": "contiene",
+    "pista": "Película de 1994 de tres drags que cruzan el desierto australiano en micro",
+    "respuesta": "Priscilla",
+    "categorias": [
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "J",
+    "tipo": "empieza",
+    "pista": "Apellido de Grace, la de 'Pull Up to the Bumper'",
+    "respuesta": "Jones",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "J",
+    "tipo": "empieza",
+    "pista": "Nombre de la menor de los Jackson, la de 'Rhythm Nation'",
+    "respuesta": "Janet",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Cantante islandesa de 'Army of Me' y 'Human Behaviour'",
+    "respuesta": "Björk",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Nombre de pila de Quino, el creador de Mafalda",
+    "respuesta": "Joaquín",
+    "categorias": [
+      "Argentina",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "K",
+    "tipo": "empieza",
+    "pista": "Nombre de la cantante de 'I Kissed a Girl' y 'Teenage Dream'",
+    "respuesta": "Katy",
+    "categorias": [
+      "Pop y música",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "K",
+    "tipo": "empieza",
+    "pista": "Apellido de Frida, la pintora mexicana de las cejas unidas",
+    "respuesta": "Kahlo",
+    "categorias": [
+      "Cultura general",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "K",
+    "tipo": "contiene",
+    "pista": "Doctor de 'The Rocky Horror Picture Show': ...-N-Furter",
+    "respuesta": "Frank",
+    "categorias": [
+      "Pop y música",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Álbum visual de Beyoncé de 2016, el de 'Formation'",
+    "respuesta": "Lemonade",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Apellido de Annie, la voz de Eurythmics",
+    "respuesta": "Lennox",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Nombre de la cantante de 'Born to Die' y 'Summertime Sadness'",
+    "respuesta": "Lana",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "L",
+    "tipo": "contiene",
+    "pista": "Apellido de Oscar, autor de 'El retrato de Dorian Gray', preso por ser gay",
+    "respuesta": "Wilde",
+    "categorias": [
+      "Cultura general",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Almodóvar ganó el Oscar con 'Todo sobre mi ...'",
+    "respuesta": "madre",
+    "categorias": [
+      "Cultura general",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Apellido de Harvey, el primer político abiertamente gay electo en California",
+    "respuesta": "Milk",
+    "categorias": [
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Película ganadora del Oscar 2017 sobre un chico negro y gay de Miami",
+    "respuesta": "Moonlight",
+    "categorias": [
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Apellido de Kylie, la princesa del pop australiana",
+    "respuesta": "Minogue",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Película de Luca Guadagnino de 2017: 'Llámame por tu ...'",
+    "respuesta": "nombre",
+    "categorias": [
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Apellido de Olivia, la Sandy de 'Grease'",
+    "respuesta": "Newton-John",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "N",
+    "tipo": "contiene",
+    "pista": "Dúo de los hermanos Galán, famoso por sus peleas cantadas",
+    "respuesta": "Pimpinela",
+    "categorias": [
+      "Argentina",
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Novela de Virginia Woolf cuyo protagonista cambia de sexo con los siglos",
+    "respuesta": "Orlando",
+    "categorias": [
+      "Cultura general",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Apellido de Natalia, protagonista de 'Muñeca brava' y cantante de 'Cambio dolor'",
+    "respuesta": "Oreiro",
+    "categorias": [
+      "Farándula",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "O",
+    "tipo": "contiene",
+    "pista": "Apellido de David, el de 'Heroes' y 'Space Oddity'",
+    "respuesta": "Bowie",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Apellido del autor de 'El beso de la mujer araña'",
+    "respuesta": "Puig",
+    "categorias": [
+      "Cultura general",
+      "Orgullo",
+      "Argentina",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "P",
+    "tipo": "contiene",
+    "pista": "Grupo británico de 'Wannabe': las ... Girls",
+    "respuesta": "Spice",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "P",
+    "tipo": "contiene",
+    "pista": "Canción de Lady Gaga con Beyoncé de 2010",
+    "respuesta": "Telephone",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Seudónimo de Joaquín Lavado, el creador de Mafalda",
+    "respuesta": "Quino",
+    "categorias": [
+      "Argentina",
+      "Cultura general",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Caballero andante de La Mancha creado por Cervantes",
+    "respuesta": "Quijote",
+    "categorias": [
+      "Cultura general",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Apellido de Diana, la de 'I'm Coming Out'",
+    "respuesta": "Ross",
+    "categorias": [
+      "Pop y música",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Apellido de la familia de la tira de 2004 con Florencia de la V",
+    "respuesta": "Roldán",
+    "categorias": [
+      "Farándula",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "R",
+    "tipo": "contiene",
+    "pista": "Productor argentino de las 'Music Sessions', cuyo nombre es Gonzalo Conde",
+    "respuesta": "Bizarrap",
+    "categorias": [
+      "Argentina",
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Lo que dice RuPaul cuando una drag se queda: '..., you stay'",
+    "respuesta": "Shantay",
+    "categorias": [
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Apellido de Jimmy, la voz de 'Smalltown Boy' de Bronski Beat",
+    "respuesta": "Somerville",
+    "categorias": [
+      "Pop y música",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Apellido de Bonnie, la de 'Total Eclipse of the Heart'",
+    "respuesta": "Tyler",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "T",
+    "tipo": "contiene",
+    "pista": "Álbum de Charli XCX de 2024 con la tapa verde lima",
+    "respuesta": "brat",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Banda irlandesa de Bono y The Edge",
+    "respuesta": "U2",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Himno de Gloria Gaynor: 'I Will ...'",
+    "respuesta": "Survive",
+    "categorias": [
+      "Pop y música",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Nombre de la Spice Girl 'Posh', esposa de David Beckham",
+    "respuesta": "Victoria",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Grupo de 'YMCA' y 'Macho Man': ... People",
+    "respuesta": "Village",
+    "categorias": [
+      "Pop y música",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "V",
+    "tipo": "contiene",
+    "pista": "Apellido de Pedro, director de 'Mujeres al borde de un ataque de nervios'",
+    "respuesta": "Almodóvar",
+    "categorias": [
+      "Cultura general",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "W",
+    "tipo": "empieza",
+    "pista": "Apellido de Andy, el artista de las latas de sopa Campbell",
+    "respuesta": "Warhol",
+    "categorias": [
+      "Cultura general",
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "W",
+    "tipo": "empieza",
+    "pista": "Apellido de John, director de 'Pink Flamingos' y 'Hairspray'",
+    "respuesta": "Waters",
+    "categorias": [
+      "Orgullo",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "W",
+    "tipo": "empieza",
+    "pista": "Apellido de Virginia, autora de 'Orlando' y 'La señora Dalloway'",
+    "respuesta": "Woolf",
+    "categorias": [
+      "Cultura general",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "X",
+    "tipo": "empieza",
+    "pista": "Lo que va después de 'Charli' en el nombre de la cantante de 'brat'",
+    "respuesta": "XCX",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "X",
+    "tipo": "empieza",
+    "pista": "Película musical de 1980 con Olivia Newton-John y patines",
+    "respuesta": "Xanadu",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Dúo sueco de 'It Must Have Been Love'",
+    "respuesta": "Roxette",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Canción de Britney Spears de 2003 sobre un amor que envenena",
+    "respuesta": "Toxic",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Apodo de Amalia González, exvedette de los 80 que fue novia de Javier Milei",
+    "respuesta": "Yuyito",
+    "categorias": [
+      "Farándula",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "contiene",
+    "pista": "Nombre de la Cyrus, la de 'Flowers' y 'Wrecking Ball'",
+    "respuesta": "Miley",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Z",
+    "tipo": "empieza",
+    "pista": "Personaje glam de David Bowie: ... Stardust",
+    "respuesta": "Ziggy",
+    "categorias": [
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Z",
+    "tipo": "contiene",
+    "pista": "Apellido de Fito, el de 'El amor después del amor'",
+    "respuesta": "Páez",
+    "categorias": [
+      "Argentina",
+      "Pop y música",
+      "Difícil"
+    ]
+  },
+  {
+    "letra": "Z",
+    "tipo": "contiene",
+    "pista": "Nombre de pila de Bizarrap",
+    "respuesta": "Gonzalo",
+    "categorias": [
+      "Argentina",
+      "Difícil"
+    ]
+  }
+]
