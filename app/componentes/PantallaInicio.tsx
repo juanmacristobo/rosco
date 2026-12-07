@@ -40,15 +40,22 @@ export function PantallaInicio({
         </BotonFlotante>
       )}
 
+      <BotonFlotante
+        variante="nativo"
+        tamano={TAMANO_EMPEZAR}
+        onClick={onEmpezar}
+        disabled={iniciando}
+      >
+        {iniciando ? 'Abriendo…' : 'Empezar'}
+      </BotonFlotante>
+
       {onPartidaRapida && (
         <BotonFlotante
-          variante="nativo"
-          tamano={TAMANO_EMPEZAR}
+          variante="banco"
           onClick={onPartidaRapida}
           disabled={iniciando}
-          estilo={{ width: 'auto', minWidth: 260, padding: '0 24px', background: '#30d158', color: '#111' }}
         >
-          {iniciando ? 'Abriendo…' : 'Partida rápida'}
+          Partida rápida
         </BotonFlotante>
       )}
 
@@ -63,15 +70,6 @@ export function PantallaInicio({
           {aviso}
         </p>
       )}
-
-      <BotonFlotante
-        variante="nativo"
-        tamano={TAMANO_EMPEZAR}
-        onClick={onEmpezar}
-        disabled={iniciando}
-      >
-        {iniciando ? 'Abriendo…' : 'Empezar'}
-      </BotonFlotante>
 
       <BotonFlotante
         variante="banco"

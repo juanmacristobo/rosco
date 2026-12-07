@@ -14,17 +14,43 @@ function elegirVoz(): SpeechSynthesisVoice | null {
   return vozElegida
 }
 
-export function anunciar(texto: string): void {
+let pendiente: number | null = null
+
+// demoraMs: para no pisarse con un efecto de sonido que suena en el mismo toque
+// (en iOS el efecto puede cortar la voz).
+export function anunciar(texto: string, demoraMs = 0): void {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
 
+  if (pendiente !== null) {
+    window.clearTimeout(pendiente)
+    pendiente = null
+  }
+
+  if (demoraMs > 0) {
+    pendiente = window.setTimeout(() => {
+      pendiente = null
+      decir(texto)
+    }, demoraMs)
+    return
+  }
+
+  decir(texto)
+}
+
+function decir(texto: string) {
   try {
     const sintesis = window.speechSynthesis
-    sintesis.cancel()
+    // En iOS, cancel() seguido de speak() a veces descarta la frase nueva:
+    // se cancela solo si hay algo sonando.
+    if (sintesis.speaking || sintesis.pending) sintesis.cancel()
+    // Safari puede dejar la síntesis en pausa después de una interrupción.
+    sintesis.resume()
     const frase = new SpeechSynthesisUtterance(texto)
     const voz = elegirVoz()
     if (voz) frase.voice = voz
     frase.lang = voz?.lang ?? 'es-AR'
     frase.rate = 1
+    frase.volume = 1
     sintesis.speak(frase)
   } catch {
     // Sin voz el juego sigue igual.

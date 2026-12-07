@@ -683,6 +683,13 @@ function dibujarTextos(
   }
 }
 
+// Modo equipos: quién responde la primera letra del turno, debajo del cartel.
+function dibujarRespondeCartel(ctx: CanvasRenderingContext2D, datos: DatosDibujo, y: number) {
+  if (!datos.responde) return
+  const texto = ajustarTexto(ctx, `Responde: ${datos.responde}`, CANVAS_ANCHO - 200, 60, 36)
+  dibujarTextoConContorno(ctx, texto, CANVAS_ANCHO / 2, y, 'center', COLOR_DESTACADO)
+}
+
 function dibujarCartel(
   ctx: CanvasRenderingContext2D,
   datos: DatosDibujo,
@@ -704,6 +711,7 @@ function dibujarCartel(
       CARTEL_Y + anim.cartel.desplazamiento,
       'center'
     )
+    dibujarRespondeCartel(ctx, datos, CARTEL_Y + 100 + anim.cartel.desplazamiento)
   }
 
   if (datos.fase === 'esperandoTurno') {
@@ -715,6 +723,7 @@ function dibujarCartel(
       CARTEL_ESPERA_Y + anim.cartel.desplazamiento,
       'center'
     )
+    dibujarRespondeCartel(ctx, datos, CARTEL_ESPERA_Y + 100 + anim.cartel.desplazamiento)
   }
 
   ctx.restore()

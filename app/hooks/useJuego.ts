@@ -38,7 +38,8 @@ function anunciarTurno(juego: Juego) {
 function anunciarQuienResponde(juego: Juego) {
   if (!cargarPreferencias().voz) return
   const responde = quienResponde(juego.jugadores[juego.turno])
-  if (responde) anunciar(responde)
+  // Se espera a que termine el sonido de acierto.
+  if (responde) anunciar(`Responde ${responde}`, 700)
 }
 
 function enCurso(juego: Juego): boolean {
