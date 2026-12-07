@@ -12,6 +12,7 @@ export function BotonFlotante({
   onClick,
   disabled,
   ariaBusy,
+  ariaLabel,
   children,
 }: {
   variante: VarianteBoton
@@ -21,6 +22,7 @@ export function BotonFlotante({
   onClick?: () => void
   disabled?: boolean
   ariaBusy?: boolean
+  ariaLabel?: string
   children: ReactNode
 }) {
   return (
@@ -29,6 +31,8 @@ export function BotonFlotante({
       onClick={onClick}
       disabled={disabled}
       aria-busy={ariaBusy}
+      aria-label={ariaLabel}
+      title={ariaLabel}
       style={{
         ...VARIANTES_BOTON[variante],
         ...posicion,
