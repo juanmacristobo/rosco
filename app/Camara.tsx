@@ -28,6 +28,7 @@ import { PantallaInicio } from './componentes/PantallaInicio'
 import { cargarConfiguracion, hayConfiguracionGuardada } from './lib/configuracion'
 import { armarPartidaRapida } from './lib/partidaRapida'
 import { cargarBanco } from './lib/almacenamiento'
+import { cargarBancoFamilia } from './lib/bancoFamilia'
 import type { EntradaBanco } from './lib/banco'
 import { PantallaRevision } from './componentes/PantallaRevision'
 import { VideoInvisible } from './componentes/VideoInvisible'
@@ -84,14 +85,16 @@ export default function Camara() {
     })
   }, [mostrarBanco, mostrarPreparacion])
 
-  // Al abrir la app se trae el banco de la nube (si está configurada). Durante
-  // la partida no se usa la red: el juego lee el banco local.
+  // Al abrir la app se suman las palabras de Familia (solo la primera vez) y se
+  // trae el banco de la nube (si está configurada). Durante la partida no se usa
+  // la red: el juego lee el banco local.
   useEffect(() => {
-    if (nubeConfigurada()) {
-      void sincronizar().then(() => cargarBanco()).then((banco) => {
+    void cargarBancoFamilia()
+      .then(() => (nubeConfigurada() ? sincronizar() : undefined))
+      .then(() => cargarBanco())
+      .then((banco) => {
         bancoRef.current = banco
       })
-    }
   }, [])
 
   const {

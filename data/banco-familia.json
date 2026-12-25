@@ -1,0 +1,2045 @@
+[
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Apellido de Raúl, el presidente que asumió en 1983 con la vuelta de la democracia",
+    "respuesta": "Alfonsín",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Se enhebra para coser un botón",
+    "respuesta": "aguja",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Aparato que sube y baja gente en los edificios",
+    "respuesta": "ascensor",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Condimento con dientes que espanta a los vampiros",
+    "respuesta": "ajo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Ahí apoyás la cabeza para dormir",
+    "respuesta": "almohada",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "La mamá de tu mamá",
+    "respuesta": "abuela",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Se les tira a los novios a la salida de la iglesia",
+    "respuesta": "arroz",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "A",
+    "tipo": "contiene",
+    "pista": "Se rompe en los cumpleaños y caen caramelos",
+    "respuesta": "piñata",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Juguete de madera: una bola con agujero, un piolín y un palito",
+    "respuesta": "balero",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Ciudad del lago Nahuel Huapi, clásica del viaje de egresados",
+    "respuesta": "Bariloche",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Género romántico de Armando Manzanero y Los Panchos",
+    "respuesta": "bolero",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Apellido de Carlitos, el que preguntaba qué gusto tiene la sal",
+    "respuesta": "Balá",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Base esponjosa de la torta de cumpleaños",
+    "respuesta": "bizcochuelo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Papelito que te daba el colectivero al pagar el viaje",
+    "respuesta": "boleto",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Juguete de papel y cañas que se remonta los días de viento",
+    "respuesta": "barrilete",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "B",
+    "tipo": "contiene",
+    "pista": "Se clava en la arena para tener sombra en la playa",
+    "respuesta": "sombrilla",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Tenía cinta y se rebobinaba con una birome",
+    "respuesta": "casete",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Juego de naipes con dos mazos en el que se juntan siete cartas iguales",
+    "respuesta": "canasta",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Transporte con número de línea, orgullo de los porteños",
+    "respuesta": "colectivo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Fiesta de febrero con corsos, murgas y bombitas de agua",
+    "respuesta": "carnaval",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Nombre artístico de Castaña, el de 'Café La Humedad'",
+    "respuesta": "Cacho",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Te hace llorar cuando la picás",
+    "respuesta": "cebolla",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Hay que cerrarla bien para que no gotee",
+    "respuesta": "canilla",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "C",
+    "tipo": "contiene",
+    "pista": "Era de vinilo y giraba en el tocadiscos",
+    "respuesta": "disco",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Juego de fichas con puntitos que se ponen en hilera",
+    "respuesta": "dominó",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Relleno clásico de los panqueques y los alfajores argentinos",
+    "respuesta": "dulce de leche",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Lo usa la modista en la mano para no pincharse",
+    "respuesta": "dedal",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Si es postiza, de noche queda en un vaso con agua",
+    "respuesta": "dentadura",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Se compra en el puesto de la esquina y trae las noticias",
+    "respuesta": "diario",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Día de los ravioles en familia y el fútbol",
+    "respuesta": "domingo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Te hace abrir la boca y le tenemos miedo por el torno",
+    "respuesta": "dentista",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "D",
+    "tipo": "contiene",
+    "pista": "Apellido de Silvio, conductor de 'Grandes valores del tango'",
+    "respuesta": "Soldán",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "D",
+    "tipo": "contiene",
+    "pista": "Mantiene fría la comida y se llena de imanes",
+    "respuesta": "heladera",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Puede ser de carne o de jamón y queso, y se le hace el repulgue",
+    "respuesta": "empanada",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Se pega en el sobre para mandar una carta",
+    "respuesta": "estampilla",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Juego de cartas españolas en el que hay que sumar quince",
+    "respuesta": "escoba",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Mes en el que llegan los Reyes Magos",
+    "respuesta": "enero",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Así le decía el pueblo a la esposa de Perón que murió en 1952",
+    "respuesta": "Evita",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Celeste y blanca, se prende en el pecho en las fechas patrias",
+    "respuesta": "escarapela",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Ahí te mirás para peinarte",
+    "respuesta": "espejo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "E",
+    "tipo": "contiene",
+    "pista": "La mamá de tu marido o de tu esposa",
+    "respuesta": "suegra",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Apellido de René, el cirujano argentino del bypass",
+    "respuesta": "Favaloro",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Palito con cabeza que se raspa en la cajita para prender fuego",
+    "respuesta": "fósforo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Postre con caramelo que se pide mixto, con crema y dulce de leche",
+    "respuesta": "flan",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Apellido del argentino cinco veces campeón mundial de Fórmula 1",
+    "respuesta": "Fangio",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Nombre que eligió Bergoglio cuando lo hicieron Papa",
+    "respuesta": "Francisco",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Abriga la cama en invierno",
+    "respuesta": "frazada",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Moñitos, tirabuzones y tallarines son distintos tipos de esto",
+    "respuesta": "fideos",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "F",
+    "tipo": "contiene",
+    "pista": "Antes era a disco y estaba fijo en el living",
+    "respuesta": "teléfono",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "'El Zorzal Criollo', que cada día canta mejor",
+    "respuesta": "Gardel",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Prenda blanca que se usa en la escuela pública",
+    "respuesta": "guardapolvo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Tiene seis cuerdas y acompaña las zambas",
+    "respuesta": "guitarra",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Lo que se grita cuando la pelota entra al arco",
+    "respuesta": "gol",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Maní con azúcar acaramelada que se vende calentito en la calle",
+    "respuesta": "garrapiñada",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Nombre de Vilas, el gran tenista argentino",
+    "respuesta": "Guillermo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Pone huevos y dice 'co co co'",
+    "respuesta": "gallina",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "G",
+    "tipo": "contiene",
+    "pista": "Así se le dice a un peso en lunfardo: 'no tengo un...'",
+    "respuesta": "mango",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "H",
+    "tipo": "empieza",
+    "pista": "Se pide en cucurucho o en vasito, de dos gustos",
+    "respuesta": "helado",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "H",
+    "tipo": "empieza",
+    "pista": "Juego de la plaza que va y viene",
+    "respuesta": "hamaca",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "H",
+    "tipo": "empieza",
+    "pista": "Se pone en el vaso para enfriar la bebida",
+    "respuesta": "hielo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "H",
+    "tipo": "empieza",
+    "pista": "Se canta de pie en los actos y dice 'Oíd, mortales'",
+    "respuesta": "himno",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "H",
+    "tipo": "empieza",
+    "pista": "Insecto trabajador que lleva hojitas en fila",
+    "respuesta": "hormiga",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "H",
+    "tipo": "empieza",
+    "pista": "Se pasa por el ojo de la aguja",
+    "respuesta": "hilo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "H",
+    "tipo": "contiene",
+    "pista": "La llevan los chicos al colegio en la espalda",
+    "respuesta": "mochila",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "H",
+    "tipo": "contiene",
+    "pista": "Va sobre la cama, y dicen que algunos guardan la plata abajo",
+    "respuesta": "colchón",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "H",
+    "tipo": "contiene",
+    "pista": "Nombre artístico de la actriz y cantante Guevara",
+    "respuesta": "Nacha",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Se pega en la puerta de la heladera",
+    "respuesta": "imán",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Estación del locro y la bufanda",
+    "respuesta": "invierno",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Nombre de la 'Coca' Sarli",
+    "respuesta": "Isabel",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "País con forma de bota del que vinieron muchos de nuestros abuelos",
+    "respuesta": "Italia",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Suba constante de los precios, vieja conocida de los argentinos",
+    "respuesta": "inflación",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Nombre de Pereyra, el gaucho de Fontanarrosa que tenía al perro Mendieta",
+    "respuesta": "Inodoro",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Lo apagan los bomberos",
+    "respuesta": "incendio",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "I",
+    "tipo": "contiene",
+    "pista": "Apellido de Gerardo, el que hacía cortar la manzana en la tele",
+    "respuesta": "Sofovich",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "I",
+    "tipo": "contiene",
+    "pista": "Carne rebozada que también se come a la napolitana",
+    "respuesta": "milanesa",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "J",
+    "tipo": "empieza",
+    "pista": "Lo que se cobra después de trabajar toda la vida",
+    "respuesta": "jubilación",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "J",
+    "tipo": "empieza",
+    "pista": "Hace espuma y se resbala en la ducha",
+    "respuesta": "jabón",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "J",
+    "tipo": "empieza",
+    "pista": "Flor blanca muy perfumada que se vende en ramitos",
+    "respuesta": "jazmín",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "J",
+    "tipo": "empieza",
+    "pista": "La usa la enfermera para dar la inyección",
+    "respuesta": "jeringa",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "J",
+    "tipo": "empieza",
+    "pista": "Va con queso en el sándwich de miga",
+    "respuesta": "jamón",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "J",
+    "tipo": "empieza",
+    "pista": "Pantalón cómodo de gimnasia",
+    "respuesta": "jogging",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Juego de tablero con reyes, alfiles y peones",
+    "respuesta": "ajedrez",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Animal de orejas largas que el mago saca de la galera",
+    "respuesta": "conejo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "K",
+    "tipo": "empieza",
+    "pista": "Negocio de golosinas y cigarrillos",
+    "respuesta": "kiosco",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "K",
+    "tipo": "empieza",
+    "pista": "Feria con juegos y premios en la escuela o la parroquia",
+    "respuesta": "kermés",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "K",
+    "tipo": "empieza",
+    "pista": "Son mil gramos",
+    "respuesta": "kilo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "K",
+    "tipo": "empieza",
+    "pista": "Bata tradicional japonesa",
+    "respuesta": "kimono",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "K",
+    "tipo": "empieza",
+    "pista": "Apellido del 'Matador', goleador argentino del Mundial 78",
+    "respuesta": "Kempes",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "K",
+    "tipo": "empieza",
+    "pista": "Arte marcial japonés con cinturones de colores",
+    "respuesta": "karate",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "K",
+    "tipo": "empieza",
+    "pista": "Salsa roja para las papas fritas y las hamburguesas",
+    "respuesta": "ketchup",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "K",
+    "tipo": "empieza",
+    "pista": "Animalito australiano que vive abrazado a los eucaliptos",
+    "respuesta": "koala",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "K",
+    "tipo": "empieza",
+    "pista": "Fruta marrón con pelitos por fuera y verde por dentro",
+    "respuesta": "kiwi",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "K",
+    "tipo": "contiene",
+    "pista": "Capital de Japón",
+    "respuesta": "Tokio",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Guiso de maíz típico del 25 de Mayo",
+    "respuesta": "locro",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Juego de cartones y bolillas que se cantan en familia",
+    "respuesta": "lotería",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Nombre de Prodan, el cantante de Sumo",
+    "respuesta": "Luca",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Nombre de Lamarque, la actriz y cantante que triunfó en México",
+    "respuesta": "Libertad",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Los necesitás para leer la letra chica",
+    "respuesta": "lentes",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Blanquea la ropa blanca y arruina la de color",
+    "respuesta": "lavandina",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Abre la puerta de tu casa",
+    "respuesta": "llave",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Ahí llegó el hombre en 1969",
+    "respuesta": "Luna",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "L",
+    "tipo": "contiene",
+    "pista": "Apodo de Ramón Ortega, el de 'La felicidad'",
+    "respuesta": "Palito",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Se ceba, tiene bombilla y pasa de mano en mano",
+    "respuesta": "mate",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Islas de la guerra de 1982",
+    "respuesta": "Malvinas",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Apellido de Carlos, el boxeador santafesino campeón del mundo",
+    "respuesta": "Monzón",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Fiambre arrollado con huevo y zanahoria, típico de las Fiestas",
+    "respuesta": "matambre",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "La nena de Quino que odia la sopa",
+    "respuesta": "Mafalda",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Apellido del Flaco, técnico de la Selección campeona del 78",
+    "respuesta": "Menotti",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Personaje de Juan Carlos Altavista, con sombrero y escarbadientes",
+    "respuesta": "Minguito",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Factura que se moja en el café con leche",
+    "respuesta": "medialuna",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Se festeja el 25 de diciembre",
+    "respuesta": "Navidad",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Los hijos de tus hijos",
+    "respuesta": "nietos",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Programa de la tarde con amores, villanos y muchísimos capítulos",
+    "respuesta": "novela",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Nombre de Locche, el boxeador al que llamaban 'El Intocable'",
+    "respuesta": "Nicolino",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Se carga en la estación de servicio",
+    "respuesta": "nafta",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Fruto seco de cáscara dura que por dentro parece un cerebrito",
+    "respuesta": "nuez",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Lo arman los pájaros para poner los huevos",
+    "respuesta": "nido",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "N",
+    "tipo": "contiene",
+    "pista": "Se corta en las Fiestas y tiene frutas abrillantadas",
+    "respuesta": "pan dulce",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "N",
+    "tipo": "contiene",
+    "pista": "Apellido del general que fue tres veces presidente argentino",
+    "respuesta": "Perón",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Apellido del 'Negro' Alberto, el de 'No toca botón'",
+    "respuesta": "Olmedo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Calzado de goma para ir a la playa",
+    "respuesta": "ojota",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Planta enorme y de tronco grueso, típica de la pampa",
+    "respuesta": "ombú",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Monumento de la avenida 9 de Julio",
+    "respuesta": "Obelisco",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Ahí se cuelgan los aros",
+    "respuesta": "oreja",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Recipiente grande donde se hace el puchero",
+    "respuesta": "olla",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Palo de la baraja española que tiene monedas",
+    "respuesta": "oro",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "O",
+    "tipo": "contiene",
+    "pista": "Juego de cartas con envido, señas y mentiras",
+    "respuesta": "truco",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "O",
+    "tipo": "contiene",
+    "pista": "Apellido del 'Gordo' Jorge, compañero de Olmedo",
+    "respuesta": "Porcel",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Comida de olla con carne, choclo y zapallo",
+    "respuesta": "puchero",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Juego de tirar y atajar piedritas o carozos",
+    "respuesta": "payana",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Baile español que suena en los casamientos",
+    "respuesta": "pasodoble",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Apodo de Norberto Napolitano, el guitarrista de Riff",
+    "respuesta": "Pappo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Se da vuelta en el aire y se rellena con dulce de leche",
+    "respuesta": "panqueque",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Saca las arrugas de la camisa",
+    "respuesta": "plancha",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Calzado de entrecasa para no tener frío en los pies",
+    "respuesta": "pantuflas",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Escena del nacimiento de Jesús que se arma con figuras",
+    "respuesta": "pesebre",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Juego de apuestas: se juega a la cabeza o a los premios",
+    "respuesta": "quiniela",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Lugar techado del fondo donde se hace el asado",
+    "respuesta": "quincho",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "La edad de la fiesta con vals y vestido largo",
+    "respuesta": "quince",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Flauta andina de caña",
+    "respuesta": "quena",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Así quedás si te dormís al sol sin protector",
+    "respuesta": "quemado",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Sala donde operan los médicos",
+    "respuesta": "quirófano",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Se ralla sobre los fideos",
+    "respuesta": "queso",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Insecto que pica en verano y se espanta con espiral",
+    "respuesta": "mosquito",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Con eso se le pega a la pelota en el tenis",
+    "respuesta": "raqueta",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Lugar lleno de árboles donde Caperucita encontró al lobo",
+    "respuesta": "bosque",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Apellido del 'Lole', piloto de Fórmula 1 y gobernador de Santa Fe",
+    "respuesta": "Reutemann",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Antes de la tele, la familia se juntaba alrededor a escucharla",
+    "respuesta": "radio",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Pasta rellena en forma de cuadraditos, de los domingos",
+    "respuesta": "ravioles",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Juego dibujado con tiza en la vereda: va de la Tierra al Cielo",
+    "respuesta": "rayuela",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Cilindros que se ponían las señoras para marcar el peinado",
+    "respuesta": "ruleros",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Ciudad del Monumento a la Bandera",
+    "respuesta": "Rosario",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Nombre del 'Potro' cordobés del cuarteto",
+    "respuesta": "Rodrigo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Asiento plegable para la playa o la pileta",
+    "respuesta": "reposera",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "El Gitano, que cantaba 'Rosa, Rosa'",
+    "respuesta": "Sandro",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Botella que larga soda a chorro",
+    "respuesta": "sifón",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Dormir un rato después de almorzar",
+    "respuesta": "siesta",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Juego de embocar fichas en la boca de un animal de bronce",
+    "respuesta": "sapo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Bebida de manzana para brindar en las Fiestas",
+    "respuesta": "sidra",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Charla que sigue en la mesa después de comer",
+    "respuesta": "sobremesa",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Canto de noche bajo la ventana de la novia",
+    "respuesta": "serenata",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Está en las esquinas y tiene rojo, amarillo y verde",
+    "respuesta": "semáforo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Mantiene caliente el agua del mate",
+    "respuesta": "termo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Apellido de Aníbal, 'Pichuco', el gran bandoneonista",
+    "respuesta": "Troilo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Juguete que gira sobre la punta después de tirar del piolín",
+    "respuesta": "trompo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "'... en el ring', el programa de lucha de Martín Karadagian",
+    "respuesta": "Titanes",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Mensaje cortito y urgente que traía el cartero",
+    "respuesta": "telegrama",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Salsa de tomate para los fideos",
+    "respuesta": "tuco",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Dulce duro con maní o almendras, típico de las Fiestas",
+    "respuesta": "turrón",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Pan crocante del desayuno, con manteca y mermelada",
+    "respuesta": "tostada",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Fruta de la que se comen doce a la medianoche de Año Nuevo",
+    "respuesta": "uva",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Está en la punta del dedo y se pinta con esmalte",
+    "respuesta": "uña",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Número del ancho de espada en el truco",
+    "respuesta": "uno",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Donde se estudia para ser médico o abogado",
+    "respuesta": "universidad",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Ropa igual para todos, como la de los policías",
+    "respuesta": "uniforme",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Lo contrario de primero",
+    "respuesta": "último",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Dúo de Charly García y Nito Mestre",
+    "respuesta": "Sui Generis",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Torta alargada con frutas o limón, típica de las Fiestas",
+    "respuesta": "budín",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Estadio porteño famoso por las noches de boxeo",
+    "respuesta": "Luna Park",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Es dulce y se le pone al café",
+    "respuesta": "azúcar",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Aperitivo de antes del almuerzo, con soda y aceitunas",
+    "respuesta": "vermut",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Se soplan al cumplir años",
+    "respuesta": "velas",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Da vueltas y refresca en verano",
+    "respuesta": "ventilador",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Se baila en los quince y en los casamientos",
+    "respuesta": "vals",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "La baldeaban las vecinas a la mañana",
+    "respuesta": "vereda",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Apellido del tenista argentino que ganó Roland Garros en 1977",
+    "respuesta": "Vilas",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Va con el aceite en la ensalada",
+    "respuesta": "vinagre",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Aparato para ver las películas en VHS del videoclub",
+    "respuesta": "videocasetera",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "W",
+    "tipo": "empieza",
+    "pista": "Marca del tocadiscos de los bailes en casa de los años 60 y 70",
+    "respuesta": "Winco",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "W",
+    "tipo": "empieza",
+    "pista": "Bebida escocesa que también se dice al sacar una foto",
+    "respuesta": "whisky",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "W",
+    "tipo": "empieza",
+    "pista": "Masa con cuadraditos que se come con dulce o crema",
+    "respuesta": "waffle",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "W",
+    "tipo": "empieza",
+    "pista": "Aparatito para escuchar casetes caminando, con auriculares",
+    "respuesta": "walkman",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "W",
+    "tipo": "empieza",
+    "pista": "Nombre de Disney, el creador del ratón Mickey",
+    "respuesta": "Walt",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "W",
+    "tipo": "empieza",
+    "pista": "Capital de Estados Unidos",
+    "respuesta": "Washington",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "W",
+    "tipo": "empieza",
+    "pista": "Aplicación por la que la familia manda audios eternos",
+    "respuesta": "WhatsApp",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "W",
+    "tipo": "empieza",
+    "pista": "Película de vaqueros, dicho en inglés",
+    "respuesta": "western",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "W",
+    "tipo": "contiene",
+    "pista": "De miga, infaltable en los cumpleaños",
+    "respuesta": "sándwich",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "W",
+    "tipo": "contiene",
+    "pista": "Científico de la gravedad, famoso por la manzana",
+    "respuesta": "Newton",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "X",
+    "tipo": "empieza",
+    "pista": "Instrumento de láminas que se golpean con palitos",
+    "respuesta": "xilofón",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Auto negro y amarillo que se para con la mano",
+    "respuesta": "taxi",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Deporte de Monzón, Locche y Bonavena",
+    "respuesta": "boxeo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Prueba de la escuela para la que hay que estudiar",
+    "respuesta": "examen",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Saca el jugo de las naranjas",
+    "respuesta": "exprimidor",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Gas del aire que necesitamos para respirar",
+    "respuesta": "oxígeno",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Persona que viene de otro país",
+    "respuesta": "extranjero",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Nombre del gato blanco y negro de los dibujos animados",
+    "respuesta": "Félix",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Ahí se pone el desodorante",
+    "respuesta": "axila",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Viene después del quinto",
+    "respuesta": "sexto",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Taragüí, Rosamonte y Cruz de Malta son marcas de esto",
+    "respuesta": "yerba",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Te lo ponen cuando te quebrás un hueso",
+    "respuesta": "yeso",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Se hace con leche y viene bebible, firme o con cereales",
+    "respuesta": "yogur",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Hierba que crece sola en el jardín y hay que arrancar",
+    "respuesta": "yuyo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "La parte amarilla del huevo",
+    "respuesta": "yema",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Barco de lujo de los millonarios",
+    "respuesta": "yate",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Pieza donde el herrero golpea el hierro",
+    "respuesta": "yunque",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Reptil de los Esteros del Iberá, parecido al cocodrilo",
+    "respuesta": "yacaré",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "El marido de tu hija",
+    "respuesta": "yerno",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Y",
+    "tipo": "contiene",
+    "pista": "Aderezo de la ensalada rusa",
+    "respuesta": "mayonesa",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Z",
+    "tipo": "empieza",
+    "pista": "Danza folklórica que se baila con pañuelo",
+    "respuesta": "zamba",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Z",
+    "tipo": "empieza",
+    "pista": "Verdura naranja con la que se hace puré",
+    "respuesta": "zapallo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Z",
+    "tipo": "empieza",
+    "pista": "El que escribe con la mano izquierda",
+    "respuesta": "zurdo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Z",
+    "tipo": "empieza",
+    "pista": "Paseo para ver leones, monos y elefantes",
+    "respuesta": "zoológico",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Z",
+    "tipo": "empieza",
+    "pista": "Tira que va al pie de la pared, contra el piso",
+    "respuesta": "zócalo",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Z",
+    "tipo": "empieza",
+    "pista": "Canal al costado de la calle de tierra por donde corre el agua",
+    "respuesta": "zanja",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Z",
+    "tipo": "empieza",
+    "pista": "Zapato de madera típico de Holanda",
+    "respuesta": "zueco",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Z",
+    "tipo": "contiene",
+    "pista": "Puede ser de muzzarella, fugazzeta o napolitana",
+    "respuesta": "pizza",
+    "categorias": [
+      "Familia"
+    ]
+  },
+  {
+    "letra": "Z",
+    "tipo": "contiene",
+    "pista": "Se le saca punta y se borra con goma",
+    "respuesta": "lápiz",
+    "categorias": [
+      "Familia"
+    ]
+  }
+]

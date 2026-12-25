@@ -175,6 +175,18 @@ export async function guardarEntrada(entrada: EntradaBanco): Promise<boolean> {
   }
 }
 
+// Agrega o actualiza varias entradas sin tocar el resto del banco.
+export async function agregarEntradas(entradas: EntradaBanco[]): Promise<boolean> {
+  try {
+    await ejecutarLote(NOMBRE_STORE_BANCO, (store) => {
+      for (const entrada of entradas) store.put(entrada)
+    })
+    return true
+  } catch {
+    return false
+  }
+}
+
 export async function borrarEntrada(id: string): Promise<boolean> {
   try {
     await ejecutar(NOMBRE_STORE_BANCO, 'readwrite', (store) => store.delete(id))
