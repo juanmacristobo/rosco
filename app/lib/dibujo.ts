@@ -35,6 +35,27 @@ export type DatosDibujo = {
   resultados: ResultadoJuego | null
 }
 
+// Dónde va cada cosa. La del celular deja lugar abajo para la pista; la de la
+// tele usa todo el alto para el rosco y pone la pista adentro.
+export type Disposicion = {
+  centroY: number
+  radio: number
+  // Tamaño de las letras respecto de TEMA.radio.
+  escalaLetra: number
+  jugadorAnchoMax: number
+  marcadorNombreAnchoMax: number
+  respondeAnchoMax: number
+  pista: {
+    y: number
+    ancho: number
+    alto: number
+    fuenteInicial: number
+    fuenteMinima: number
+    lineasMax: number
+    conFondo: boolean
+  }
+}
+
 // Rosco: todo el aspecto visual de las letras se ajusta desde este objeto.
 export type TemaRosco = {
   radio: number
@@ -101,8 +122,6 @@ const RELOJ_X = CANVAS_ANCHO - MARGEN_TEXTO
 const RELOJ_Y = 80
 const TAM_JUGADOR = 52
 const TAM_JUGADOR_MIN = 34
-// El nombre de arriba no puede pisar el rosco (la Z empieza cerca de x = 840).
-const JUGADOR_ANCHO_MAX = 740
 const FUENTE_RELOJ = 'bold 84px sans-serif'
 
 // Marcador
@@ -110,22 +129,52 @@ const MARCADOR_X = MARGEN_TEXTO
 const MARCADOR_Y = 124
 const MARCADOR_ALTO = 36
 const FUENTE_MARCADOR = 'bold 26px sans-serif'
-// La letra más a la izquierda del rosco arranca cerca de x = 568.
-const RESPONDE_ANCHO_MAX = 500
-const MARCADOR_NOMBRE_ANCHO_MAX = 430
 
 // Cuadro de la pista
 const PISTA_CENTRO_X = 960
-const PISTA_ANCHO = 1400
-const PISTA_ALTO = 170
-const PISTA_Y = 872
 const PISTA_PADDING = 24
 const PISTA_RADIO_ESQUINA = 28
-const PISTA_FUENTE_INICIAL = 44
-const PISTA_FUENTE_MINIMA = 32
 const PISTA_INTERLINEADO = 1.2
-const PISTA_LINEAS_MAX = 3
 const COLOR_FONDO_PISTA = 'rgba(0, 0, 0, 0.65)'
+
+export const DISPOSICION_CELULAR: Disposicion = {
+  centroY: ROSCO_CENTRO_Y,
+  radio: ROSCO_RADIO,
+  escalaLetra: 1,
+  // El nombre de arriba no puede pisar el rosco (la Z empieza cerca de x = 840).
+  jugadorAnchoMax: 740,
+  marcadorNombreAnchoMax: 430,
+  // La letra más a la izquierda del rosco arranca cerca de x = 568.
+  respondeAnchoMax: 500,
+  pista: {
+    y: 872,
+    ancho: 1400,
+    alto: 170,
+    fuenteInicial: 44,
+    fuenteMinima: 32,
+    lineasMax: 3,
+    conFondo: true,
+  },
+}
+
+export const DISPOSICION_TV: Disposicion = {
+  centroY: CANVAS_ALTO / 2,
+  radio: 468,
+  escalaLetra: 1.5,
+  // El rosco es más ancho: los textos de la izquierda tienen menos lugar.
+  jugadorAnchoMax: 560,
+  marcadorNombreAnchoMax: 270,
+  respondeAnchoMax: 380,
+  pista: {
+    y: CANVAS_ALTO / 2 - 230,
+    ancho: 740,
+    alto: 460,
+    fuenteInicial: 64,
+    fuenteMinima: 34,
+    lineasMax: 8,
+    conFondo: false,
+  },
+}
 
 // Cuenta regresiva y carteles
 const COLOR_FONDO_OSCURO = 'rgba(0, 0, 0, 0.55)'
@@ -171,7 +220,8 @@ function claveSprite(letra: string, estado: EstadoLetra, activa: boolean) {
 function crearSprite(
   letra: string,
   estado: EstadoLetra,
-  activa: boolean
+  activa: boolean,
+  escala: number
 ): SpriteLetra {
   const radio = activa ? TEMA.radio * TEMA.escalaActiva : TEMA.radio
   const grosorBorde = activa ? TEMA.bordeActivo.grosor : TEMA.borde.grosor
@@ -183,11 +233,12 @@ function crearSprite(
   )
   const lado = Math.ceil((radio + margen) * 2)
   const canvas = document.createElement('canvas')
-  canvas.width = lado
-  canvas.height = lado
+  canvas.width = Math.ceil(lado * escala)
+  canvas.height = canvas.width
 
   const c = canvas.getContext('2d')
-  if (!c) return { canvas, lado }
+  if (!c) return { canvas, lado: canvas.width }
+  c.scale(escala, escala)
 
   const cx = lado / 2
   const cy = lado / 2
@@ -249,14 +300,14 @@ function crearSprite(
   c.shadowBlur = 0
   c.shadowColor = 'transparent'
 
-  return { canvas, lado }
+  return { canvas, lado: canvas.width }
 }
 
-// Los sprites se generan una sola vez y se rehacen solo si cambia TEMA.
-function asegurarSprites(): Map<string, SpriteLetra> | null {
+// Los sprites se generan una sola vez y se rehacen solo si cambia TEMA o la escala.
+function asegurarSprites(escala: number): Map<string, SpriteLetra> | null {
   if (typeof document === 'undefined') return null
 
-  const firma = JSON.stringify(TEMA)
+  const firma = `${escala}|${JSON.stringify(TEMA)}`
   if (cacheSprites && cacheSprites.firma === firma) return cacheSprites.sprites
 
   const sprites = new Map<string, SpriteLetra>()
@@ -264,11 +315,11 @@ function asegurarSprites(): Map<string, SpriteLetra> | null {
     for (const estado of ESTADOS_LETRA) {
       sprites.set(
         claveSprite(letra, estado, false),
-        crearSprite(letra, estado, false)
+        crearSprite(letra, estado, false, escala)
       )
       sprites.set(
         claveSprite(letra, estado, true),
-        crearSprite(letra, estado, true)
+        crearSprite(letra, estado, true, escala)
       )
     }
   }
@@ -317,7 +368,8 @@ function dibujarLetra(
   x: number,
   y: number,
   info: LetraAnimada,
-  sprites: Map<string, SpriteLetra>
+  sprites: Map<string, SpriteLetra>,
+  escalaLetra: number
 ) {
   const factorActiva = info.activa ? info.pulso / TEMA.escalaActiva : 1
   const escala = info.escala * factorActiva
@@ -341,7 +393,7 @@ function dibujarLetra(
 
   // Aro luminoso que respira junto con el pulso de la letra activa.
   if (info.activa && info.halo > 0) {
-    const radio = TEMA.radio * info.pulso * info.escala
+    const radio = TEMA.radio * escalaLetra * info.pulso * info.escala
     ctx.globalAlpha = info.halo * 0.55
     ctx.lineWidth = 2
     ctx.strokeStyle = TEMA.bordeActivo.color
@@ -354,21 +406,22 @@ function dibujarLetra(
 
 function dibujarRosco(
   ctx: CanvasRenderingContext2D,
-  anim: Animaciones
+  anim: Animaciones,
+  disposicion: Disposicion
 ) {
   const total = ALFABETO.length
   if (total === 0) return
 
-  const sprites = asegurarSprites()
+  const sprites = asegurarSprites(disposicion.escalaLetra)
   if (!sprites) return
 
   for (let i = 0; i < total; i += 1) {
     const angulo = -Math.PI / 2 + (Math.PI * 2 * i) / total
-    const x = ROSCO_CENTRO_X + ROSCO_RADIO * Math.cos(angulo)
-    const y = ROSCO_CENTRO_Y + ROSCO_RADIO * Math.sin(angulo)
+    const x = ROSCO_CENTRO_X + disposicion.radio * Math.cos(angulo)
+    const y = disposicion.centroY + disposicion.radio * Math.sin(angulo)
 
     const info = anim.letras[i]
-    if (info) dibujarLetra(ctx, ALFABETO[i], x, y, info, sprites)
+    if (info) dibujarLetra(ctx, ALFABETO[i], x, y, info, sprites, disposicion.escalaLetra)
   }
 }
 
@@ -545,36 +598,41 @@ function envolverTexto(ctx: CanvasRenderingContext2D, texto: string, anchoMax: n
 function recortarLineas(
   ctx: CanvasRenderingContext2D,
   lineas: string[],
-  anchoMax: number
+  anchoMax: number,
+  lineasMax: number
 ) {
-  if (lineas.length <= PISTA_LINEAS_MAX) return lineas
+  if (lineas.length <= lineasMax) return lineas
 
-  const recortadas = lineas.slice(0, PISTA_LINEAS_MAX)
-  let ultima = recortadas[PISTA_LINEAS_MAX - 1]
+  const recortadas = lineas.slice(0, lineasMax)
+  let ultima = recortadas[lineasMax - 1]
   while (ultima.length > 0 && ctx.measureText(`${ultima}…`).width > anchoMax) {
     ultima = ultima.slice(0, -1)
   }
-  recortadas[PISTA_LINEAS_MAX - 1] = `${ultima.trimEnd()}…`
+  recortadas[lineasMax - 1] = `${ultima.trimEnd()}…`
   return recortadas
 }
 
-function calcularDisposicionPista(ctx: CanvasRenderingContext2D, texto: string) {
-  const anchoMax = PISTA_ANCHO - PISTA_PADDING * 2
-  const altoMax = PISTA_ALTO - PISTA_PADDING * 2
+function calcularDisposicionPista(
+  ctx: CanvasRenderingContext2D,
+  texto: string,
+  pista: Disposicion['pista']
+) {
+  const anchoMax = pista.ancho - PISTA_PADDING * 2
+  const altoMax = pista.alto - PISTA_PADDING * 2
 
-  for (let tam = PISTA_FUENTE_INICIAL; tam >= PISTA_FUENTE_MINIMA; tam -= 2) {
+  for (let tam = pista.fuenteInicial; tam >= pista.fuenteMinima; tam -= 2) {
     ctx.font = `bold ${tam}px sans-serif`
     const lineas = envolverTexto(ctx, texto, anchoMax)
     const altoLinea = tam * PISTA_INTERLINEADO
 
-    if (lineas.length <= PISTA_LINEAS_MAX && lineas.length * altoLinea <= altoMax) {
+    if (lineas.length <= pista.lineasMax && lineas.length * altoLinea <= altoMax) {
       return { lineas, altoLinea }
     }
   }
 
-  const tam = PISTA_FUENTE_MINIMA
+  const tam = pista.fuenteMinima
   ctx.font = `bold ${tam}px sans-serif`
-  const lineas = recortarLineas(ctx, envolverTexto(ctx, texto, anchoMax), anchoMax)
+  const lineas = recortarLineas(ctx, envolverTexto(ctx, texto, anchoMax), anchoMax, pista.lineasMax)
 
   return { lineas, altoLinea: tam * PISTA_INTERLINEADO }
 }
@@ -597,25 +655,29 @@ function caminoRectanguloRedondeado(
   ctx.closePath()
 }
 
-function dibujarCuadroPista(ctx: CanvasRenderingContext2D, texto: string) {
-  const x = PISTA_CENTRO_X - PISTA_ANCHO / 2
+function dibujarCuadroPista(
+  ctx: CanvasRenderingContext2D,
+  texto: string,
+  pista: Disposicion['pista']
+) {
+  if (pista.conFondo) {
+    caminoRectanguloRedondeado(
+      ctx,
+      PISTA_CENTRO_X - pista.ancho / 2,
+      pista.y,
+      pista.ancho,
+      pista.alto,
+      PISTA_RADIO_ESQUINA
+    )
+    ctx.fillStyle = COLOR_FONDO_PISTA
+    ctx.fill()
+  }
 
-  caminoRectanguloRedondeado(
-    ctx,
-    x,
-    PISTA_Y,
-    PISTA_ANCHO,
-    PISTA_ALTO,
-    PISTA_RADIO_ESQUINA
-  )
-  ctx.fillStyle = COLOR_FONDO_PISTA
-  ctx.fill()
-
-  const { lineas, altoLinea } = calcularDisposicionPista(ctx, texto)
+  const { lineas, altoLinea } = calcularDisposicionPista(ctx, texto, pista)
   if (lineas.length === 0) return
 
   const altoTotal = lineas.length * altoLinea
-  const yInicio = PISTA_Y + PISTA_ALTO / 2 - altoTotal / 2 + altoLinea / 2
+  const yInicio = pista.y + pista.alto / 2 - altoTotal / 2 + altoLinea / 2
 
   ctx.fillStyle = COLOR_TEXTO
   ctx.textAlign = 'center'
@@ -626,11 +688,15 @@ function dibujarCuadroPista(ctx: CanvasRenderingContext2D, texto: string) {
   })
 }
 
-function dibujarMarcador(ctx: CanvasRenderingContext2D, marcador: MarcadorJugador[]) {
+function dibujarMarcador(
+  ctx: CanvasRenderingContext2D,
+  marcador: MarcadorJugador[],
+  nombreAnchoMax: number
+) {
   marcador.forEach((jugador, indice) => {
     const y = MARCADOR_Y + indice * MARCADOR_ALTO
     const prefijo = jugador.enTurno ? '▶ ' : '   '
-    const nombre = ajustarTexto(ctx, jugador.nombre, MARCADOR_NOMBRE_ANCHO_MAX, 26)
+    const nombre = ajustarTexto(ctx, jugador.nombre, nombreAnchoMax, 26)
     ctx.font = FUENTE_MARCADOR
     const texto = `${prefijo}${nombre}  ${formatearReloj(jugador.segundos)}`
     dibujarTextoConContorno(
@@ -647,12 +713,13 @@ function dibujarMarcador(ctx: CanvasRenderingContext2D, marcador: MarcadorJugado
 function dibujarTextos(
   ctx: CanvasRenderingContext2D,
   datos: DatosDibujo,
-  anim: Animaciones
+  anim: Animaciones,
+  disposicion: Disposicion
 ) {
   const jugador = ajustarTexto(
     ctx,
     datos.jugador,
-    JUGADOR_ANCHO_MAX,
+    disposicion.jugadorAnchoMax,
     TAM_JUGADOR,
     TAM_JUGADOR_MIN
   )
@@ -672,13 +739,13 @@ function dibujarTextos(
   )
   ctx.restore()
 
-  dibujarMarcador(ctx, datos.marcador)
-  if (datos.pista) dibujarCuadroPista(ctx, datos.pista)
+  dibujarMarcador(ctx, datos.marcador, disposicion.marcadorNombreAnchoMax)
+  if (datos.pista) dibujarCuadroPista(ctx, datos.pista, disposicion.pista)
 
   if (datos.responde && datos.fase === 'jugando') {
     // Debajo del marcador, a la izquierda: no pisa el rosco ni la pista.
     const y = MARCADOR_Y + datos.marcador.length * MARCADOR_ALTO + 36
-    const texto = ajustarTexto(ctx, `Responde: ${datos.responde}`, RESPONDE_ANCHO_MAX, 40, 26)
+    const texto = ajustarTexto(ctx, `Responde: ${datos.responde}`, disposicion.respondeAnchoMax, 40, 26)
     dibujarTextoConContorno(ctx, texto, MARCADOR_X, y, 'left', COLOR_DESTACADO)
   }
 }
@@ -854,7 +921,8 @@ function dibujarResultados(
 export function dibujarFrame(
   ctx: CanvasRenderingContext2D,
   video: HTMLVideoElement,
-  datos: DatosDibujo
+  datos: DatosDibujo,
+  disposicion: Disposicion = DISPOSICION_CELULAR
 ) {
   const anim = actualizarAnimaciones(datos)
 
@@ -862,8 +930,8 @@ export function dibujarFrame(
   dibujarVideoCover(ctx, video)
 
   if (datos.fase !== 'fin') {
-    dibujarRosco(ctx, anim)
-    dibujarTextos(ctx, datos, anim)
+    dibujarRosco(ctx, anim, disposicion)
+    dibujarTextos(ctx, datos, anim, disposicion)
     dibujarCartel(ctx, datos, anim)
     dibujarCuentaRegresiva(ctx, datos, anim)
   } else {

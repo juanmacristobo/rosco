@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
 import { CANVAS_ALTO, CANVAS_ANCHO } from '../lib/config'
-import { dibujarFrame, type DatosDibujo } from '../lib/dibujo'
+import { DISPOSICION_TV, dibujarFrame, type DatosDibujo } from '../lib/dibujo'
 import { CanalTV, normalizarSala, tvDisponible, type EstadoConexion } from '../lib/tv'
 
 const ESTILO_BOTON: CSSProperties = {
@@ -45,7 +45,10 @@ export default function PantallaTV() {
       sala,
       (evento, datos) => {
         if (evento === 'estado' && datos && typeof datos === 'object') {
-          datosRef.current = datos as DatosDibujo
+          const recibidos = datos as DatosDibujo
+          // La pista se ve recién cuando el reloj corre, no en la cuenta regresiva.
+          datosRef.current =
+            recibidos.fase === 'jugando' ? recibidos : { ...recibidos, pista: '' }
           setHayDatos(true)
           setTerminada(false)
         }
@@ -72,7 +75,7 @@ export default function PantallaTV() {
     const dibujar = () => {
       raf = requestAnimationFrame(dibujar)
       const datos = datosRef.current
-      if (datos) dibujarFrame(ctx, video, datos)
+      if (datos) dibujarFrame(ctx, video, datos, DISPOSICION_TV)
     }
     raf = requestAnimationFrame(dibujar)
     return () => cancelAnimationFrame(raf)
