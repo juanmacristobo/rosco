@@ -13,6 +13,9 @@ import { quienResponde, resultados, type AccionJuego, type Juego } from '../lib/
 function construirDatosDibujo(juego: Juego, ahora: number): DatosDibujo {
   const jugador = juego.jugadores[juego.turno]
   const letra = jugador && !jugador.terminado ? jugador.rosco[jugador.letraActual] : undefined
+  // Entre turnos no se muestra la próxima pista: nadie tiene que poder pensarla
+  // mientras el reloj está parado.
+  const entreTurnos = juego.fase === 'cola' || juego.fase === 'esperandoTurno'
   const cuentaRegresiva =
     juego.fase === 'cuentaRegresiva' && juego.finFaseTs !== null
       ? Math.max(1, Math.ceil((juego.finFaseTs - ahora) / 1000))
@@ -24,7 +27,7 @@ function construirDatosDibujo(juego: Juego, ahora: number): DatosDibujo {
     jugador: jugador?.nombre ?? '',
     responde: quienResponde(jugador),
     segundos: Math.ceil((jugador?.tiempoRestanteMs ?? 0) / 1000),
-    pista: letra
+    pista: letra && !entreTurnos
       ? `${letra.tipo === 'empieza' ? 'Empieza' : 'Contiene'} con la ${letra.letra}: ${letra.pista}`
       : '',
     fase: juego.fase,
