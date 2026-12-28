@@ -24,9 +24,27 @@ En la pantalla de inicio, "Jugar sin cámara" abre el mismo juego sin pedir cám
 ## Desarrollo
 
 - `npm run dev`: servidor de desarrollo.
-- Verificación: `npm run lint`, `npx tsc --noEmit` y `npm run build`.
+- Verificación: `npm run lint`, `npx tsc --noEmit`, `npm test` y `npm run build`.
 - El service worker (`public/sw.js`) solo se registra en producción.
-- Más detalle del proyecto y del plan en `rosco-traspaso.md`.
+- Abrir la app con `?debug=1` muestra el estado de la cámara, la grabación y el dibujo.
+- Reglas de trabajo y cuidados con Safari de iPhone: `rosco-traspaso.md`.
+
+### Cómo está organizado
+
+| Carpeta | Qué tiene |
+| --- | --- |
+| `app/Rosco.tsx` | La app: conecta el juego con la cámara, la grabación y las pantallas |
+| `app/componentes/` | Lo que se ve, una carpeta por pantalla (`inicio`, `preparacion`, `partida`, `revision`, `banco`) y `ui` con las piezas compartidas |
+| `app/hooks/` | El estado de React que usan las pantallas |
+| `app/lib/juego/` | Las reglas del rosco, el sorteo y la partida guardada |
+| `app/lib/banco/` | El banco de palabras: validar, guardar, importar y exportar |
+| `app/lib/nube/` | Supabase: sesión, sincronización, preguntas de amigos y transmisión a la tele |
+| `app/lib/grabacion/` | Cámara, sonidos, grabación del video, respaldo y resumen |
+| `app/lib/dibujo/` | Todo lo que se dibuja en el canvas (es lo que sale en el video) |
+| `app/tv/`, `app/sumar/` | Las páginas para la tele y para que los amigos manden preguntas |
+| `tests/` | Pruebas de las reglas, el sorteo, el banco, la sincronización y el resumen |
+
+Las reglas del juego (`app/lib/juego/juego.ts`) no conocen la pantalla ni la cámara: reciben una acción y devuelven el juego nuevo. `efectos.ts` compara el antes y el después para saber qué sonidos y momentos corresponden.
 
 ## Banco compartido en Supabase (opcional)
 
