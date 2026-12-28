@@ -31,10 +31,17 @@ type Nota = {
   volumen: number
 }
 
-// Volumen relativo por efecto (1 = sin cambios).
+// Volumen relativo por efecto (1 = sin cambios). Los agudos se bajan más: el
+// parlante del teléfono los reproduce mucho más fuerte que a los graves.
 const VOLUMEN_SONIDO: Partial<Record<NombreSonido, number>> = {
-  acierto: 0.35,
+  acierto: 0.045,
+  tic: 0.11,
+  ya: 0.13,
 }
+
+// Los que el micrófono capta claros del parlante. Si además se mezclaran en el
+// video, se oirían dos veces: la del micrófono llega unas centésimas después.
+const LOS_CAPTA_EL_MICROFONO: ReadonlySet<NombreSonido> = new Set(['acierto', 'tic', 'ya'])
 
 const NOTAS: Record<NombreSonido, Nota[]> = {
   acierto: [
@@ -129,17 +136,19 @@ async function cargarArchivo(ctx: AudioContext, nombre: NombreSonido): Promise<A
   }
 }
 
-// Los efectos suenan en el parlante y, si se está grabando, también en el video
-// (destinoVideo).
+// Los efectos suenan en el parlante y, si se está grabando, también en el video:
+// mezclados en destinoVideo o captados por el micrófono.
 export function crearSonidos(ctx: AudioContext, destinoVideo?: AudioNode): Sonidos {
   const archivos = new Map<NombreSonido, AudioBuffer>()
   const parlante = ctx.createGain()
   const video = ctx.createGain()
+  let suenaElParlante = true
   parlante.connect(ctx.destination)
   if (destinoVideo) video.connect(destinoVideo)
 
   function ajustarModo(modo: ModoEfectos) {
-    parlante.gain.value = modo === 'parlanteYVideo' ? GANANCIA_SONIDOS_PARLANTE : 0
+    suenaElParlante = modo === 'parlanteYVideo'
+    parlante.gain.value = suenaElParlante ? GANANCIA_SONIDOS_PARLANTE : 0
     video.gain.value = modo === 'apagados' ? 0 : GANANCIA_SONIDOS_GRABACION
   }
 
@@ -154,17 +163,19 @@ export function crearSonidos(ctx: AudioContext, destinoVideo?: AudioNode): Sonid
     if (ctx.state === 'closed') return
     const volumen = VOLUMEN_SONIDO[nombre] ?? 1
     const archivo = archivos.get(nombre)
+    const loCaptaElMicrofono = suenaElParlante && LOS_CAPTA_EL_MICROFONO.has(nombre)
+    const destinos = loCaptaElMicrofono ? [parlante] : [video, parlante]
 
     try {
       if (archivo) {
         const salida = ctx.createGain()
         salida.gain.value = volumen
         const fuente = new AudioBufferSourceNode(ctx, { buffer: archivo })
-        reproducirFuente(fuente, salida, [video, parlante], 0)
+        reproducirFuente(fuente, salida, destinos, 0)
         return
       }
       const cuando = ctx.currentTime + 0.005
-      for (const nota of NOTAS[nombre]) tocarNota(ctx, nota, [video, parlante], cuando, volumen)
+      for (const nota of NOTAS[nombre]) tocarNota(ctx, nota, destinos, cuando, volumen)
     } catch {
       // Un fallo de audio nunca debe cortar el juego.
     }
