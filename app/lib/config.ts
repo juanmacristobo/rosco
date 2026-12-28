@@ -14,9 +14,9 @@ export const COLA_TURNO_MS = 3_000
 export const RESULTADOS_GRABADOS_MS = 3_000
 
 // Sonidos
-// En el video los efectos se suman a lo que el micrófono ya toma del parlante,
-// por eso van bastante más bajos que en el parlante.
-export const GANANCIA_SONIDOS_GRABACION = 0.15
+// En el video las voces llegan por el micrófono, bastante bajas: con más ganancia
+// los efectos las tapan. El resumen copia el sonido del video tal cual.
+export const GANANCIA_SONIDOS_GRABACION = 0.06
 export const GANANCIA_SONIDOS_PARLANTE = 0.35
 export const SEGUNDOS_ALERTA_FINAL = 10
 
