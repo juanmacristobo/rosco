@@ -34,9 +34,3 @@ export const AUDIO_CONSTRAINTS = {
   autoGainControl: false,
   sampleRate: { ideal: 48000 },
 }
-
-// Rosco (círculo perfecto y centrado)
-export const ROSCO_CENTRO_X = 960
-export const ROSCO_CENTRO_Y = 450
-export const ROSCO_RADIO = 360
-export const LETRA_RADIO = 32

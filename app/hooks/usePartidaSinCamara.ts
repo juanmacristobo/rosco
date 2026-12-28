@@ -1,85 +1,64 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, type RefObject } from 'react'
+import { useCallback, useEffect, useMemo, useRef } from 'react'
 
-import { establecerTipoSesionAudio } from '../lib/grabacion'
-import type { FaseJuego } from '../lib/juego'
-import { crearSonidos, type Sonidos } from '../lib/sonidos'
-import type { GrabacionParaJuego } from './useJuego'
+import type { Grabador } from '@/app/lib/grabacion/grabador'
+import { establecerTipoSesionAudio } from '@/app/lib/grabacion/sesionAudio'
+import { crearSonidos, type Sonidos } from '@/app/lib/grabacion/sonidos'
+import { usePantallaEncendida } from './usePantallaEncendida'
 
 // Reemplaza a la grabación cuando se juega sin cámara: no pide permisos ni
 // graba nada, solo mantiene los efectos en el parlante y la pantalla prendida.
-export function usePartidaSinCamara({
-  abierta,
-  faseJuego,
-  sonidosRef,
-  pedirWakeLock,
-  soltarWakeLock,
-}: {
-  abierta: boolean
-  faseJuego: FaseJuego
-  sonidosRef: RefObject<Sonidos | null>
-  pedirWakeLock: () => Promise<void>
-  soltarWakeLock: () => void
-}): GrabacionParaJuego {
-  const ctxRef = useRef<AudioContext | null>(null)
+export function usePartidaSinCamara(abierta: boolean): Grabador {
+  const { encender, apagar } = usePantallaEncendida()
+  const audioRef = useRef<{ ctx: AudioContext; sonidos: Sonidos } | null>(null)
 
   // Se llama dentro del toque del usuario: iOS lo exige para que haya sonido.
-  const prepararSonidos = useCallback(() => {
+  const seguir = useCallback(() => {
     try {
-      if (!ctxRef.current) {
+      if (!audioRef.current) {
         establecerTipoSesionAudio('playback')
         const ctx = new AudioContext()
-        ctxRef.current = ctx
-        // La salida del video queda sin conectar: no hay grabación.
-        sonidosRef.current = crearSonidos(ctx, ctx.createGain())
+        audioRef.current = { ctx, sonidos: crearSonidos(ctx) }
       }
-      void ctxRef.current.resume().catch(() => undefined)
+      void audioRef.current.ctx.resume().catch(() => {})
     } catch {
       // Sin audio se juega igual.
     }
-  }, [sonidosRef])
+    encender()
+  }, [encender])
 
-  // Al salir del modo se suelta todo, así la grabación arranca de cero.
   useEffect(() => {
     if (!abierta) return
-    return () => {
-      const ctx = ctxRef.current
-      ctxRef.current = null
-      if (ctx) {
-        sonidosRef.current = null
-        void ctx.close().catch(() => undefined)
-      }
-      soltarWakeLock()
-    }
-  }, [abierta, sonidosRef, soltarWakeLock])
 
-  // Al volver a la app, el sistema soltó la pantalla y puede haber cortado el audio.
-  const enCurso = abierta && faseJuego !== 'listo' && faseJuego !== 'fin'
-  useEffect(() => {
-    if (!enCurso) return
+    // En segundo plano el sistema puede haber cortado el audio.
     const alVolver = () => {
-      if (document.visibilityState !== 'visible') return
-      void pedirWakeLock()
-      void ctxRef.current?.resume().catch(() => undefined)
+      if (document.visibilityState === 'visible') {
+        void audioRef.current?.ctx.resume().catch(() => {})
+      }
     }
     document.addEventListener('visibilitychange', alVolver)
-    return () => document.removeEventListener('visibilitychange', alVolver)
-  }, [enCurso, pedirWakeLock])
+
+    // Al salir del modo se suelta todo, así la grabación arranca de cero.
+    return () => {
+      document.removeEventListener('visibilitychange', alVolver)
+      void audioRef.current?.ctx.close().catch(() => {})
+      audioRef.current = null
+      apagar()
+    }
+  }, [abierta, apagar])
 
   return useMemo(
     () => ({
-      pedirWakeLock,
-      empezarGrabacion: async () => prepararSonidos(),
-      pausarGrabacionPorTurno: () => {},
-      reanudarGrabacionPorTurno: () => {
-        prepararSonidos()
-        void pedirWakeLock()
-      },
-      programarFinGrabacion: soltarWakeLock,
-      cancelarFinGrabacion: soltarWakeLock,
+      iniciar: seguir,
+      pausar: () => {},
+      reanudar: seguir,
+      terminar: apagar,
+      cancelarFin: apagar,
       tiempoGrabadoMs: () => null,
+      sonar: (sonido) => audioRef.current?.sonidos.reproducir(sonido),
+      ajustarEfectos: (modo) => audioRef.current?.sonidos.ajustarModo(modo),
     }),
-    [pedirWakeLock, prepararSonidos, soltarWakeLock]
+    [seguir, apagar]
   )
 }

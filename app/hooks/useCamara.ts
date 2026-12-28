@@ -1,240 +1,123 @@
 'use client'
 
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { elegirMimeType, leerTipoSesionAudio } from '../lib/grabacion'
 import {
   detenerStream,
   mensajeError,
   pedirVideo,
-  reproducir,
   type FacingMode,
-} from './camaraUtils'
+} from '@/app/lib/grabacion/camara'
 
-export type InfoVideo = {
-  ancho: number
-  alto: number
-  relacion: string
-  facingMode: string
-}
+const ESPERA_GIRO_MS = 300
 
-export function useCamara({
-  videoStreamRef,
-  desmontadoRef,
-  setMimeTypeElegido,
-  setTipoSesionAudioActual,
-  setErrorAudio,
-}: {
-  videoStreamRef: RefObject<MediaStream | null>
-  desmontadoRef: RefObject<boolean>
-  setMimeTypeElegido: (valor: string) => void
-  setTipoSesionAudioActual: (valor: string) => void
-  setErrorAudio: (valor: string | null) => void
-}) {
+// La cámara, conectada a un <video> escondido del que se dibuja cada cuadro.
+export function useCamara() {
   const videoRef = useRef<HTMLVideoElement>(null)
-  const iniciandoRef = useRef(false)
-  const cambiandoRef = useRef(false)
+  const streamRef = useRef<MediaStream | null>(null)
+  const facingModeRef = useRef<FacingMode>('environment')
+  // Se está abriendo o cambiando: los toques repetidos se ignoran.
+  const ocupadaRef = useRef(false)
 
   const [activa, setActiva] = useState(false)
-  const [facingMode, setFacingMode] = useState<FacingMode>('environment')
-  const [cambiando, setCambiando] = useState(false)
   const [iniciando, setIniciando] = useState(false)
-  const [errorCamara, setErrorCamara] = useState<string | null>(null)
+  const [cambiando, setCambiando] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  // DEBUG TEMPORAL: datos del stream para diagnosticar el encuadre.
-  const [infoVideo, setInfoVideo] = useState<InfoVideo>({
-    ancho: 0,
-    alto: 0,
-    relacion: '0.00',
-    facingMode: '—',
-  })
+  const soltar = useCallback(() => {
+    detenerStream(streamRef.current)
+    streamRef.current = null
+    if (videoRef.current) videoRef.current.srcObject = null
+  }, [])
 
-  // DEBUG TEMPORAL: actualiza los datos del stream en loadedmetadata y resize.
-  function actualizarInfoVideo(video: HTMLVideoElement) {
-    const stream = video.srcObject
-    const track = stream instanceof MediaStream ? stream.getVideoTracks()[0] : null
-    const facingModeReal = track?.getSettings().facingMode
+  async function conectar(facingMode: FacingMode) {
+    soltar()
+    const stream = await pedirVideo(facingMode)
+    const video = videoRef.current
+    if (!video) {
+      detenerStream(stream)
+      throw new Error('No se encontró el elemento de video.')
+    }
 
-    setInfoVideo({
-      ancho: video.videoWidth,
-      alto: video.videoHeight,
-      relacion: video.videoHeight ? (video.videoWidth / video.videoHeight).toFixed(2) : '0.00',
-      facingMode: facingModeReal ?? '—',
+    streamRef.current = stream
+    video.srcObject = stream
+    await video.play().catch(() => {
+      throw new Error('El navegador no pudo reproducir el video de la cámara.')
     })
+    facingModeRef.current = facingMode
   }
 
-  function soltarVideo() {
-    detenerStream(videoStreamRef.current)
-    videoStreamRef.current = null
-
-    const video = videoRef.current
-    if (video) video.srcObject = null
+  // Conecta la cámara y anota cómo salió. `setOcupada` prende el aviso en pantalla.
+  async function abrir(facingMode: FacingMode, setOcupada: (ocupada: boolean) => void) {
+    if (ocupadaRef.current) return
+    ocupadaRef.current = true
+    setOcupada(true)
+    setError(null)
+    try {
+      await conectar(facingMode)
+      setActiva(true)
+    } catch (causa) {
+      soltar()
+      setActiva(false)
+      setError(mensajeError(causa, 'cámara'))
+    } finally {
+      ocupadaRef.current = false
+      setOcupada(false)
+    }
   }
 
-  // Defensa: iOS puede pausar el <video> al rotar el teléfono. Si la cámara
-  // sigue activa y no se detuvo a propósito, se reintenta la reproducción.
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-
-    const alPausar = () => {
-      if (!activa || desmontadoRef.current) return
-      if (iniciandoRef.current || cambiandoRef.current) return
-      if (!videoStreamRef.current) return
-      void video.play().catch(() => undefined)
-    }
-
-    video.addEventListener('pause', alPausar)
-    return () => video.removeEventListener('pause', alPausar)
-  }, [activa, videoStreamRef, desmontadoRef])
-
-  // Defensa: al terminar un cambio de orientación, si el video quedó pausado
-  // o sin datos suficientes, se reintenta play() con un debounce corto.
-  useEffect(() => {
-    let timeoutId: number | null = null
-
-    const reintentar = () => {
-      if (timeoutId !== null) window.clearTimeout(timeoutId)
-
-      timeoutId = window.setTimeout(() => {
-        timeoutId = null
-        if (!activa || desmontadoRef.current) return
-        if (iniciandoRef.current || cambiandoRef.current) return
-
-        const video = videoRef.current
-        if (!video || !videoStreamRef.current) return
-        if (video.paused || video.readyState < 2) {
-          void video.play().catch(() => undefined)
-        }
-      }, 300)
-    }
-
-    window.addEventListener('orientationchange', reintentar)
-    window.addEventListener('resize', reintentar)
-
-    return () => {
-      if (timeoutId !== null) window.clearTimeout(timeoutId)
-      window.removeEventListener('orientationchange', reintentar)
-      window.removeEventListener('resize', reintentar)
-    }
-  }, [activa, videoStreamRef, desmontadoRef])
-
-  async function empezar() {
-    if (iniciandoRef.current || activa) return
-
+  function empezar() {
+    if (activa) return
     if (!navigator.mediaDevices?.getUserMedia) {
-      setErrorCamara(
+      setError(
         'Tu navegador no permite acceder a la cámara. Abre la página con HTTPS o en localhost.'
       )
       return
     }
+    void abrir(facingModeRef.current, setIniciando)
+  }
 
-    iniciandoRef.current = true
-    setIniciando(true)
-    setErrorCamara(null)
-    setErrorAudio(null)
-    setMimeTypeElegido(elegirMimeType())
-    setTipoSesionAudioActual(leerTipoSesionAudio())
-
-    try {
-      try {
-        const stream = await pedirVideo(facingMode)
-        if (desmontadoRef.current) {
-          detenerStream(stream)
-          return
-        }
-
-        const video = videoRef.current
-        if (!video) {
-          detenerStream(stream)
-          throw new Error('No se encontró el elemento de video.')
-        }
-
-        videoStreamRef.current = stream
-        video.srcObject = stream
-        await reproducir(video)
-
-        if (desmontadoRef.current) {
-          detenerStream(stream)
-          return
-        }
-
-        setActiva(true)
-      } catch (e) {
-        soltarVideo()
-        if (!desmontadoRef.current) setErrorCamara(mensajeError(e, 'cámara'))
-      }
-    } finally {
-      iniciandoRef.current = false
-      if (!desmontadoRef.current) setIniciando(false)
-    }
+  function cambiar() {
+    if (!activa) return
+    const otra = facingModeRef.current === 'environment' ? 'user' : 'environment'
+    void abrir(otra, setCambiando)
   }
 
   // Para pasar a jugar sin cámara.
   function apagar() {
-    if (iniciandoRef.current || cambiandoRef.current) return
-    soltarVideo()
+    if (ocupadaRef.current) return
+    soltar()
     setActiva(false)
   }
 
-  async function cambiarCamara() {
-    if (!activa || cambiandoRef.current || iniciandoRef.current) return
+  useEffect(() => soltar, [soltar])
 
-    const nuevoFacingMode: FacingMode = facingMode === 'environment' ? 'user' : 'environment'
-    cambiandoRef.current = true
-    setCambiando(true)
-    setErrorCamara(null)
+  // iOS puede pausar el <video> al girar el teléfono: si la cámara sigue activa,
+  // se vuelve a reproducir.
+  useEffect(() => {
+    const video = videoRef.current
+    if (!activa || !video) return
+    let espera: number | undefined
 
-    try {
-      soltarVideo()
-
-      const stream = await pedirVideo(nuevoFacingMode)
-      if (desmontadoRef.current) {
-        detenerStream(stream)
-        return
-      }
-
-      const video = videoRef.current
-      if (!video) {
-        detenerStream(stream)
-        throw new Error('No se encontró el elemento de video.')
-      }
-
-      videoStreamRef.current = stream
-      video.srcObject = null
-      video.srcObject = stream
-      await reproducir(video)
-
-      if (desmontadoRef.current) {
-        detenerStream(stream)
-        return
-      }
-
-      setFacingMode(nuevoFacingMode)
-    } catch (e) {
-      soltarVideo()
-      if (!desmontadoRef.current) {
-        setErrorCamara(mensajeError(e, 'cámara'))
-        setActiva(false)
-      }
-    } finally {
-      cambiandoRef.current = false
-      if (!desmontadoRef.current) setCambiando(false)
+    const reproducir = () => {
+      if (ocupadaRef.current || !streamRef.current) return
+      if (video.paused || video.readyState < 2) void video.play().catch(() => {})
     }
-  }
+    const alGirar = () => {
+      window.clearTimeout(espera)
+      espera = window.setTimeout(reproducir, ESPERA_GIRO_MS)
+    }
 
-  return {
-    videoRef,
-    activa,
-    facingMode,
-    cambiando,
-    iniciando,
-    errorCamara,
-    infoVideo,
-    actualizarInfoVideo,
-    soltarVideo,
-    empezar,
-    apagar,
-    cambiarCamara,
-  }
+    video.addEventListener('pause', reproducir)
+    window.addEventListener('orientationchange', alGirar)
+    window.addEventListener('resize', alGirar)
+    return () => {
+      window.clearTimeout(espera)
+      video.removeEventListener('pause', reproducir)
+      window.removeEventListener('orientationchange', alGirar)
+      window.removeEventListener('resize', alGirar)
+    }
+  }, [activa])
+
+  return { videoRef, activa, iniciando, cambiando, error, empezar, cambiar, apagar }
 }

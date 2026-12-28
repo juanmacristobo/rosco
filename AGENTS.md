@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # rosco
 
-Single-package Next.js App Router app. There is no `src/`: routes live in `app/`, and `@/*` maps to the repo root. The README is untouched `create-next-app` boilerplate; `package.json` and the configs are the source of truth.
+Single-package Next.js App Router app. There is no `src/`: routes live in `app/`, and `@/*` maps to the repo root. The README describes the folder layout; `package.json` and the configs are the source of truth.
 
 ## Commands
 
@@ -20,8 +20,9 @@ Single-package Next.js App Router app. There is no `src/`: routes live in `app/`
 - `npm run lint` — ESLint 9 flat config.
 - `npx tsc --noEmit` — standalone typecheck; there is no `typecheck` script.
 - `npx next typegen` — regenerate route types without a full build.
-- No test runner, test script, CI, or formatter is configured.
-- Verify in order: `npm run lint`, `npx tsc --noEmit`, then `npm run build`.
+- `npm test` — `tests/*.test.ts` on Node's built-in runner (Node 22.18+, no dependencies). `tests/resolver.mjs` resolves `@/` and extensionless imports.
+- No CI or formatter is configured.
+- Verify in order: `npm run lint`, `npx tsc --noEmit`, `npm test`, then `npm run build`.
 
 ## Next.js 16 / Cache Components
 
@@ -44,11 +45,12 @@ Single-package Next.js App Router app. There is no `src/`: routes live in `app/`
 ## Reglas del proyecto
 
 - Web mobile pensada primero para iPhone Safari (y Android Chrome): graba partidas de rosco de Pasapalabra con cámara y overlay.
-- Lo que se ve y se graba es el `<canvas>` de 1920x1080 en horizontal; los botones y overlays HTML no aparecen en el video. La lógica de dibujo vive en `app/lib/`.
+- Lo que se ve y se graba es el `<canvas>` de 1920x1080 en horizontal; los botones y overlays HTML no aparecen en el video. La lógica de dibujo vive en `app/lib/dibujo/`.
 - Todo el código de cámara, canvas, audio y grabación es Client Component y se carga con `dynamic` y `ssr: false`.
 - Los textos de interfaz van en español rioplatense.
 - No instalar dependencias nuevas salvo que se pida explícitamente.
 - Los datos pesados (videos) van en IndexedDB, nunca en `localStorage`.
-- Si `lint`, `tsc --noEmit` y `build` pasan sin errores, se permite commit y push a la rama actual. Nunca usar `--force`. Si algo falla, frenar y reportar sin improvisar.
+- Las reglas del juego (`app/lib/juego/juego.ts`) son puras: sin React, sin DOM y sin `Date.now()`. Si cambian, se actualizan sus pruebas.
+- Si `lint`, `tsc --noEmit`, `test` y `build` pasan sin errores, se permite commit y push a la rama actual. Nunca usar `--force`. Si algo falla, frenar y reportar sin improvisar.
 - No agregar atribuciones de coautor (`Co-authored-by`) en los commits.
 - Trabajar de a un paso por vez y no agregar funcionalidades que no se pidieron.
