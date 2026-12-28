@@ -1,15 +1,16 @@
 'use client'
+
 import dynamic from 'next/dynamic'
 
-import { RegistroServiceWorker } from './componentes/RegistroServiceWorker'
+import { RegistroServiceWorker } from '@/app/componentes/RegistroServiceWorker'
 
-const Camara = dynamic(() => import('./Camara'), { ssr: false })
+const Rosco = dynamic(() => import('./Rosco'), { ssr: false })
 
 export default function Home() {
   return (
     <>
       <RegistroServiceWorker />
-      <Camara />
+      <Rosco />
     </>
   )
 }

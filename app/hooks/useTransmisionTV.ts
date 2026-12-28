@@ -2,59 +2,54 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-import type { DatosDibujo } from '../lib/dibujo'
-import { CanalTV, crearCodigoSala, type EstadoConexion } from '../lib/tv'
+import type { DatosDibujo } from '@/app/lib/dibujo/datos'
+import { CanalTV, crearCodigoSala, type EstadoConexion } from '@/app/lib/nube/canalTV'
 
-// Con el estado igual, igual se reenvía cada tanto para la tele que se une tarde
-// o se reconecta.
+// Aunque nada cambie se reenvía cada tanto, para la tele que se une tarde o se
+// reconecta.
 const REENVIO_MS = 3_000
 // No más de unos 6 mensajes por segundo.
 const MINIMO_ENTRE_ENVIOS_MS = 150
+
+const SIN_ENVIOS = { texto: '', en: -Infinity }
 
 export function useTransmisionTV() {
   const [sala, setSala] = useState<string | null>(null)
   const [estado, setEstado] = useState<EstadoConexion>('desconectado')
   const [detalle, setDetalle] = useState<string | null>(null)
   const canalRef = useRef<CanalTV | null>(null)
-  const ultimoTextoRef = useRef('')
-  const ultimoEnvioRef = useRef(0)
-  const ultimosDatosRef = useRef<DatosDibujo | null>(null)
+  const datosRef = useRef<DatosDibujo | null>(null)
+  const ultimoEnvioRef = useRef(SIN_ENVIOS)
 
-  function enviarAhora(datos: DatosDibujo, texto: string) {
-    if (canalRef.current?.enviar('estado', datos)) {
-      ultimoTextoRef.current = texto
-      ultimoEnvioRef.current = performance.now()
+  function enviar(texto = JSON.stringify(datosRef.current)) {
+    if (canalRef.current?.enviar('estado', datosRef.current)) {
+      ultimoEnvioRef.current = { texto, en: performance.now() }
     }
   }
 
-  // Se llama en cada frame dibujado.
-  const publicarRef = useRef<(datos: DatosDibujo) => void>(() => {})
-  useEffect(() => {
-    publicarRef.current = (datos) => {
-      ultimosDatosRef.current = datos
-      if (!canalRef.current) return
-      const ahora = performance.now()
-      const desdeUltimo = ahora - ultimoEnvioRef.current
-      if (desdeUltimo < MINIMO_ENTRE_ENVIOS_MS) return
-      const texto = JSON.stringify(datos)
-      if (texto === ultimoTextoRef.current && desdeUltimo < REENVIO_MS) return
-      enviarAhora(datos, texto)
-    }
-  })
+  // Se llama en cada cuadro dibujado.
+  function publicar(datos: DatosDibujo) {
+    datosRef.current = datos
+    if (!canalRef.current) return
+    const { texto: anterior, en } = ultimoEnvioRef.current
+    const transcurrido = performance.now() - en
+    if (transcurrido < MINIMO_ENTRE_ENVIOS_MS) return
+    const texto = JSON.stringify(datos)
+    if (texto !== anterior || transcurrido >= REENVIO_MS) enviar(texto)
+  }
 
   function empezar() {
-    canalRef.current?.cerrar()
     const nueva = crearCodigoSala()
-    ultimoTextoRef.current = ''
+    canalRef.current?.cerrar()
+    ultimoEnvioRef.current = SIN_ENVIOS
     canalRef.current = new CanalTV(
       nueva,
+      // Una tele que recién entra pide el estado actual.
       (evento) => {
-        // Una tele que recién entra pide el estado actual.
-        const datos = ultimosDatosRef.current
-        if (evento === 'pedir' && datos) enviarAhora(datos, JSON.stringify(datos))
+        if (evento === 'pedir' && datosRef.current) enviar()
       },
-      (nuevo, motivo) => {
-        setEstado(nuevo)
+      (nuevoEstado, motivo) => {
+        setEstado(nuevoEstado)
         setDetalle(motivo ?? null)
       }
     )
@@ -71,5 +66,5 @@ export function useTransmisionTV() {
 
   useEffect(() => () => canalRef.current?.cerrar(), [])
 
-  return { sala, estado, detalle, empezar, detener, publicarRef }
+  return { sala, estado, detalle, empezar, detener, publicar }
 }

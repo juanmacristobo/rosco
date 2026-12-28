@@ -1,0 +1,184 @@
+// Efectos de sonido: cada uno sale de su archivo en /sonidos o, si no está, se
+// genera con osciladores.
+
+import { GANANCIA_SONIDOS_GRABACION, GANANCIA_SONIDOS_PARLANTE } from '@/app/lib/config'
+import { anotarDiagnostico } from '@/app/lib/diagnostico'
+import { cargarPreferencias, type ModoEfectos } from '@/app/lib/preferencias'
+
+export const NOMBRES_SONIDOS = [
+  'acierto',
+  'error',
+  'pasapalabra',
+  'tic',
+  'ya',
+  'tiempoAgotado',
+  'fin',
+] as const
+
+export type NombreSonido = (typeof NOMBRES_SONIDOS)[number]
+
+export type Sonidos = {
+  reproducir: (nombre: NombreSonido) => void
+  ajustarModo: (modo: ModoEfectos) => void
+}
+
+type Nota = {
+  frecuencia: number
+  frecuenciaFinal?: number
+  inicio: number
+  duracion: number
+  tipo: OscillatorType
+  volumen: number
+}
+
+// Volumen relativo por efecto (1 = sin cambios).
+const VOLUMEN_SONIDO: Partial<Record<NombreSonido, number>> = {
+  acierto: 0.35,
+}
+
+const NOTAS: Record<NombreSonido, Nota[]> = {
+  acierto: [
+    { frecuencia: 660, inicio: 0, duracion: 0.09, tipo: 'triangle', volumen: 0.35 },
+    { frecuencia: 880, inicio: 0.1, duracion: 0.12, tipo: 'triangle', volumen: 0.35 },
+  ],
+  error: [
+    {
+      frecuencia: 165,
+      frecuenciaFinal: 90,
+      inicio: 0,
+      duracion: 0.4,
+      tipo: 'sawtooth',
+      volumen: 0.3,
+    },
+  ],
+  pasapalabra: [
+    { frecuencia: 440, inicio: 0, duracion: 0.1, tipo: 'triangle', volumen: 0.3 },
+    { frecuencia: 440, inicio: 0.12, duracion: 0.1, tipo: 'triangle', volumen: 0.3 },
+  ],
+  tic: [{ frecuencia: 1400, inicio: 0, duracion: 0.035, tipo: 'square', volumen: 0.25 }],
+  ya: [{ frecuencia: 880, inicio: 0, duracion: 0.3, tipo: 'triangle', volumen: 0.3 }],
+  tiempoAgotado: [
+    {
+      frecuencia: 150,
+      frecuenciaFinal: 85,
+      inicio: 0,
+      duracion: 0.8,
+      tipo: 'sawtooth',
+      volumen: 0.3,
+    },
+  ],
+  fin: [
+    { frecuencia: 523.25, inicio: 0, duracion: 0.12, tipo: 'triangle', volumen: 0.32 },
+    { frecuencia: 659.25, inicio: 0.13, duracion: 0.12, tipo: 'triangle', volumen: 0.32 },
+    { frecuencia: 783.99, inicio: 0.26, duracion: 0.12, tipo: 'triangle', volumen: 0.32 },
+    { frecuencia: 1046.5, inicio: 0.39, duracion: 0.2, tipo: 'triangle', volumen: 0.32 },
+  ],
+}
+
+function tocarNota(
+  ctx: AudioContext,
+  nota: Nota,
+  destinos: AudioNode[],
+  cuando: number,
+  volumen: number
+) {
+  const inicio = cuando + nota.inicio
+  const fin = inicio + nota.duracion
+  // Sube y baja de a poco, para que no haga un clic.
+  const ataque = Math.min(0.01, nota.duracion / 4)
+  const pico = nota.volumen * volumen
+  const oscilador = ctx.createOscillator()
+  const envolvente = ctx.createGain()
+
+  oscilador.type = nota.tipo
+  oscilador.frequency.setValueAtTime(nota.frecuencia, inicio)
+  if (nota.frecuenciaFinal !== undefined) {
+    oscilador.frequency.exponentialRampToValueAtTime(nota.frecuenciaFinal, fin)
+  }
+
+  envolvente.gain.setValueAtTime(0, inicio)
+  envolvente.gain.linearRampToValueAtTime(pico, inicio + ataque)
+  envolvente.gain.setValueAtTime(pico, fin - ataque)
+  envolvente.gain.linearRampToValueAtTime(0, fin)
+
+  reproducirFuente(oscilador, envolvente, destinos, inicio)
+  oscilador.stop(fin + 0.02)
+}
+
+function reproducirFuente(
+  fuente: AudioScheduledSourceNode,
+  salida: GainNode,
+  destinos: AudioNode[],
+  cuando: number
+) {
+  fuente.connect(salida)
+  for (const destino of destinos) salida.connect(destino)
+  fuente.onended = () => {
+    fuente.disconnect()
+    salida.disconnect()
+  }
+  fuente.start(cuando)
+}
+
+async function cargarArchivo(ctx: AudioContext, nombre: NombreSonido): Promise<AudioBuffer | null> {
+  try {
+    const respuesta = await fetch(`/sonidos/${nombre}.mp3`)
+    return respuesta.ok ? await ctx.decodeAudioData(await respuesta.arrayBuffer()) : null
+  } catch {
+    return null
+  }
+}
+
+// Los efectos suenan en el parlante y, si se está grabando, también en el video
+// (destinoVideo).
+export function crearSonidos(ctx: AudioContext, destinoVideo?: AudioNode): Sonidos {
+  const archivos = new Map<NombreSonido, AudioBuffer>()
+  const parlante = ctx.createGain()
+  const video = ctx.createGain()
+  parlante.connect(ctx.destination)
+  if (destinoVideo) video.connect(destinoVideo)
+
+  function ajustarModo(modo: ModoEfectos) {
+    parlante.gain.value = modo === 'parlanteYVideo' ? GANANCIA_SONIDOS_PARLANTE : 0
+    video.gain.value = modo === 'apagados' ? 0 : GANANCIA_SONIDOS_GRABACION
+  }
+
+  function anotarOrigenes() {
+    const origen = (nombre: NombreSonido) => (archivos.has(nombre) ? 'archivo' : 'sintetico')
+    anotarDiagnostico({
+      sonidos: Object.fromEntries(NOMBRES_SONIDOS.map((nombre) => [nombre, origen(nombre)])),
+    })
+  }
+
+  function reproducir(nombre: NombreSonido) {
+    if (ctx.state === 'closed') return
+    const volumen = VOLUMEN_SONIDO[nombre] ?? 1
+    const archivo = archivos.get(nombre)
+
+    try {
+      if (archivo) {
+        const salida = ctx.createGain()
+        salida.gain.value = volumen
+        const fuente = new AudioBufferSourceNode(ctx, { buffer: archivo })
+        reproducirFuente(fuente, salida, [video, parlante], 0)
+        return
+      }
+      const cuando = ctx.currentTime + 0.005
+      for (const nota of NOTAS[nombre]) tocarNota(ctx, nota, [video, parlante], cuando, volumen)
+    } catch {
+      // Un fallo de audio nunca debe cortar el juego.
+    }
+  }
+
+  ajustarModo(cargarPreferencias().efectos)
+  anotarOrigenes()
+  for (const nombre of NOMBRES_SONIDOS) {
+    void cargarArchivo(ctx, nombre).then((archivo) => {
+      if (!archivo) return
+      archivos.set(nombre, archivo)
+      anotarOrigenes()
+    })
+  }
+
+  return { reproducir, ajustarModo }
+}
