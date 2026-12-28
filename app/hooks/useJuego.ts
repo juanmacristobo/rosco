@@ -36,7 +36,8 @@ export type GrabacionParaJuego = {
   programarFinGrabacion: () => void
   cancelarFinGrabacion: () => void
   // Tiempo del video (sin las pausas entre turnos), para el resumen.
-  tiempoGrabadoMs: () => number
+  // null si se juega sin grabar: no hay video del que anotar momentos.
+  tiempoGrabadoMs: () => number | null
 }
 
 function tipoDeMomento(anterior: Juego, siguiente: Juego, accion: AccionJuego): TipoMomento | null {
@@ -240,8 +241,8 @@ export function useJuego({
 
     persistir(anterior, siguiente, accion)
     const momento = tipoDeMomento(anterior, siguiente, accion)
-    const grabacion = grabacionRef.current
-    if (momento && grabacion) registrarMomento({ ms: grabacion.tiempoGrabadoMs(), tipo: momento })
+    const ms = momento ? (grabacionRef.current?.tiempoGrabadoMs() ?? null) : null
+    if (momento && ms !== null) registrarMomento({ ms, tipo: momento })
     manejarTransicion(anterior, siguiente)
     reproducirEfectosSonido(anterior, siguiente, accion)
   }

@@ -17,6 +17,10 @@ Notas:
 - Los datos de la app instalada están separados de los de Safari: el banco de palabras no se pasa solo. Exportalo desde Safari (Banco de palabras → Exportar JSON) e importá ese archivo en la app instalada.
 - Las actualizaciones se bajan solas cuando la abrís con conexión.
 
+## Jugar sin cámara
+
+En la pantalla de inicio, "Jugar sin cámara" abre el mismo juego sin pedir cámara ni micrófono y sin grabar video. El rosco ocupa casi toda la pantalla y la pista va adentro. La elección queda guardada, y antes de iniciar la partida se puede cambiar.
+
 ## Desarrollo
 
 - `npm run dev`: servidor de desarrollo.

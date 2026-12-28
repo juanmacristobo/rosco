@@ -12,6 +12,11 @@ const NOMBRE_EFECTOS: Record<ModoEfectos, string> = {
   apagados: 'Efectos apagados',
 }
 
+function nombreEfectos(modo: ModoEfectos, sinCamara: boolean): string {
+  if (!sinCamara) return NOMBRE_EFECTOS[modo]
+  return modo === 'parlanteYVideo' ? 'Efectos prendidos' : 'Efectos apagados'
+}
+
 const ESTILO_REDONDO: CSSProperties = {
   width: 40,
   height: 40,
@@ -102,7 +107,8 @@ function IconoCambiarCamara() {
 export function ControlesGrabacion({
   cambiando,
   iniciando,
-  grabando,
+  sinCamara,
+  partidaEnCurso,
   onCambiarCamara,
   onDetener,
   modoEfectos,
@@ -112,7 +118,9 @@ export function ControlesGrabacion({
 }: {
   cambiando: boolean
   iniciando: boolean
-  grabando: boolean
+  sinCamara: boolean
+  // Muestra el botón para cortar (la grabación o la partida sin cámara).
+  partidaEnCurso: boolean
   onCambiarCamara: () => void
   onDetener: () => void
   modoEfectos: ModoEfectos
@@ -142,12 +150,12 @@ export function ControlesGrabacion({
         variante="chicoClaro"
         onClick={() => {
           onCambiarEfectos()
-          setCartel(NOMBRE_EFECTOS[siguienteModoEfectos(modoEfectos)])
+          setCartel(nombreEfectos(siguienteModoEfectos(modoEfectos, sinCamara), sinCamara))
         }}
-        ariaLabel={NOMBRE_EFECTOS[modoEfectos]}
+        ariaLabel={nombreEfectos(modoEfectos, sinCamara)}
         estilo={{ ...ESTILO_REDONDO, marginRight: onTV ? undefined : 'auto' }}
       >
-        <IconoEfectos modo={modoEfectos} />
+        <IconoEfectos modo={sinCamara && modoEfectos === 'soloVideo' ? 'apagados' : modoEfectos} />
       </BotonFlotante>
 
       {onTV && (
@@ -165,20 +173,22 @@ export function ControlesGrabacion({
         </BotonFlotante>
       )}
 
-      <BotonFlotante
-        variante="chicoClaro"
-        onClick={onCambiarCamara}
-        disabled={cambiando || iniciando}
-        ariaBusy={cambiando}
-        ariaLabel="Cambiar cámara"
-        estilo={{ ...ESTILO_REDONDO, opacity: cambiando || iniciando ? 0.6 : 1 }}
-      >
-        <IconoCambiarCamara />
-      </BotonFlotante>
+      {!sinCamara && (
+        <BotonFlotante
+          variante="chicoClaro"
+          onClick={onCambiarCamara}
+          disabled={cambiando || iniciando}
+          ariaBusy={cambiando}
+          ariaLabel="Cambiar cámara"
+          estilo={{ ...ESTILO_REDONDO, opacity: cambiando || iniciando ? 0.6 : 1 }}
+        >
+          <IconoCambiarCamara />
+        </BotonFlotante>
+      )}
 
-      {grabando && (
+      {partidaEnCurso && (
         <BotonFlotante variante="chicoDetener" onClick={onDetener}>
-          Detener
+          {sinCamara ? 'Terminar' : 'Detener'}
         </BotonFlotante>
       )}
     </div>

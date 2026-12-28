@@ -1,9 +1,11 @@
-// Preferencias de sonido, guardadas en localStorage (rosco-preferencias).
+// Preferencias de sonido y de cámara, guardadas en localStorage (rosco-preferencias).
 
 export type ModoEfectos = 'parlanteYVideo' | 'soloVideo' | 'apagados'
 
 export type Preferencias = {
   efectos: ModoEfectos
+  // Jugar sin cámara ni grabación.
+  sinCamara: boolean
 }
 
 export const CLAVE_PREFERENCIAS = 'rosco-preferencias'
@@ -12,9 +14,12 @@ const MODOS: ModoEfectos[] = ['parlanteYVideo', 'soloVideo', 'apagados']
 
 export const PREFERENCIAS_POR_DEFECTO: Preferencias = {
   efectos: 'parlanteYVideo',
+  sinCamara: false,
 }
 
-export function siguienteModoEfectos(modo: ModoEfectos): ModoEfectos {
+export function siguienteModoEfectos(modo: ModoEfectos, sinCamara = false): ModoEfectos {
+  // Sin video, los efectos solo pueden sonar en el parlante o estar apagados.
+  if (sinCamara) return modo === 'parlanteYVideo' ? 'apagados' : 'parlanteYVideo'
   return MODOS[(MODOS.indexOf(modo) + 1) % MODOS.length]
 }
 
@@ -30,6 +35,7 @@ export function cargarPreferencias(): Preferencias {
       efectos: MODOS.includes(datos?.efectos as ModoEfectos)
         ? (datos?.efectos as ModoEfectos)
         : PREFERENCIAS_POR_DEFECTO.efectos,
+      sinCamara: datos?.sinCamara === true,
     }
   } catch {
     return PREFERENCIAS_POR_DEFECTO

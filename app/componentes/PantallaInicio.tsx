@@ -1,13 +1,41 @@
 'use client'
 
+import type { CSSProperties } from 'react'
+
 import { BotonFlotante } from './BotonFlotante'
 import {
   ESTILO_PANTALLA_INICIO,
   TAMANO_EMPEZAR,
 } from './estilos'
 
+const ESTILO_SELECTOR: CSSProperties = {
+  display: 'flex',
+  gap: 4,
+  padding: 4,
+  borderRadius: 12,
+  background: 'rgba(255, 255, 255, 0.12)',
+}
+
+function estiloOpcion(elegida: boolean): CSSProperties {
+  return {
+    minHeight: 40,
+    padding: '0 16px',
+    border: 'none',
+    borderRadius: 9,
+    background: elegida ? '#f5f5f7' : 'transparent',
+    color: elegida ? '#111' : '#f5f5f7',
+    fontFamily: 'inherit',
+    fontSize: 15,
+    fontWeight: 700,
+    touchAction: 'manipulation',
+    WebkitTapHighlightColor: 'transparent',
+  }
+}
+
 export function PantallaInicio({
   iniciando,
+  sinCamara,
+  onSinCamara,
   onEmpezar,
   onAbrirBanco,
   onAbrirPreparacion,
@@ -17,6 +45,9 @@ export function PantallaInicio({
   aviso,
 }: {
   iniciando: boolean
+  // Vale para Empezar, Partida rápida y Retomar partida.
+  sinCamara: boolean
+  onSinCamara: (sinCamara: boolean) => void
   onEmpezar: () => void
   onAbrirBanco: () => void
   onAbrirPreparacion: () => void
@@ -29,6 +60,27 @@ export function PantallaInicio({
 }) {
   return (
     <div style={ESTILO_PANTALLA_INICIO}>
+      <div role="group" aria-label="Modo de juego" style={ESTILO_SELECTOR}>
+        <button
+          type="button"
+          aria-pressed={!sinCamara}
+          disabled={iniciando}
+          onClick={() => onSinCamara(false)}
+          style={estiloOpcion(!sinCamara)}
+        >
+          Grabar con cámara
+        </button>
+        <button
+          type="button"
+          aria-pressed={sinCamara}
+          disabled={iniciando}
+          onClick={() => onSinCamara(true)}
+          style={estiloOpcion(sinCamara)}
+        >
+          Jugar sin cámara
+        </button>
+      </div>
+
       {onRetomar && (
         <BotonFlotante
           variante="nativo"
@@ -71,21 +123,22 @@ export function PantallaInicio({
         </p>
       )}
 
-      <BotonFlotante
-        variante="banco"
-        onClick={onAbrirBanco}
-        disabled={iniciando}
-      >
-        Banco de palabras
-      </BotonFlotante>
-
-      <BotonFlotante
-        variante="banco"
-        onClick={onAbrirPreparacion}
-        disabled={iniciando}
-      >
-        Preparar partida
-      </BotonFlotante>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
+        <BotonFlotante
+          variante="banco"
+          onClick={onAbrirBanco}
+          disabled={iniciando}
+        >
+          Banco de palabras
+        </BotonFlotante>
+        <BotonFlotante
+          variante="banco"
+          onClick={onAbrirPreparacion}
+          disabled={iniciando}
+        >
+          Preparar partida
+        </BotonFlotante>
+      </div>
     </div>
   )
 }

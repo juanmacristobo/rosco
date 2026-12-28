@@ -63,6 +63,19 @@ export const ESTILO_RESPUESTA_OPERADOR: CSSProperties = {
   pointerEvents: 'none',
 }
 
+// Sin cámara: adentro del rosco, debajo de la pista.
+export const ESTILO_RESPUESTA_SIN_CAMARA: CSSProperties = {
+  ...ESTILO_RESPUESTA_OPERADOR,
+  top: 'calc(50% + min(13dvh, 7.3vw))',
+  maxWidth: 'min(58dvh, 32vw)',
+  boxSizing: 'border-box',
+  background: 'rgba(255, 255, 255, 0.14)',
+  fontSize: 18,
+  lineHeight: 1.15,
+  textAlign: 'center',
+  whiteSpace: 'normal',
+}
+
 // Indicador REC / PAUSA
 export const ESTILO_ETIQUETA_GRABACION: CSSProperties = {
   position: 'absolute',
@@ -407,6 +420,60 @@ export const TAMANO_REINICIAR: CSSProperties = {
   minWidth: 220,
   minHeight: 68,
   padding: '0 28px',
+  borderRadius: 24,
+  fontSize: 24,
+}
+
+// Sin cámara: los botones ocupan el lugar que deja libre el rosco a cada lado.
+const ANCHO_COSTADO =
+  'clamp(128px, calc(50vw - 47dvh - 24px - max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))), 260px)'
+const ABAJO_SIN_CAMARA = 'calc(env(safe-area-inset-bottom, 0px) + 76px)'
+
+export const ESTILO_COLUMNA_SIN_CAMARA: CSSProperties = {
+  ...ESTILO_BOTONES_JUEGO_COLUMNA,
+  bottom: ABAJO_SIN_CAMARA,
+  width: ANCHO_COSTADO,
+}
+
+export const ESTILO_BOTON_COLUMNA_SIN_CAMARA: CSSProperties = {
+  width: '100%',
+  padding: '0 6px',
+  fontSize: 15,
+}
+
+export const POSICION_CORRECTA_SIN_CAMARA: CSSProperties = {
+  ...POSICION_CORRECTA,
+  bottom: ABAJO_SIN_CAMARA,
+}
+
+export const TAMANO_ERROR_SIN_CAMARA: CSSProperties = {
+  width: '100%',
+  minHeight: 72,
+  padding: '0 4px',
+  fontSize: 19,
+}
+
+// Tan alto como Error y Pasapalabra juntos.
+export const TAMANO_CORRECTA_SIN_CAMARA: CSSProperties = {
+  width: ANCHO_COSTADO,
+  minHeight: 156,
+  padding: '0 4px',
+  fontSize: 26,
+}
+
+// Iniciar partida y Empezar turno, adentro del rosco.
+export const POSICION_CENTRO_ROSCO: CSSProperties = {
+  position: 'absolute',
+  left: '50%',
+  top: '50%',
+  transform: 'translate(-50%, -50%)',
+  zIndex: 4,
+}
+
+export const TAMANO_CENTRO_ROSCO: CSSProperties = {
+  width: 'min(64dvh, 36vw)',
+  minHeight: 84,
+  padding: '8px 14px',
   borderRadius: 24,
   fontSize: 24,
 }

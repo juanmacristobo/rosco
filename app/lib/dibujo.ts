@@ -54,6 +54,11 @@ export type Disposicion = {
     lineasMax: number
     conFondo: boolean
   }
+  // Sin cámara: color de fondo en lugar del video.
+  fondo?: string
+  // Sin cámara: el cartel de turno y la cuenta regresiva van a un costado, para
+  // no tapar la pista, que está adentro del rosco.
+  turnoAlCostado?: { x: number; ancho: number }
 }
 
 // Rosco: todo el aspecto visual de las letras se ajusta desde este objeto.
@@ -137,6 +142,8 @@ const PISTA_RADIO_ESQUINA = 28
 const PISTA_INTERLINEADO = 1.2
 const COLOR_FONDO_PISTA = 'rgba(0, 0, 0, 0.65)'
 
+export const COLOR_FONDO_SIN_CAMARA = '#0b1026'
+
 export const DISPOSICION_CELULAR: Disposicion = {
   centroY: ROSCO_CENTRO_Y,
   radio: ROSCO_RADIO,
@@ -176,6 +183,29 @@ export const DISPOSICION_TV: Disposicion = {
   },
 }
 
+// Jugar sin cámara: el rosco usa casi todo el alto y la pista va grande adentro.
+// Debajo de la pista queda lugar para la respuesta del operador, y a los
+// costados para los botones.
+export const DISPOSICION_SIN_CAMARA: Disposicion = {
+  centroY: CANVAS_ALTO / 2,
+  radio: 440,
+  escalaLetra: 1.4,
+  jugadorAnchoMax: 600,
+  marcadorNombreAnchoMax: 290,
+  respondeAnchoMax: 400,
+  pista: {
+    y: CANVAS_ALTO / 2 - 230,
+    ancho: 680,
+    alto: 350,
+    fuenteInicial: 64,
+    fuenteMinima: 34,
+    lineasMax: 7,
+    conFondo: false,
+  },
+  fondo: COLOR_FONDO_SIN_CAMARA,
+  turnoAlCostado: { x: 1670, ancho: 420 },
+}
+
 // Cuenta regresiva y carteles
 const COLOR_FONDO_OSCURO = 'rgba(0, 0, 0, 0.55)'
 const CARTEL_Y = 300
@@ -184,6 +214,7 @@ const FUENTE_CARTEL = 'bold 78px sans-serif'
 const FUENTE_CARTEL_ESPERA = 'bold 84px sans-serif'
 const FUENTE_CUENTA = 'bold 300px sans-serif'
 const CUENTA_Y = 610
+const ANCHO_CARTEL_EN_ROSCO = 660
 
 // Resultados
 const COLOR_FONDO_RESULTADOS = 'rgba(0, 0, 0, 0.88)'
@@ -740,7 +771,9 @@ function dibujarTextos(
   ctx.restore()
 
   dibujarMarcador(ctx, datos.marcador, disposicion.marcadorNombreAnchoMax)
-  if (datos.pista) dibujarCuadroPista(ctx, datos.pista, disposicion.pista)
+  // Sin cámara, antes de empezar va el botón de iniciar en el lugar de la pista.
+  const mostrarPista = !(disposicion.turnoAlCostado && datos.fase === 'listo')
+  if (datos.pista && mostrarPista) dibujarCuadroPista(ctx, datos.pista, disposicion.pista)
 
   if (datos.responde && datos.fase === 'jugando') {
     // Debajo del marcador, a la izquierda: no pisa el rosco ni la pista.
@@ -760,12 +793,29 @@ function dibujarRespondeCartel(ctx: CanvasRenderingContext2D, datos: DatosDibujo
 function dibujarCartel(
   ctx: CanvasRenderingContext2D,
   datos: DatosDibujo,
-  anim: Animaciones
+  anim: Animaciones,
+  costado: Disposicion['turnoAlCostado']
 ) {
   if (!datos.cartel) return
 
   ctx.save()
   ctx.globalAlpha = anim.cartel.alfa
+
+  if (costado) {
+    const enCuenta = datos.fase === 'cuentaRegresiva'
+    const x = enCuenta ? costado.x : CANVAS_ANCHO / 2
+    const y = 350 + anim.cartel.desplazamiento
+    const ancho = enCuenta ? costado.ancho : ANCHO_CARTEL_EN_ROSCO
+    const cartel = ajustarTexto(ctx, datos.cartel, ancho, 60, 30)
+    dibujarTextoConContorno(ctx, cartel, x, y, 'center')
+    // Esperando el turno, quién responde ya está en el botón.
+    if (enCuenta && datos.responde) {
+      const responde = ajustarTexto(ctx, `Responde: ${datos.responde}`, ancho, 44, 26)
+      dibujarTextoConContorno(ctx, responde, x, y + 70, 'center', COLOR_DESTACADO)
+    }
+    ctx.restore()
+    return
+  }
 
   if (datos.fase === 'cuentaRegresiva') {
     ctx.fillStyle = COLOR_FONDO_OSCURO
@@ -799,12 +849,13 @@ function dibujarCartel(
 function dibujarCuentaRegresiva(
   ctx: CanvasRenderingContext2D,
   datos: DatosDibujo,
-  anim: Animaciones
+  anim: Animaciones,
+  costado: Disposicion['turnoAlCostado']
 ) {
   if (datos.cuentaRegresiva === null) return
 
   ctx.save()
-  ctx.translate(CANVAS_ANCHO / 2, CUENTA_Y)
+  ctx.translate(costado?.x ?? CANVAS_ANCHO / 2, CUENTA_Y)
   ctx.scale(anim.cuenta.escala, anim.cuenta.escala)
   ctx.font = FUENTE_CUENTA
   dibujarTextoConContorno(ctx, String(datos.cuentaRegresiva), 0, 0, 'center')
@@ -927,13 +978,18 @@ export function dibujarFrame(
   const anim = actualizarAnimaciones(datos)
 
   ctx.clearRect(0, 0, CANVAS_ANCHO, CANVAS_ALTO)
-  dibujarVideoCover(ctx, video)
+  if (disposicion.fondo) {
+    ctx.fillStyle = disposicion.fondo
+    ctx.fillRect(0, 0, CANVAS_ANCHO, CANVAS_ALTO)
+  } else {
+    dibujarVideoCover(ctx, video)
+  }
 
   if (datos.fase !== 'fin') {
     dibujarRosco(ctx, anim, disposicion)
     dibujarTextos(ctx, datos, anim, disposicion)
-    dibujarCartel(ctx, datos, anim)
-    dibujarCuentaRegresiva(ctx, datos, anim)
+    dibujarCartel(ctx, datos, anim, disposicion.turnoAlCostado)
+    dibujarCuentaRegresiva(ctx, datos, anim, disposicion.turnoAlCostado)
   } else {
     dibujarResultados(ctx, datos, anim)
   }

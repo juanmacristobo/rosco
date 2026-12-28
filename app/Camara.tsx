@@ -17,8 +17,10 @@ import { CartelRespuestaOperador } from './componentes/CartelRespuestaOperador'
 import { ControlesGrabacion } from './componentes/ControlesGrabacion'
 import { DialogoConfirmacion } from './componentes/DialogoConfirmacion'
 import {
+  ESTILO_BOTON_COLUMNA_SIN_CAMARA,
   ESTILO_BOTONES_JUEGO_COLUMNA,
   ESTILO_CANVAS,
+  ESTILO_COLUMNA_SIN_CAMARA,
   ESTILO_MAIN,
 } from './componentes/estilos'
 import { EtiquetaDebug } from './componentes/EtiquetaDebug'
@@ -37,8 +39,10 @@ import { useDebug } from './hooks/useDebug'
 import { useGrabacion } from './hooks/useGrabacion'
 import { useJuego, type GrabacionParaJuego } from './hooks/useJuego'
 import { useOrientacion } from './hooks/useOrientacion'
+import { usePartidaSinCamara } from './hooks/usePartidaSinCamara'
 import { useRenderLoop } from './hooks/useRenderLoop'
 import { CANVAS_ALTO, CANVAS_ANCHO } from './lib/config'
+import { COLOR_FONDO_SIN_CAMARA, DISPOSICION_SIN_CAMARA } from './lib/dibujo'
 import {
   cargarPreferencias,
   guardarPreferencias,
@@ -50,6 +54,9 @@ import { tvDisponible } from './lib/tv'
 import { quienResponde } from './lib/juego'
 import { useTransmisionTV } from './hooks/useTransmisionTV'
 import { DialogoTV } from './componentes/DialogoTV'
+
+const ESTILO_MAIN_SIN_CAMARA = { ...ESTILO_MAIN, background: COLOR_FONDO_SIN_CAMARA }
+const ESTILO_CANVAS_SIN_CAMARA = { ...ESTILO_CANVAS, background: COLOR_FONDO_SIN_CAMARA }
 
 export default function Camara() {
   const desmontadoRef = useRef(false)
@@ -65,6 +72,9 @@ export default function Camara() {
   const [mostrarPreparacion, setMostrarPreparacion] = useState(false)
   const [confirmandoDescarte, setConfirmandoDescarte] = useState(false)
   const [preferencias, setPreferencias] = useState<Preferencias>(cargarPreferencias)
+  // Partida abierta en el modo sin cámara (la preferencia es lo elegido en el inicio).
+  const [abiertaSinCamara, setAbiertaSinCamara] = useState(false)
+  const [confirmandoTerminar, setConfirmandoTerminar] = useState(false)
   const [avisoRapida, setAvisoRapida] = useState<string | null>(null)
   const [mostrarTV, setMostrarTV] = useState(false)
   const tv = useTransmisionTV()
@@ -106,6 +116,7 @@ export default function Camara() {
     infoVideo,
     actualizarInfoVideo,
     empezar,
+    apagar,
     cambiarCamara,
   } = useCamara({
     videoStreamRef,
@@ -151,6 +162,7 @@ export default function Camara() {
     infoAudio,
     sampleRateContexto,
     pedirWakeLock,
+    soltarWakeLock,
     empezarGrabacion,
     pausarGrabacionPorTurno,
     reanudarGrabacionPorTurno,
@@ -178,22 +190,57 @@ export default function Camara() {
     rafRef,
   })
 
-  useEffect(() => {
-    grabacionRef.current = {
-      pedirWakeLock,
-      empezarGrabacion,
-      pausarGrabacionPorTurno,
-      reanudarGrabacionPorTurno,
-      programarFinGrabacion,
-      cancelarFinGrabacion,
-      tiempoGrabadoMs,
-    }
+  const partidaSinCamara = usePartidaSinCamara({
+    abierta: abiertaSinCamara,
+    faseJuego,
+    sonidosRef,
+    pedirWakeLock,
+    soltarWakeLock,
   })
+
+  useEffect(() => {
+    grabacionRef.current = abiertaSinCamara
+      ? partidaSinCamara
+      : {
+          pedirWakeLock,
+          empezarGrabacion,
+          pausarGrabacionPorTurno,
+          reanudarGrabacionPorTurno,
+          programarFinGrabacion,
+          cancelarFinGrabacion,
+          tiempoGrabadoMs,
+        }
+  })
+
+  const enPantalla = activa || abiertaSinCamara
+  const partidaSinCamaraEnCurso =
+    abiertaSinCamara && faseJuego !== 'listo' && faseJuego !== 'fin'
+  const estiloBotonColumna = abiertaSinCamara ? ESTILO_BOTON_COLUMNA_SIN_CAMARA : undefined
+
+  function cambiarPreferencias(cambios: Partial<Preferencias>) {
+    const nuevas = { ...preferencias, ...cambios }
+    guardarPreferencias(nuevas)
+    setPreferencias(nuevas)
+  }
+
+  function abrirJuego() {
+    if (preferencias.sinCamara) setAbiertaSinCamara(true)
+    else void empezar()
+  }
+
+  // Antes de iniciar la partida se puede pasar de un modo al otro.
+  function cambiarModo() {
+    const sinCamara = !abiertaSinCamara
+    cambiarPreferencias({ sinCamara })
+    setAbiertaSinCamara(sinCamara)
+    if (sinCamara) apagar()
+    else void empezar()
+  }
 
   const { vertical, ultimoCambioOrientacionRef } = useOrientacion()
 
   const { fpsRef } = useRenderLoop({
-    activa,
+    activa: enPantalla,
     pausado: estadoGrabacion === 'revisando' || mostrarBanco || mostrarPreparacion,
     canvasRef,
     videoRef,
@@ -201,6 +248,7 @@ export default function Camara() {
     dispatchRef,
     juegoRef,
     publicarRef: tv.publicarRef,
+    disposicion: abiertaSinCamara ? DISPOSICION_SIN_CAMARA : undefined,
   })
 
   // El nombre se lee del ref del juego, igual que en el original: solo cambia
@@ -221,12 +269,12 @@ export default function Camara() {
     !cargandoRespaldo
 
   return (
-    <main style={ESTILO_MAIN}>
+    <main style={abiertaSinCamara ? ESTILO_MAIN_SIN_CAMARA : ESTILO_MAIN}>
       <canvas
         ref={canvasRef}
         width={CANVAS_ANCHO}
         height={CANVAS_ALTO}
-        style={ESTILO_CANVAS}
+        style={abiertaSinCamara ? ESTILO_CANVAS_SIN_CAMARA : ESTILO_CANVAS}
       />
 
       <VideoInvisible videoRef={videoRef} onInfoVideo={actualizarInfoVideo} />
@@ -257,7 +305,10 @@ export default function Camara() {
       )}
 
       {respuestaOperador && (
-        <CartelRespuestaOperador respuesta={respuestaOperador} />
+        <CartelRespuestaOperador
+          respuesta={respuestaOperador}
+          sinCamara={abiertaSinCamara}
+        />
       )}
 
       {estadoGrabacion === 'grabando' && (
@@ -269,10 +320,12 @@ export default function Camara() {
 
       {estadoGrabacion === 'grabando' && avisoSinAudio && <AvisoSinAudio />}
 
-      {!activa && estadoGrabacion !== 'revisando' && !cargandoRespaldo && !mostrarBanco && !mostrarPreparacion && !mostrarAvisoOrientacion && (
+      {!enPantalla && estadoGrabacion !== 'revisando' && !cargandoRespaldo && !mostrarBanco && !mostrarPreparacion && !mostrarAvisoOrientacion && (
         <PantallaInicio
           iniciando={iniciando}
-          onEmpezar={empezar}
+          sinCamara={preferencias.sinCamara}
+          onSinCamara={(sinCamara) => cambiarPreferencias({ sinCamara })}
+          onEmpezar={abrirJuego}
           onAbrirBanco={() => setMostrarBanco(true)}
           onAbrirPreparacion={() => setMostrarPreparacion(true)}
           onPartidaRapida={
@@ -285,7 +338,7 @@ export default function Camara() {
                   }
                   setAvisoRapida(null)
                   dispatch({ tipo: 'CONFIGURAR', jugadores: resultado.jugadores })
-                  void empezar()
+                  abrirJuego()
                 }
               : undefined
           }
@@ -303,26 +356,25 @@ export default function Camara() {
             partidaPendiente
               ? () => {
                   retomarPartida()
-                  void empezar()
+                  abrirJuego()
                 }
               : undefined
           }
         />
       )}
 
-      {activa && estadoGrabacion !== 'revisando' && (
+      {enPantalla && estadoGrabacion !== 'revisando' && (
         <ControlesGrabacion
           cambiando={cambiando}
           iniciando={iniciando}
-          grabando={estadoGrabacion === 'grabando'}
+          sinCamara={abiertaSinCamara}
+          partidaEnCurso={abiertaSinCamara ? partidaSinCamaraEnCurso : estadoGrabacion === 'grabando'}
           onCambiarCamara={cambiarCamara}
-          onDetener={detenerYReiniciar}
+          onDetener={abiertaSinCamara ? () => setConfirmandoTerminar(true) : detenerYReiniciar}
           modoEfectos={preferencias.efectos}
           onCambiarEfectos={() => {
-            const efectos = siguienteModoEfectos(preferencias.efectos)
-            const nuevas = { ...preferencias, efectos }
-            guardarPreferencias(nuevas)
-            setPreferencias(nuevas)
+            const efectos = siguienteModoEfectos(preferencias.efectos, abiertaSinCamara)
+            cambiarPreferencias({ efectos })
             sonidosRef.current?.ajustarModo(efectos)
           }}
           onTV={tvDisponible() ? () => setMostrarTV(true) : undefined}
@@ -330,13 +382,13 @@ export default function Camara() {
         />
       )}
 
-      {activa && faseJuego === 'listo' && estadoGrabacion === 'inactivo' && (
-        <div style={ESTILO_BOTONES_JUEGO_COLUMNA}>
+      {enPantalla && faseJuego === 'listo' && estadoGrabacion === 'inactivo' && (
+        <div style={abiertaSinCamara ? ESTILO_COLUMNA_SIN_CAMARA : ESTILO_BOTONES_JUEGO_COLUMNA}>
           {partidaPendiente && (
             <BotonFlotante
               variante="banco"
               onClick={retomarPartida}
-              estilo={{ background: '#ff9f0a', color: '#111' }}
+              estilo={{ ...estiloBotonColumna, background: '#ff9f0a', color: '#111' }}
             >
               Retomar partida
             </BotonFlotante>
@@ -344,20 +396,31 @@ export default function Camara() {
           <BotonFlotante
             variante="banco"
             onClick={() => setMostrarPreparacion(true)}
+            estilo={estiloBotonColumna}
           >
             Preparar partida
+          </BotonFlotante>
+          <BotonFlotante
+            variante="banco"
+            onClick={cambiarModo}
+            disabled={cambiando}
+            estilo={estiloBotonColumna}
+          >
+            {abiertaSinCamara ? 'Usar cámara' : 'Jugar sin cámara'}
           </BotonFlotante>
         </div>
       )}
 
-      {activa && faseJuego === 'listo' && estadoGrabacion === 'inactivo' && !mostrarAvisoOrientacion && (
+      {enPantalla && faseJuego === 'listo' && estadoGrabacion === 'inactivo' && !mostrarAvisoOrientacion && (
         <BotonIniciarPartida
+          sinCamara={abiertaSinCamara}
           onClick={() => dispatch({ tipo: 'INICIAR', ahora: performance.now() })}
         />
       )}
 
       {faseJuego === 'jugando' && estadoGrabacion !== 'revisando' && (
         <BotonesJugando
+          sinCamara={abiertaSinCamara}
           onError={() => dispatch({ tipo: 'ERROR', ahora: performance.now() })}
           onPasapalabra={() =>
             dispatch({ tipo: 'PASAPALABRA', ahora: performance.now() })
@@ -366,8 +429,9 @@ export default function Camara() {
         />
       )}
 
-      {activa && faseJuego === 'esperandoTurno' && estadoGrabacion !== 'revisando' && (
+      {enPantalla && faseJuego === 'esperandoTurno' && estadoGrabacion !== 'revisando' && (
         <BotonEmpezarTurno
+          sinCamara={abiertaSinCamara}
           // eslint-disable-next-line react-hooks/refs
           nombreTurno={nombreTurno}
           responde={respondeTurno}
@@ -379,7 +443,7 @@ export default function Camara() {
         <BotonReiniciar onClick={() => dispatch({ tipo: 'REINICIAR' })} />
       )}
 
-      {(errorCamara || errorAudio || errorGrabacion) && (
+      {!abiertaSinCamara && (errorCamara || errorAudio || errorGrabacion) && (
         <MensajesError
           errorCamara={errorCamara}
           errorAudio={errorAudio}
@@ -419,6 +483,19 @@ export default function Camara() {
           onConfirmar={() => {
             setConfirmandoDescarte(false)
             grabarDeNuevo()
+          }}
+        />
+      )}
+
+      {confirmandoTerminar && partidaSinCamaraEnCurso && (
+        <DialogoConfirmacion
+          mensaje="¿Terminar esta partida? Se vuelve a empezar de cero."
+          textoConfirmar="Terminar"
+          peligro
+          onCancelar={() => setConfirmandoTerminar(false)}
+          onConfirmar={() => {
+            setConfirmandoTerminar(false)
+            dispatch({ tipo: 'REINICIAR' })
           }}
         />
       )}

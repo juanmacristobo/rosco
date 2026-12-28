@@ -3,7 +3,7 @@
 import { useEffect, useRef, type RefObject } from 'react'
 
 import { FPS_DIBUJO } from '../lib/config'
-import { dibujarFrame, type DatosDibujo } from '../lib/dibujo'
+import { dibujarFrame, type DatosDibujo, type Disposicion } from '../lib/dibujo'
 
 const INTERVALO_DIBUJO_MS = 1000 / FPS_DIBUJO
 // Margen para no saltear cuadros por diferencias chicas entre los rAF.
@@ -54,6 +54,7 @@ export function useRenderLoop({
   dispatchRef,
   juegoRef,
   publicarRef,
+  disposicion,
 }: {
   activa: boolean
   // Con una pantalla que tapa todo el canvas (revisión, banco, preparación) no
@@ -66,6 +67,7 @@ export function useRenderLoop({
   juegoRef: RefObject<Juego>
   // Modo TV: recibe lo que se dibuja en cada frame.
   publicarRef?: RefObject<(datos: DatosDibujo) => void>
+  disposicion?: Disposicion
 }) {
   // DEBUG TEMPORAL: FPS reales. El contador se incrementa en cada frame sin
   // provocar renders; el valor se recalcula una vez por segundo.
@@ -101,7 +103,7 @@ export function useRenderLoop({
 
       dispatchRef.current({ tipo: 'TICK', ahora })
       const datos = construirDatosDibujo(juegoRef.current, ahora)
-      dibujarFrame(ctx, video, datos)
+      dibujarFrame(ctx, video, datos, disposicion)
       publicarRef?.current(datos)
 
       framesRef.current += 1
@@ -123,7 +125,7 @@ export function useRenderLoop({
       fpsRef.current = 0
       framesRef.current = 0
     }
-  }, [activa, pausado, canvasRef, videoRef, rafRef, dispatchRef, juegoRef, publicarRef])
+  }, [activa, pausado, canvasRef, videoRef, rafRef, dispatchRef, juegoRef, publicarRef, disposicion])
 
   return { fpsRef }
 }

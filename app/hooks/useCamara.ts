@@ -170,6 +170,13 @@ export function useCamara({
     }
   }
 
+  // Para pasar a jugar sin cámara.
+  function apagar() {
+    if (iniciandoRef.current || cambiandoRef.current) return
+    soltarVideo()
+    setActiva(false)
+  }
+
   async function cambiarCamara() {
     if (!activa || cambiandoRef.current || iniciandoRef.current) return
 
@@ -227,6 +234,7 @@ export function useCamara({
     actualizarInfoVideo,
     soltarVideo,
     empezar,
+    apagar,
     cambiarCamara,
   }
 }

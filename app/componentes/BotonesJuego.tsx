@@ -3,21 +3,33 @@
 import { BotonFlotante } from './BotonFlotante'
 import {
   ESTILO_BOTONES_JUEGO_COLUMNA,
+  ESTILO_COLUMNA_SIN_CAMARA,
   POSICION_CENTRO_ABAJO_96,
+  POSICION_CENTRO_ROSCO,
   POSICION_CORRECTA,
+  POSICION_CORRECTA_SIN_CAMARA,
+  TAMANO_CENTRO_ROSCO,
   TAMANO_CORRECTA,
+  TAMANO_CORRECTA_SIN_CAMARA,
   TAMANO_EMPEZAR_TURNO,
   TAMANO_ERROR,
+  TAMANO_ERROR_SIN_CAMARA,
   TAMANO_INICIAR_PARTIDA,
   TAMANO_REINICIAR,
 } from './estilos'
 
-export function BotonIniciarPartida({ onClick }: { onClick: () => void }) {
+export function BotonIniciarPartida({
+  sinCamara,
+  onClick,
+}: {
+  sinCamara: boolean
+  onClick: () => void
+}) {
   return (
     <BotonFlotante
       variante="pantalla"
-      posicion={POSICION_CENTRO_ABAJO_96}
-      tamano={TAMANO_INICIAR_PARTIDA}
+      posicion={sinCamara ? POSICION_CENTRO_ROSCO : POSICION_CENTRO_ABAJO_96}
+      tamano={sinCamara ? TAMANO_CENTRO_ROSCO : TAMANO_INICIAR_PARTIDA}
       onClick={onClick}
     >
       Iniciar partida
@@ -26,24 +38,28 @@ export function BotonIniciarPartida({ onClick }: { onClick: () => void }) {
 }
 
 export function BotonesJugando({
+  sinCamara,
   onError,
   onPasapalabra,
   onCorrecta,
 }: {
+  sinCamara: boolean
   onError: () => void
   onPasapalabra: () => void
   onCorrecta: () => void
 }) {
+  const tamanoError = sinCamara ? TAMANO_ERROR_SIN_CAMARA : TAMANO_ERROR
+
   return (
     <>
-      <div style={ESTILO_BOTONES_JUEGO_COLUMNA}>
-        <BotonFlotante variante="error" tamano={TAMANO_ERROR} onClick={onError}>
+      <div style={sinCamara ? ESTILO_COLUMNA_SIN_CAMARA : ESTILO_BOTONES_JUEGO_COLUMNA}>
+        <BotonFlotante variante="error" tamano={tamanoError} onClick={onError}>
           Error
         </BotonFlotante>
 
         <BotonFlotante
           variante="pasapalabra"
-          tamano={TAMANO_ERROR}
+          tamano={tamanoError}
           onClick={onPasapalabra}
         >
           Pasapalabra
@@ -52,8 +68,8 @@ export function BotonesJugando({
 
       <BotonFlotante
         variante="correcta"
-        posicion={POSICION_CORRECTA}
-        tamano={TAMANO_CORRECTA}
+        posicion={sinCamara ? POSICION_CORRECTA_SIN_CAMARA : POSICION_CORRECTA}
+        tamano={sinCamara ? TAMANO_CORRECTA_SIN_CAMARA : TAMANO_CORRECTA}
         onClick={onCorrecta}
       >
         Correcta
@@ -63,10 +79,12 @@ export function BotonesJugando({
 }
 
 export function BotonEmpezarTurno({
+  sinCamara,
   nombreTurno,
   responde,
   onClick,
 }: {
+  sinCamara: boolean
   nombreTurno: string
   // Modo equipos: quién responde la primera letra, para enfocarlo antes.
   responde?: string | null
@@ -75,8 +93,8 @@ export function BotonEmpezarTurno({
   return (
     <BotonFlotante
       variante="pantalla"
-      posicion={POSICION_CENTRO_ABAJO_96}
-      tamano={TAMANO_EMPEZAR_TURNO}
+      posicion={sinCamara ? POSICION_CENTRO_ROSCO : POSICION_CENTRO_ABAJO_96}
+      tamano={sinCamara ? TAMANO_CENTRO_ROSCO : TAMANO_EMPEZAR_TURNO}
       onClick={onClick}
     >
       <span style={{ display: 'grid', gap: 4 }}>
