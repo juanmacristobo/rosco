@@ -214,7 +214,6 @@ const FUENTE_CARTEL = 'bold 78px sans-serif'
 const FUENTE_CARTEL_ESPERA = 'bold 84px sans-serif'
 const FUENTE_CUENTA = 'bold 300px sans-serif'
 const CUENTA_Y = 610
-const ANCHO_CARTEL_EN_ROSCO = 660
 
 // Resultados
 const COLOR_FONDO_RESULTADOS = 'rgba(0, 0, 0, 0.88)'
@@ -226,6 +225,7 @@ const RESULTADOS_ACIERTOS_X = 1120
 const RESULTADOS_ERRORES_X = 1360
 const RESULTADOS_TIEMPO_X = 1780
 const RESULTADOS_MENSAJE_Y = 860
+const RESULTADOS_MENSAJE_Y_SIN_CAMARA = 700
 const TAM_RESULTADOS = 44
 const TAM_RESULTADOS_MIN = 30
 const RESULTADOS_NOMBRE_ANCHO_MAX = RESULTADOS_ACIERTOS_X - RESULTADOS_NOMBRE_X - 40
@@ -802,16 +802,16 @@ function dibujarCartel(
   ctx.globalAlpha = anim.cartel.alfa
 
   if (costado) {
-    const enCuenta = datos.fase === 'cuentaRegresiva'
-    const x = enCuenta ? costado.x : CANVAS_ANCHO / 2
-    const y = 350 + anim.cartel.desplazamiento
-    const ancho = enCuenta ? costado.ancho : ANCHO_CARTEL_EN_ROSCO
-    const cartel = ajustarTexto(ctx, datos.cartel, ancho, 60, 30)
-    dibujarTextoConContorno(ctx, cartel, x, y, 'center')
-    // Esperando el turno, quién responde ya está en el botón.
-    if (enCuenta && datos.responde) {
-      const responde = ajustarTexto(ctx, `Responde: ${datos.responde}`, ancho, 44, 26)
-      dibujarTextoConContorno(ctx, responde, x, y + 70, 'center', COLOR_DESTACADO)
+    // Esperando el turno no hace falta: el botón ya dice de quién es.
+    if (datos.fase === 'cuentaRegresiva') {
+      const { x, ancho } = costado
+      const y = 350 + anim.cartel.desplazamiento
+      const cartel = ajustarTexto(ctx, datos.cartel, ancho, 60, 30)
+      dibujarTextoConContorno(ctx, cartel, x, y, 'center')
+      if (datos.responde) {
+        const responde = ajustarTexto(ctx, `Responde: ${datos.responde}`, ancho, 44, 26)
+        dibujarTextoConContorno(ctx, responde, x, y + 70, 'center', COLOR_DESTACADO)
+      }
     }
     ctx.restore()
     return
@@ -865,10 +865,13 @@ function dibujarCuentaRegresiva(
 function dibujarResultados(
   ctx: CanvasRenderingContext2D,
   datos: DatosDibujo,
-  anim: Animaciones
+  anim: Animaciones,
+  sinCamara: boolean
 ) {
-  ctx.fillStyle = COLOR_FONDO_RESULTADOS
-  ctx.fillRect(0, 0, CANVAS_ANCHO, CANVAS_ALTO)
+  if (!sinCamara) {
+    ctx.fillStyle = COLOR_FONDO_RESULTADOS
+    ctx.fillRect(0, 0, CANVAS_ANCHO, CANVAS_ALTO)
+  }
 
   ctx.font = 'bold 76px sans-serif'
   dibujarTextoConContorno(ctx, 'Resultados', CANVAS_ANCHO / 2, RESULTADOS_TITULO_Y, 'center')
@@ -963,7 +966,7 @@ function dibujarResultados(
     ctx,
     mensajeAjustado,
     CANVAS_ANCHO / 2,
-    RESULTADOS_MENSAJE_Y,
+    sinCamara ? RESULTADOS_MENSAJE_Y_SIN_CAMARA : RESULTADOS_MENSAJE_Y,
     'center',
     resultados.empate ? COLOR_TEXTO : COLOR_DESTACADO
   )
@@ -991,7 +994,7 @@ export function dibujarFrame(
     dibujarCartel(ctx, datos, anim, disposicion.turnoAlCostado)
     dibujarCuentaRegresiva(ctx, datos, anim, disposicion.turnoAlCostado)
   } else {
-    dibujarResultados(ctx, datos, anim)
+    dibujarResultados(ctx, datos, anim, Boolean(disposicion.fondo))
   }
 
   ctx.shadowBlur = 0

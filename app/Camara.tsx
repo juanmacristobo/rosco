@@ -440,7 +440,10 @@ export default function Camara() {
       )}
 
       {faseJuego === 'fin' && estadoGrabacion === 'inactivo' && (
-        <BotonReiniciar onClick={() => dispatch({ tipo: 'REINICIAR' })} />
+        <BotonReiniciar
+          sinCamara={abiertaSinCamara}
+          onClick={() => dispatch({ tipo: 'REINICIAR' })}
+        />
       )}
 
       {!abiertaSinCamara && (errorCamara || errorAudio || errorGrabacion) && (

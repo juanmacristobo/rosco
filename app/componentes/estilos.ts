@@ -461,6 +461,12 @@ export const TAMANO_CORRECTA_SIN_CAMARA: CSSProperties = {
   fontSize: 26,
 }
 
+// Más abajo que con cámara, para no tapar quién ganó.
+export const POSICION_REINICIAR_SIN_CAMARA: CSSProperties = {
+  ...POSICION_CENTRO_ABAJO_96,
+  bottom: 'calc(env(safe-area-inset-bottom, 0px) + 8px)',
+}
+
 // Iniciar partida y Empezar turno, adentro del rosco.
 export const POSICION_CENTRO_ROSCO: CSSProperties = {
   position: 'absolute',

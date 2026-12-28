@@ -8,6 +8,7 @@ import {
   POSICION_CENTRO_ROSCO,
   POSICION_CORRECTA,
   POSICION_CORRECTA_SIN_CAMARA,
+  POSICION_REINICIAR_SIN_CAMARA,
   TAMANO_CENTRO_ROSCO,
   TAMANO_CORRECTA,
   TAMANO_CORRECTA_SIN_CAMARA,
@@ -100,18 +101,24 @@ export function BotonEmpezarTurno({
       <span style={{ display: 'grid', gap: 4 }}>
         <span>Empezar turno de {nombreTurno}</span>
         {responde && (
-          <span style={{ fontSize: '0.75em', color: '#ffd60a' }}>Responde: {responde}</span>
+          <span style={{ fontSize: '0.75em', color: sinCamara ? '#8a5a00' : '#ffd60a' }}>Responde: {responde}</span>
         )}
       </span>
     </BotonFlotante>
   )
 }
 
-export function BotonReiniciar({ onClick }: { onClick: () => void }) {
+export function BotonReiniciar({
+  sinCamara,
+  onClick,
+}: {
+  sinCamara: boolean
+  onClick: () => void
+}) {
   return (
     <BotonFlotante
       variante="pantalla"
-      posicion={POSICION_CENTRO_ABAJO_96}
+      posicion={sinCamara ? POSICION_REINICIAR_SIN_CAMARA : POSICION_CENTRO_ABAJO_96}
       tamano={TAMANO_REINICIAR}
       onClick={onClick}
     >
