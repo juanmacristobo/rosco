@@ -34,9 +34,9 @@ type Nota = {
 // Volumen relativo por efecto (1 = sin cambios). Los agudos se bajan más: el
 // parlante del teléfono los reproduce mucho más fuerte que a los graves.
 const VOLUMEN_SONIDO: Partial<Record<NombreSonido, number>> = {
-  acierto: 0.12,
-  tic: 0.3,
-  ya: 0.35,
+  acierto: 0.045,
+  tic: 0.11,
+  ya: 0.13,
 }
 
 // Los que el micrófono capta claros del parlante. Si además se mezclaran en el
