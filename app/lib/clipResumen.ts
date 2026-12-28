@@ -2,6 +2,10 @@
 // video completo en un <video> escondido, salta a cada tramo y lo vuelve a
 // grabar con MediaRecorder (imagen por canvas y sonido por Web Audio). Tarda
 // lo mismo que dura el resumen.
+//
+// El MediaRecorder no se pausa entre tramos: en cada pausa la imagen y el sonido
+// se pueden cortar en puntos distintos y quedar corridos en lo que sigue.
+// Mientras se salta al tramo siguiente queda congelado el último cuadro.
 
 import { elegirMimeType } from './grabacion'
 import { duracionTramos, type Tramo } from './resumen'
@@ -9,6 +13,9 @@ import { duracionTramos, type Tramo } from './resumen'
 const ANCHO_MAXIMO = 1280
 const CARTEL_INICIAL_MS = 1_500
 const BITRATE_RESUMEN = 4_000_000
+// Margen al final para que entre el último sonido, que llega apenas después.
+const COLA_FINAL_MS = 200
+const ESPERA_AUDIO_MS = 1_000
 
 export type Cancelacion = { cancelado: boolean }
 
@@ -81,11 +88,12 @@ export async function armarResumen(
   // Sonido: del video a la grabación, sin pasar por el parlante.
   let ctxAudio: AudioContext | null = null
   let destino: MediaStreamAudioDestinationNode | null = null
+  let audioListo: Promise<void> = Promise.resolve()
   try {
     ctxAudio = new AudioContext()
     destino = ctxAudio.createMediaStreamDestination()
     ctxAudio.createMediaElementSource(video).connect(destino)
-    void ctxAudio.resume()
+    audioListo = ctxAudio.resume().catch(() => {})
   } catch {
     // Sin Web Audio el resumen sale sin sonido.
     ctxAudio = null
@@ -114,12 +122,14 @@ export async function armarResumen(
     const ctx = canvas.getContext('2d')
     if (!ctx) throw new Error('No se pudo preparar el dibujo.')
 
-    let modoCartel = true
+    let modo: 'cartel' | 'video' | 'congelado' = 'cartel'
     const fecha = new Date().toLocaleDateString('es-AR', { day: 'numeric', month: 'long' })
     const dibujar = () => {
       raf = requestAnimationFrame(dibujar)
-      if (modoCartel) dibujarCartel(ctx, ancho, alto, 'ROSCO', `Resumen · ${fecha}`)
-      else ctx.drawImage(video, 0, 0, ancho, alto)
+      if (modo === 'cartel') dibujarCartel(ctx, ancho, alto, 'ROSCO', `Resumen · ${fecha}`)
+      else if (modo === 'video') ctx.drawImage(video, 0, 0, ancho, alto)
+      // Redibuja lo que ya hay, para que la grabación siga recibiendo cuadros.
+      else ctx.drawImage(canvas, 0, 0)
     }
     dibujar()
 
@@ -139,30 +149,32 @@ export async function armarResumen(
       recorder!.onstop = () => resolver()
     })
 
+    // El sonido tiene que estar andando antes de grabar: si arranca después que
+    // la imagen, queda corrido en todo el clip.
+    await Promise.race([audioListo, esperar(ESPERA_AUDIO_MS)])
+
     // Cartel inicial.
     recorder.start(1_000)
     await esperar(CARTEL_INICIAL_MS)
-    recorder.pause()
-    modoCartel = false
 
     let hecho = 0
     for (const tramo of tramos) {
       if (cancelacion.cancelado) break
       await irA(video, tramo.desde / 1000)
+      modo = 'video'
       await video.play()
-      recorder.resume()
       // Se graba hasta el final del tramo (o del video).
       while (!cancelacion.cancelado && !video.ended && video.currentTime * 1000 < tramo.hasta) {
         onProgreso(hecho + Math.max(0, video.currentTime * 1000 - tramo.desde), total)
         await esperar(50)
       }
-      recorder.pause()
       video.pause()
+      modo = 'congelado'
       hecho += tramo.hasta - tramo.desde
       onProgreso(hecho, total)
     }
 
-    recorder.resume()
+    await esperar(COLA_FINAL_MS)
     recorder.stop()
     await terminado
     if (cancelacion.cancelado) throw new Error('cancelado')
