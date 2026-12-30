@@ -24,8 +24,8 @@ export function useRenderLoop({
   canvasRef: RefObject<HTMLCanvasElement | null>
   videoRef: RefObject<HTMLVideoElement | null>
   disposicion: Disposicion
-  // Avanza el juego hasta este momento y devuelve qué dibujar.
-  avanzar: (ahora: number) => DatosDibujo
+  // Avanza el juego hasta este momento y devuelve qué dibujar (null: nada).
+  avanzar: (ahora: number) => DatosDibujo | null
 }) {
   const alAvanzar = useEffectEvent(avanzar)
 
@@ -47,7 +47,8 @@ export function useRenderLoop({
       const atrasado = ahora - ultimoDibujo > INTERVALO_MS * 2
       ultimoDibujo = atrasado ? ahora : ultimoDibujo + INTERVALO_MS
 
-      dibujarFrame(ctx, videoRef.current, alAvanzar(ahora), disposicion)
+      const datos = alAvanzar(ahora)
+      if (datos) dibujarFrame(ctx, videoRef.current, datos, disposicion)
 
       cuadros += 1
       const transcurrido = ahora - inicioConteo

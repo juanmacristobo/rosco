@@ -49,6 +49,8 @@ export function dibujarFrame(
   dibujarMarcador(ctx, datos, animaciones.reloj, disposicion)
   // Sin cámara, antes de empezar va el botón de iniciar en el lugar de la pista.
   const tapadaPorBoton = disposicion.turnoAlCostado && datos.fase === 'listo'
-  if (datos.pista && !tapadaPorBoton) dibujarPista(ctx, datos.pista, disposicion.pista)
+  if (disposicion.pista && datos.pista && !tapadaPorBoton) {
+    dibujarPista(ctx, datos.pista, disposicion.pista)
+  }
   dibujarTurno(ctx, datos, animaciones, disposicion)
 }

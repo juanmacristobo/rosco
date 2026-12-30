@@ -43,8 +43,9 @@ function avisoRecuperado({ creadoEn }: GrabacionGuardada, cortado: boolean): str
     : `Recuperamos tu última grabación (${fecha})`
 }
 
-// Graba la partida que se ve en el canvas y muestra el video al terminar.
-export function useGrabacion(canvasRef: RefObject<HTMLCanvasElement | null>) {
+// Graba la partida que se ve en el canvas y muestra el video al terminar. Con
+// `activa` en false todavía no busca el video de la última vez.
+export function useGrabacion(canvasRef: RefObject<HTMLCanvasElement | null>, activa = true) {
   const pantalla = usePantallaEncendida()
   const grabadoraRef = useRef<Grabadora | null>(null)
   const finRef = useRef<number | undefined>(undefined)
@@ -179,6 +180,7 @@ export function useGrabacion(canvasRef: RefObject<HTMLCanvasElement | null>) {
 
   // Al abrir la app, se ofrece el video que haya quedado de la última vez.
   useEffect(() => {
+    if (!activa) return
     let cancelado = false
     void buscarRespaldo().then((respaldo) => {
       if (cancelado) return
@@ -193,7 +195,7 @@ export function useGrabacion(canvasRef: RefObject<HTMLCanvasElement | null>) {
     return () => {
       cancelado = true
     }
-  }, [])
+  }, [activa])
 
   return {
     grabador,

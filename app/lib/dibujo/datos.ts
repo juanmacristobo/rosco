@@ -17,8 +17,8 @@ export type MarcadorJugador = {
   enTurno: boolean
 }
 
-// Lo que se ve en un cuadro. Es también lo que se manda a la tele: nunca lleva
-// respuestas.
+// Lo que se ve en un cuadro. Es también lo que se manda a la tele (sin la pista):
+// nunca lleva respuestas.
 export type DatosDibujo = {
   estados: EstadoLetra[]
   // -1 si no hay ninguna.

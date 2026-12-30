@@ -2,12 +2,28 @@
 // "sala" de Supabase Realtime, y la página /tv lo dibuja en otra pantalla.
 // Es un canal de broadcast por WebSocket (protocolo de Phoenix 1.0.0), sin tablas.
 
+import type { TipoMomento } from '@/app/lib/grabacion/momentos'
+import type { NombreSonido } from '@/app/lib/grabacion/sonidos'
+import type { FaseJuego } from '@/app/lib/juego/juego'
 import { CLAVE_PUBLICA, URL_SUPABASE } from './supabase'
 
 const LATIDO_MS = 25_000
 const REINTENTOS_MS = [1_000, 2_000, 5_000, 10_000]
 export const LARGO_SALA = 4
 const LETRAS_SALA = 'ABCDEFGHJKLMNPQRSTUVWXYZ' // sin I ni O para no confundir
+
+// Lo que pasó en la partida, para que la compu lo haga sonar y lo grabe. Va
+// aparte del estado porque ese se manda espaciado y puede saltear cambios.
+export type AvisoTV = {
+  fase: FaseJuego
+  sonidos: NombreSonido[]
+  momento: TipoMomento | null
+}
+
+// Cómo está la compu que graba. La compu lo repite cada LATIDO_COMPU_MS: si deja
+// de llegar, el teléfono la da por cerrada.
+export type EstadoCompu = 'preparando' | 'lista' | 'grabando' | 'revisando' | 'error'
+export const LATIDO_COMPU_MS = 3_000
 
 export type EstadoConexion = 'conectando' | 'conectado' | 'desconectado'
 

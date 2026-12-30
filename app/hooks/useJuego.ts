@@ -9,6 +9,7 @@ import { momentoDelCambio, sonidosDelCambio, type Cambio } from '@/app/lib/juego
 import { crearJuego, enCurso, reducirJuego, type AccionJuego, type Juego } from '@/app/lib/juego/juego'
 import { borrarPartida, cargarPartidaPendiente, guardarPartida } from '@/app/lib/juego/partidaGuardada'
 import { registrarUsos } from '@/app/lib/juego/usos'
+import type { AvisoTV } from '@/app/lib/nube/canalTV'
 
 const INTERVALO_GUARDADO_MS = 1000
 
@@ -35,7 +36,8 @@ function avisarAlGrabador(grabador: Grabador, { antes, despues }: Cambio) {
 }
 
 // Lleva la partida: aplica las acciones y dispara lo que cada una provoca.
-export function useJuego(grabador: Grabador) {
+// `avisar` le cuenta a la tele los cambios de fase, los sonidos y los momentos.
+export function useJuego(grabador: Grabador, avisar: (aviso: AvisoTV) => void) {
   // `juego` no se actualiza con cada tic del reloj (30 por segundo): ese lo dibuja
   // el canvas, con el juego que devuelve dispatch.
   const [juego, setJuego] = useState(() => crearJuego(crearJugadoresDemo()))
@@ -83,7 +85,11 @@ export function useJuego(grabador: Grabador) {
 
     // Primero el grabador: al iniciar es quien prepara los sonidos.
     avisarAlGrabador(grabador, cambio)
-    sonidosDelCambio(cambio).forEach(grabador.sonar)
+    const sonidos = sonidosDelCambio(cambio)
+    sonidos.forEach(grabador.sonar)
+    if (antes.fase !== despues.fase || sonidos.length > 0 || momento) {
+      avisar({ fase: despues.fase, sonidos, momento })
+    }
     return despues
   }
 
