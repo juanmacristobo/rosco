@@ -95,13 +95,28 @@ export function Transmision({ sala }: { sala: string }) {
               right: 16,
               zIndex: 2,
               display: 'flex',
+              // En columna, para no tapar el rosco.
+              flexDirection: 'column',
               gap: 10,
             }}
           >
             {grabacion.puedeActivar && (
-              <button type="button" onClick={grabacion.activar} style={ESTILO_BOTON_CHICO}>
-                Grabar con esta compu
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => grabacion.activar(true)}
+                  style={ESTILO_BOTON_CHICO}
+                >
+                  Grabar con auriculares
+                </button>
+                <button
+                  type="button"
+                  onClick={() => grabacion.activar(false)}
+                  style={ESTILO_BOTON_CHICO}
+                >
+                  Grabar con parlantes
+                </button>
+              </>
             )}
             {grabando && (
               <button

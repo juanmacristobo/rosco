@@ -19,7 +19,8 @@ export type NombreSonido = (typeof NOMBRES_SONIDOS)[number]
 
 export type Sonidos = {
   reproducir: (nombre: NombreSonido) => void
-  ajustarModo: (modo: ModoEfectos) => void
+  // Con auriculares, el micrófono no oye los efectos.
+  ajustarModo: (modo: ModoEfectos, conAuriculares?: boolean) => void
 }
 
 type Nota = {
@@ -41,7 +42,13 @@ const VOLUMEN_SONIDO: Partial<Record<NombreSonido, number>> = {
 
 // Los que el micrófono capta claros del parlante. Si además se mezclaran en el
 // video, se oirían dos veces: la del micrófono llega unas centésimas después.
-const LOS_CAPTA_EL_MICROFONO: ReadonlySet<NombreSonido> = new Set(['acierto', 'tic', 'ya'])
+// Con auriculares se mezclan igual, con este volumen: el del parlante es tan bajo
+// que en el video no se oiría.
+const VOLUMEN_CON_AURICULARES: Partial<Record<NombreSonido, number>> = {
+  acierto: 0.35,
+  tic: 0.7,
+  ya: 0.7,
+}
 
 const NOTAS: Record<NombreSonido, Nota[]> = {
   acierto: [
@@ -143,10 +150,12 @@ export function crearSonidos(ctx: AudioContext, destinoVideo?: AudioNode): Sonid
   const parlante = ctx.createGain()
   const video = ctx.createGain()
   let suenaElParlante = true
+  let auriculares = false
   parlante.connect(ctx.destination)
   if (destinoVideo) video.connect(destinoVideo)
 
-  function ajustarModo(modo: ModoEfectos) {
+  function ajustarModo(modo: ModoEfectos, conAuriculares = false) {
+    auriculares = conAuriculares
     suenaElParlante = modo === 'parlanteYVideo'
     parlante.gain.value = suenaElParlante ? GANANCIA_SONIDOS_PARLANTE : 0
     video.gain.value = modo === 'apagados' ? 0 : GANANCIA_SONIDOS_GRABACION
@@ -160,11 +169,19 @@ export function crearSonidos(ctx: AudioContext, destinoVideo?: AudioNode): Sonid
   }
 
   function reproducir(nombre: NombreSonido) {
-    if (ctx.state === 'closed') return
     const volumen = VOLUMEN_SONIDO[nombre] ?? 1
+    const enVideo = VOLUMEN_CON_AURICULARES[nombre]
+    if (enVideo === undefined || !suenaElParlante) {
+      tocar(nombre, [video, parlante], volumen)
+      return
+    }
+    tocar(nombre, [parlante], volumen)
+    if (auriculares) tocar(nombre, [video], enVideo)
+  }
+
+  function tocar(nombre: NombreSonido, destinos: AudioNode[], volumen: number) {
+    if (ctx.state === 'closed') return
     const archivo = archivos.get(nombre)
-    const loCaptaElMicrofono = suenaElParlante && LOS_CAPTA_EL_MICROFONO.has(nombre)
-    const destinos = loCaptaElMicrofono ? [parlante] : [video, parlante]
 
     try {
       if (archivo) {

@@ -30,6 +30,8 @@ export type Disposicion = {
   mensajeFinalY: number
   // Sin cámara: color de fondo en lugar del video.
   fondo?: string
+  // El cartel de turno entra adentro del rosco. Sin esto, puede pasarlo por arriba.
+  turnoAdentro?: { ancho: number; tamano: number }
   // Sin cámara: el cartel de turno y la cuenta regresiva van a un costado, para
   // no tapar la pista, que está adentro del rosco.
   turnoAlCostado?: { x: number; ancho: number }
@@ -74,6 +76,7 @@ export const DISPOSICION_TV: Disposicion = {
   marcador: null,
   pista: null,
   mensajeFinalY: 860,
+  turnoAdentro: { ancho: 580, tamano: 56 },
 }
 
 // Sin cámara: la pista va adentro del rosco. Debajo queda lugar para la respuesta

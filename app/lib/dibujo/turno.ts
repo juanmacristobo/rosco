@@ -34,7 +34,8 @@ function dibujarCartelAlCostado(
 function dibujarCartelAlCentro(
   ctx: CanvasRenderingContext2D,
   { cartel, responde, fase }: DatosDibujo,
-  desplazamiento: number
+  desplazamiento: number,
+  adentro: Disposicion['turnoAdentro']
 ): void {
   const enCuenta = fase === 'cuentaRegresiva'
   if (enCuenta) {
@@ -47,16 +48,18 @@ function dibujarCartelAlCentro(
   dibujarTexto(ctx, cartel ?? '', {
     x: CENTRO_X,
     y: base + desplazamiento,
-    tamano: enCuenta ? 78 : 84,
+    tamano: adentro?.tamano ?? (enCuenta ? 78 : 84),
+    tamanoMin: 32,
+    anchoMax: adentro?.ancho,
     alineacion: 'center',
   })
   if (responde) {
     dibujarTexto(ctx, `Responde: ${responde}`, {
       x: CENTRO_X,
-      y: base + 100 + desplazamiento,
-      tamano: 60,
-      tamanoMin: 36,
-      anchoMax: CANVAS_ANCHO - 200,
+      y: base + (adentro ? 70 : 100) + desplazamiento,
+      tamano: adentro ? 44 : 60,
+      tamanoMin: adentro ? 28 : 36,
+      anchoMax: adentro?.ancho ?? CANVAS_ANCHO - 200,
       alineacion: 'center',
       color: COLOR_DESTACADO,
     })
@@ -67,13 +70,13 @@ export function dibujarTurno(
   ctx: CanvasRenderingContext2D,
   datos: DatosDibujo,
   { cartel, cuenta }: Animaciones,
-  { turnoAlCostado }: Disposicion
+  { turnoAlCostado, turnoAdentro }: Disposicion
 ): void {
   if (datos.cartel !== null) {
     ctx.save()
     ctx.globalAlpha = cartel.alfa
     if (!turnoAlCostado) {
-      dibujarCartelAlCentro(ctx, datos, cartel.desplazamiento)
+      dibujarCartelAlCentro(ctx, datos, cartel.desplazamiento, turnoAdentro)
     } else if (datos.fase === 'cuentaRegresiva') {
       // Esperando el turno no hace falta: el botón ya dice de quién es.
       dibujarCartelAlCostado(ctx, datos, cartel.desplazamiento, turnoAlCostado)
