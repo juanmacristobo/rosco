@@ -40,19 +40,21 @@ const CENTRO_ROSCO: CSSProperties = {
   top: '50%',
   transform: 'translate(-50%, -50%)',
   zIndex: 4,
-  width: 'min(64dvh, 36vw)',
-  minHeight: 84,
-  padding: '8px 14px',
-  fontSize: 24,
+  width: 'min(50dvh, 28vw)',
+  minHeight: 64,
+  padding: '8px 12px',
+  fontSize: 20,
 }
 
 // Lugar y tamaño de los botones del juego en cada modo.
 export type Posiciones = {
+  // Error y Pasapalabra.
   columna: CSSProperties
+  // Lo que se puede hacer antes de iniciar.
+  opciones: CSSProperties
   opcion: CSSProperties
   iniciar: CSSProperties
   empezarTurno: CSSProperties
-  // Error y Pasapalabra.
   jugada: CSSProperties
   correcta: CSSProperties
   reiniciar: CSSProperties
@@ -68,6 +70,7 @@ const REINICIAR: CSSProperties = {
 
 export const POSICIONES_CON_CAMARA: Posiciones = {
   columna: IZQUIERDA,
+  opciones: IZQUIERDA,
   opcion: {},
   iniciar: { ...CENTRO_ABAJO, minWidth: 300, minHeight: 78, padding: '0 32px', fontSize: 28 },
   empezarTurno: { ...CENTRO_ABAJO, minWidth: 360, minHeight: 84, padding: '0 28px', fontSize: 26 },
@@ -78,7 +81,13 @@ export const POSICIONES_CON_CAMARA: Posiciones = {
 
 export const POSICIONES_SIN_CAMARA: Posiciones = {
   columna: { ...IZQUIERDA, bottom: desdeBorde('bottom', 76), width: ANCHO_COSTADO },
-  opcion: { width: '100%', padding: '0 6px', fontSize: 15 },
+  opciones: {
+    ...IZQUIERDA,
+    left: desdeBorde('left', 4),
+    bottom: desdeBorde('bottom', 76),
+    width: 'min(132px, 18vw)',
+  },
+  opcion: { width: '100%', height: 44, padding: '0 4px', fontSize: 14, lineHeight: 1.15 },
   iniciar: CENTRO_ROSCO,
   empezarTurno: CENTRO_ROSCO,
   jugada: { width: '100%', minHeight: 72, padding: '0 4px', fontSize: 19 },

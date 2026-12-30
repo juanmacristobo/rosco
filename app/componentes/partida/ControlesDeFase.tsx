@@ -39,7 +39,7 @@ export function ControlesDeFase({
   ) => dispatch({ tipo, ahora: performance.now() })
 
   const avisoCompu = compu && (
-    <span style={{ fontSize: 14, fontWeight: 600, color: compu === 'lista' ? '#0b6b2b' : '#8a5a00' }}>
+    <span style={{ fontSize: 12, fontWeight: 600, color: compu === 'lista' ? '#0b6b2b' : '#8a5a00' }}>
       {TEXTO_COMPU[compu]}
     </span>
   )
@@ -49,7 +49,7 @@ export function ControlesDeFase({
       if (grabando) return null
       return (
         <>
-          <div style={posiciones.columna}>{opciones}</div>
+          <div style={posiciones.opciones}>{opciones}</div>
           {!ocultarIniciar && (
             <BotonFlotante
               variante="principal"

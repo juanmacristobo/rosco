@@ -17,6 +17,7 @@ export function useGrabacionTV(canvasRef: RefObject<HTMLCanvasElement | null>) {
   const [activada, setActivada] = useState(false)
   // Ya se contestó por el micrófono y se sabe en qué formato grabar.
   const [preparada, setPreparada] = useState(false)
+  const [conAuriculares, setConAuriculares] = useState(false)
   const [errorMicrofono, setErrorMicrofono] = useState<string | null>(null)
   const camara = useCamara()
   const grabacion = useGrabacion(canvasRef, activada)
@@ -32,7 +33,7 @@ export function useGrabacionTV(canvasRef: RefObject<HTMLCanvasElement | null>) {
         // Si no estaba grabando, empieza: también sirve con la partida ya empezada.
         grabador.reanudar()
         // El teléfono ya decidió si los efectos van prendidos.
-        grabador.ajustarEfectos('parlanteYVideo')
+        grabador.ajustarEfectos('parlanteYVideo', conAuriculares)
         break
       case 'esperandoTurno':
         grabador.pausar()
@@ -79,7 +80,8 @@ export function useGrabacionTV(canvasRef: RefObject<HTMLCanvasElement | null>) {
     setPreparada(true)
   }
 
-  function activar() {
+  function activar(auriculares: boolean) {
+    setConAuriculares(auriculares)
     setActivada(true)
     camara.empezar()
     if (!preparada) void preparar()

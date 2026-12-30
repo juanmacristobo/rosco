@@ -20,7 +20,8 @@ function Explicacion() {
         te voy a dar. Se ven el rosco y el reloj, nunca la pista ni la respuesta.
       </Texto>
       <Texto tamano={15}>
-        Para grabar a quien juega con la cámara de la compu, tocá allá <b>Grabar con esta compu</b>.
+        Para grabar a quien juega con la cámara de la compu, tocá allá <b>Grabar con auriculares</b> o{' '}
+        <b>con parlantes</b>, según cómo escuches.
       </Texto>
       <Texto tono="tenue" tamano={13}>
         Otra opción: duplicar la pantalla del iPhone con AirPlay (Centro de control → Duplicar
