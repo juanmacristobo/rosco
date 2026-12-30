@@ -62,7 +62,13 @@ export default function Rosco() {
   const grabacion = useGrabacion(canvasRef)
   const partidaSinCamara = usePartidaSinCamara(sinCamara)
   const grabador = sinCamara ? partidaSinCamara : grabacion.grabador
-  const { juego, dispatch, partidaPendiente } = useJuego(grabador)
+  // Con la compu grabando, los efectos suenan solo allá.
+  const suenaLaCompu = sinCamara && (tv.compu === 'lista' || tv.compu === 'grabando')
+  const conEfectos = preferencias.efectos === 'parlanteYVideo'
+  const { juego, dispatch, partidaPendiente } = useJuego(
+    suenaLaCompu ? { ...grabador, sonar: () => {} } : grabador,
+    (aviso) => tv.avisar({ ...aviso, sonidos: sinCamara && conEfectos ? aviso.sonidos : [] })
+  )
 
   // Estas pantallas tapan todo: mientras tanto no se dibuja ni avanza el juego.
   const editando = mostrarBanco || mostrarPreparacion
@@ -200,6 +206,7 @@ export default function Rosco() {
             sinCamara={sinCamara}
             grabando={grabando}
             ocultarIniciar={pedirGiro}
+            compu={sinCamara ? tv.compu : null}
             dispatch={dispatch}
             opciones={
               <OpcionesPrevias
@@ -249,6 +256,7 @@ export default function Rosco() {
           sala={tv.sala}
           estado={tv.estado}
           detalle={tv.detalle}
+          compu={tv.compu}
           onEmpezar={tv.empezar}
           onDetener={tv.detener}
           onCerrar={cerrarDialogo}

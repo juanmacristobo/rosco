@@ -17,10 +17,15 @@ export type Disposicion = {
   radio: number
   // Tamaño de las letras respecto de TEMA.radio.
   escalaLetra: number
-  jugadorAnchoMax: number
-  marcadorNombreAnchoMax: number
-  respondeAnchoMax: number
-  pista: DisposicionPista
+  reloj: { y: number; tamano: number }
+  // Quién juega y los tiempos de todos. null: no se muestran.
+  marcador: {
+    jugadorAnchoMax: number
+    nombreAnchoMax: number
+    respondeAnchoMax: number
+  } | null
+  // null: no se muestra.
+  pista: DisposicionPista | null
   // Altura de "Gana…" en los resultados.
   mensajeFinalY: number
   // Sin cámara: color de fondo en lugar del video.
@@ -32,16 +37,21 @@ export type Disposicion = {
 
 export const COLOR_FONDO_SIN_CAMARA = '#0b1026'
 
+const RELOJ = { y: 80, tamano: 84 }
+
 // Con cámara: deja lugar abajo para la pista.
 export const DISPOSICION_CELULAR: Disposicion = {
   centroY: 450,
   radio: 360,
   escalaLetra: 1,
-  // El nombre de arriba no puede pisar el rosco (la Z empieza cerca de x = 840).
-  jugadorAnchoMax: 740,
-  marcadorNombreAnchoMax: 430,
-  // La letra más a la izquierda del rosco arranca cerca de x = 568.
-  respondeAnchoMax: 500,
+  reloj: RELOJ,
+  marcador: {
+    // El nombre de arriba no puede pisar el rosco (la Z empieza cerca de x = 840).
+    jugadorAnchoMax: 740,
+    nombreAnchoMax: 430,
+    // La letra más a la izquierda del rosco arranca cerca de x = 568.
+    respondeAnchoMax: 500,
+  },
   pista: {
     y: 872,
     ancho: 1400,
@@ -54,36 +64,27 @@ export const DISPOSICION_CELULAR: Disposicion = {
   mensajeFinalY: 860,
 }
 
-// En la tele: el rosco usa todo el alto y la pista va adentro.
+// En la tele y en lo que graba la compu: solo el rosco, a todo el alto, y el
+// reloj. La cámara se ve por adentro del rosco.
 export const DISPOSICION_TV: Disposicion = {
   centroY: CANVAS_ALTO / 2,
   radio: 468,
   escalaLetra: 1.5,
-  // El rosco es más ancho: los textos de la izquierda tienen menos lugar.
-  jugadorAnchoMax: 560,
-  marcadorNombreAnchoMax: 270,
-  respondeAnchoMax: 380,
-  pista: {
-    y: CANVAS_ALTO / 2 - 230,
-    ancho: 740,
-    alto: 460,
-    fuenteInicial: 64,
-    fuenteMinima: 34,
-    lineasMax: 8,
-    conFondo: false,
-  },
+  reloj: { y: 110, tamano: 140 },
+  marcador: null,
+  pista: null,
   mensajeFinalY: 860,
 }
 
-// Sin cámara: como en la tele, pero debajo de la pista queda lugar para la
-// respuesta del operador, y a los costados para los botones.
+// Sin cámara: la pista va adentro del rosco. Debajo queda lugar para la respuesta
+// del operador, y a los costados para los botones.
 export const DISPOSICION_SIN_CAMARA: Disposicion = {
   centroY: CANVAS_ALTO / 2,
   radio: 440,
   escalaLetra: 1.4,
-  jugadorAnchoMax: 600,
-  marcadorNombreAnchoMax: 290,
-  respondeAnchoMax: 400,
+  reloj: RELOJ,
+  // El rosco es más ancho: los textos de la izquierda tienen menos lugar.
+  marcador: { jugadorAnchoMax: 600, nombreAnchoMax: 290, respondeAnchoMax: 400 },
   pista: {
     y: CANVAS_ALTO / 2 - 230,
     ancho: 680,

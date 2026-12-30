@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useState } from 'react'
+import { useEffect, useEffectEvent, useState, type CSSProperties } from 'react'
 
 import { formatearTiempo } from '@/app/lib/formato'
 import { desdeBorde } from './posiciones'
@@ -8,9 +8,11 @@ const INTERVALO_MS = 250
 export function EtiquetaGrabacion({
   pausada,
   tiempoGrabadoMs,
+  style,
 }: {
   pausada: boolean
   tiempoGrabadoMs: () => number | null
+  style?: CSSProperties
 }) {
   const [segundos, setSegundos] = useState(0)
   const actualizar = useEffectEvent(() => setSegundos((tiempoGrabadoMs() ?? 0) / 1000))
@@ -40,6 +42,7 @@ export function EtiquetaGrabacion({
         fontWeight: 700,
         pointerEvents: 'none',
         whiteSpace: 'nowrap',
+        ...style,
       }}
     >
       {pausada ? (

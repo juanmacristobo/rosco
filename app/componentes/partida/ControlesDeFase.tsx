@@ -7,6 +7,8 @@ import {
   type AccionJuego,
   type Juego,
 } from '@/app/lib/juego/juego'
+import type { EstadoCompu } from '@/app/lib/nube/canalTV'
+import { TEXTO_COMPU } from './textos'
 import { POSICIONES_CON_CAMARA, POSICIONES_SIN_CAMARA } from './posiciones'
 
 // Los botones que hacen avanzar la partida, según la fase.
@@ -17,6 +19,7 @@ export function ControlesDeFase({
   grabando,
   // Tapa el botón de iniciar: el teléfono está en vertical.
   ocultarIniciar,
+  compu,
   opciones,
   dispatch,
 }: {
@@ -24,6 +27,8 @@ export function ControlesDeFase({
   sinCamara: boolean
   grabando: boolean
   ocultarIniciar: boolean
+  // La computadora que graba, si hay una: se avisa antes de empezar cada turno.
+  compu: EstadoCompu | null
   // Lo que se puede hacer antes de iniciar.
   opciones: ReactNode
   dispatch: (accion: AccionJuego) => void
@@ -32,6 +37,12 @@ export function ControlesDeFase({
   const avanzar = (
     tipo: 'INICIAR' | 'SIGUIENTE_TURNO' | 'ERROR' | 'PASAPALABRA' | 'CORRECTA'
   ) => dispatch({ tipo, ahora: performance.now() })
+
+  const avisoCompu = compu && (
+    <span style={{ fontSize: 14, fontWeight: 600, color: compu === 'lista' ? '#0b6b2b' : '#8a5a00' }}>
+      {TEXTO_COMPU[compu]}
+    </span>
+  )
 
   switch (juego.fase) {
     case 'listo':
@@ -45,7 +56,10 @@ export function ControlesDeFase({
               onClick={() => avanzar('INICIAR')}
               style={posiciones.iniciar}
             >
-              Iniciar partida
+              <span style={{ display: 'grid', gap: 4 }}>
+                <span>Iniciar partida</span>
+                {avisoCompu}
+              </span>
             </BotonFlotante>
           )}
         </>
@@ -68,6 +82,7 @@ export function ControlesDeFase({
                 Responde: {responde}
               </span>
             )}
+            {compu !== 'grabando' && avisoCompu}
           </span>
         </BotonFlotante>
       )
