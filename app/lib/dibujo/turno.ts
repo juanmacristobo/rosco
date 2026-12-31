@@ -15,9 +15,9 @@ function dibujarCartelAlCostado(
   ctx: CanvasRenderingContext2D,
   { cartel, responde }: DatosDibujo,
   desplazamiento: number,
-  { x, ancho }: NonNullable<Disposicion['turnoAlCostado']>
+  { x, ancho, cartelY }: NonNullable<Disposicion['turnoAlCostado']>
 ): void {
-  const y = 350 + desplazamiento
+  const y = cartelY + desplazamiento
   const comun = { x, anchoMax: ancho, alineacion: 'center' } as const
   dibujarTexto(ctx, cartel ?? '', { ...comun, y, tamano: 60, tamanoMin: 30 })
   if (responde) {
@@ -86,7 +86,7 @@ export function dibujarTurno(
 
   if (datos.cuentaRegresiva !== null) {
     ctx.save()
-    ctx.translate(turnoAlCostado?.x ?? CENTRO_X, CUENTA_Y)
+    ctx.translate(turnoAlCostado?.x ?? CENTRO_X, turnoAlCostado?.cuentaY ?? CUENTA_Y)
     ctx.scale(cuenta.escala, cuenta.escala)
     dibujarTexto(ctx, String(datos.cuentaRegresiva), {
       x: 0,

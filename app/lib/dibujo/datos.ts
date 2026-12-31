@@ -11,12 +11,6 @@ import {
   type ResultadoJuego,
 } from '@/app/lib/juego/juego'
 
-export type MarcadorJugador = {
-  nombre: string
-  segundos: number
-  enTurno: boolean
-}
-
 // Lo que se ve en un cuadro. Es también lo que se manda a la tele (sin la pista):
 // nunca lleva respuestas.
 export type DatosDibujo = {
@@ -31,7 +25,6 @@ export type DatosDibujo = {
   segundosTotales: number
   pista: string
   fase: FaseJuego
-  marcador: MarcadorJugador[]
   cartel: string | null
   cuentaRegresiva: number | null
   resultados: ResultadoJuego | null
@@ -60,11 +53,6 @@ export function datosDeJuego(juego: Juego, ahora: number): DatosDibujo {
     segundosTotales: (juego.iniciales[juego.turno]?.tiempoRestanteMs ?? 0) / 1000,
     pista: textoPista(juego),
     fase: juego.fase,
-    marcador: juego.jugadores.map((actual, indice) => ({
-      nombre: actual.nombre,
-      segundos: segundosRestantes(actual),
-      enTurno: indice === juego.turno,
-    })),
     cartel: anunciaTurno ? `TURNO DE ${nombre.toUpperCase()}` : null,
     cuentaRegresiva: numeroCuentaRegresiva(juego, ahora),
     resultados: juego.fase === 'fin' ? resultados(juego) : null,

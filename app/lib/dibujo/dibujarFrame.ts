@@ -3,9 +3,9 @@ import { actualizarAnimaciones } from './animaciones'
 import type { DatosDibujo } from './datos'
 import type { Disposicion } from './disposiciones'
 import { dibujarLetras } from './letras'
-import { dibujarMarcador } from './marcador'
 import { dibujarPista } from './pista'
 import { dibujarReloj } from './reloj'
+import { dibujarResponde } from './responde'
 import { dibujarResultados } from './resultados'
 import { dibujarTurno } from './turno'
 
@@ -48,7 +48,7 @@ export function dibujarFrame(
 
   dibujarLetras(ctx, animaciones.letras, disposicion)
   dibujarReloj(ctx, datos, animaciones.reloj, disposicion)
-  dibujarMarcador(ctx, datos, disposicion)
+  dibujarResponde(ctx, datos, disposicion)
   // Sin cámara, antes de empezar va el botón de iniciar en el lugar de la pista.
   const tapadaPorBoton = disposicion.turnoAlCostado && datos.fase === 'listo'
   if (disposicion.pista && datos.pista && !tapadaPorBoton) {
