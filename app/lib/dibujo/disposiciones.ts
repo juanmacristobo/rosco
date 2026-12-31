@@ -49,8 +49,9 @@ export const DISPOSICION_CELULAR: Disposicion = {
   centroY: 450,
   radio: 360,
   escalaLetra: 1,
-  // En la esquina de abajo a la izquierda, al lado de la pista.
-  reloj: { x: 132, y: 872, radio: 105, nombreAnchoMax: 232 },
+  // A la izquierda del rosco, arriba de la pista. En el teléfono lo tapan en parte
+  // los botones, que no salen en el video.
+  reloj: { x: 266, y: 605, radio: 105, nombreAnchoMax: 380 },
   marcador: {
     // El nombre de arriba no puede pisar el rosco (la Z empieza cerca de x = 840).
     jugadorAnchoMax: 740,
