@@ -89,7 +89,7 @@ export function Banco({ onVolver }: { onVolver: () => void }) {
             href="/palabras"
             style={{ ...estiloBoton('claro'), display: 'grid', placeItems: 'center' }}
           >
-            Acomodar palabras en categorías
+            Crear y acomodar palabras
           </Link>
           {aviso && <AvisoBanco aviso={aviso} />}
           <AccionesArchivo

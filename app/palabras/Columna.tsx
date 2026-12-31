@@ -5,8 +5,20 @@ import { Texto } from '@/app/componentes/ui/Texto'
 import type { EntradaBanco } from '@/app/lib/banco/entradas'
 import { contar } from '@/app/lib/formato'
 
+type Arrastre = { id?: string; desde?: string | null }
+
+// Se puede soltar cualquier cosa, también un texto de otra página.
+function leerArrastre(texto: string): Arrastre {
+  try {
+    return (JSON.parse(texto) as Arrastre | null) ?? {}
+  } catch {
+    return {}
+  }
+}
+
 // Una categoría con sus palabras de la letra. Se le pueden soltar palabras encima.
 export function Columna({
+  categoria,
   titulo,
   total,
   entradas,
@@ -15,13 +27,16 @@ export function Columna({
   onSoltar,
   onBorrar,
 }: {
-  titulo: string
+  // null: las que no tienen ninguna.
+  categoria: string | null
+  // Sin título si es la única: todavía no hay categorías.
+  titulo?: string
   // Cuántas palabras tiene entre todas las letras.
   total?: number
   entradas: EntradaBanco[]
   elegidas: ReadonlySet<string>
   onAlternar: (id: string) => void
-  onSoltar: (id: string) => void
+  onSoltar: (id: string, desde: string | null, hasta: string | null) => void
   onBorrar?: () => void
 }) {
   const [encima, setEncima] = useState(false)
@@ -29,13 +44,13 @@ export function Columna({
   function alSoltar(event: DragEvent) {
     event.preventDefault()
     setEncima(false)
-    const id = event.dataTransfer.getData('text/plain')
-    if (id) onSoltar(id)
+    const { id, desde } = leerArrastre(event.dataTransfer.getData('text/plain'))
+    if (id) onSoltar(id, desde ?? null, categoria)
   }
 
   return (
     <section
-      aria-label={titulo}
+      aria-label={titulo ?? 'Palabras'}
       onDragOver={(event) => {
         event.preventDefault()
         setEncima(true)
@@ -55,22 +70,24 @@ export function Columna({
         background: encima ? COLOR.azulSuave : COLOR.tarjeta,
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 36 }}>
-        <h2 style={{ flex: 1, margin: 0, fontSize: 17, overflowWrap: 'anywhere' }}>{titulo}</h2>
-        {onBorrar && (
-          <button
-            type="button"
-            onClick={onBorrar}
-            aria-label={`Borrar la categoría ${titulo}`}
-            style={{ ...estiloPastilla(false), border: 'none', color: COLOR.textoTenue }}
-          >
-            ✕
-          </button>
-        )}
-      </div>
+      {titulo && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 36 }}>
+          <h2 style={{ flex: 1, margin: 0, fontSize: 17, overflowWrap: 'anywhere' }}>{titulo}</h2>
+          {onBorrar && (
+            <button
+              type="button"
+              onClick={onBorrar}
+              aria-label={`Borrar la categoría ${titulo}`}
+              style={{ ...estiloPastilla(false), border: 'none', color: COLOR.textoTenue }}
+            >
+              ✕
+            </button>
+          )}
+        </div>
+      )}
 
       {entradas.length === 0 ? (
-        <Texto tono="tenue">Ninguna palabra con esta letra.</Texto>
+        <Texto tono="tenue">{titulo ? 'Arrastrá palabras acá.' : 'Todavía no hay palabras con esta letra.'}</Texto>
       ) : (
         <div style={ESTILO_FILA}>
           {entradas.map((entrada) => (
@@ -82,7 +99,7 @@ export function Columna({
               aria-pressed={elegidas.has(entrada.id)}
               onClick={() => onAlternar(entrada.id)}
               onDragStart={(event) => {
-                event.dataTransfer.setData('text/plain', entrada.id)
+                event.dataTransfer.setData('text/plain', JSON.stringify({ id: entrada.id, desde: categoria }))
                 event.dataTransfer.effectAllowed = 'move'
               }}
               style={{

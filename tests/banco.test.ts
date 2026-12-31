@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { fusionarEntradas, validarEntrada } from '@/app/lib/banco/entradas'
+import { fusionarEntradas, tipoSegun, validarEntrada } from '@/app/lib/banco/entradas'
 import { entradasParaSubir, fusionarConNube, marcarSubidas } from '@/app/lib/nube/sincronizacion'
 import { entrada } from './ejemplos'
 
@@ -64,4 +64,10 @@ test('lo que se edita mientras se sube queda pendiente para la próxima', () => 
     marcarSubidas(actuales, subidas).map(({ sincronizada }) => sincronizada ?? false),
     [true, false]
   )
+})
+
+test('el tipo sale de dónde está la letra en la palabra', () => {
+  assert.equal(tipoSegun('A', 'Árbol'), 'empieza')
+  assert.equal(tipoSegun('A', 'guitarra'), 'contiene')
+  assert.equal(tipoSegun('A', 'reloj'), null)
 })

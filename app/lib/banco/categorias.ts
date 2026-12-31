@@ -12,6 +12,10 @@ export function categoriasDe(entrada: ConCategorias): string[] {
   return entrada.categorias ?? []
 }
 
+export function tieneCategoria(entrada: ConCategorias, categoria: string): boolean {
+  return categoriasDe(entrada).some((una) => normalizar(una) === normalizar(categoria))
+}
+
 function sinRepetir(categorias: string[]): string[] {
   const vistas = new Set<string>()
   return categorias.filter((categoria) => {

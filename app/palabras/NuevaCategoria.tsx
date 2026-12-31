@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 
 import { Boton } from '@/app/componentes/ui/Boton'
-import { COLOR, ESTILO_CAMPO_EN_TARJETA, ESTILO_TARJETA } from '@/app/componentes/ui/estilos'
+import { ESTILO_CAMPO_EN_TARJETA, ESTILO_FILA } from '@/app/componentes/ui/estilos'
 import { Texto } from '@/app/componentes/ui/Texto'
 import { MAX_LARGO_CATEGORIA } from '@/app/lib/banco/categorias'
 
@@ -24,14 +24,7 @@ export function NuevaCategoria({
   return (
     <form
       onSubmit={crear}
-      style={{
-        ...ESTILO_TARJETA,
-        display: 'grid',
-        gap: 10,
-        alignContent: 'start',
-        border: `1px dashed ${COLOR.lineaCampo}`,
-        background: 'transparent',
-      }}
+      style={ESTILO_FILA}
     >
       <input
         type="text"
@@ -41,13 +34,13 @@ export function NuevaCategoria({
           setError(null)
         }}
         aria-label="Nombre de la categoría nueva"
-        placeholder="Categoría nueva"
+        placeholder="Nombre de la categoría"
         maxLength={MAX_LARGO_CATEGORIA}
-        style={ESTILO_CAMPO_EN_TARJETA}
+        style={{ ...ESTILO_CAMPO_EN_TARJETA, flex: '1 1 200px', maxWidth: 320 }}
       />
       <Boton type="submit">Crear categoría</Boton>
       {error && (
-        <Texto role="alert" tono="error">
+        <Texto role="alert" tono="error" style={{ flexBasis: '100%' }}>
           {error}
         </Texto>
       )}

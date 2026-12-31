@@ -7,8 +7,9 @@ import {
   limpiarCategorias,
   listarCategorias,
   MAX_LARGO_CATEGORIA,
+  tieneCategoria,
 } from '@/app/lib/banco/categorias'
-import type { EntradaBanco } from '@/app/lib/banco/entradas'
+import { crearEntrada, type EntradaBanco, type EntradaNueva } from '@/app/lib/banco/entradas'
 import { cargarBancoFamilia } from '@/app/lib/banco/familia'
 import { normalizar } from '@/app/lib/formato'
 import { sincronizar } from '@/app/lib/nube/sincronizacion'
@@ -23,6 +24,9 @@ function leerPropias(): string[] {
     ? guardadas.filter((una): una is string => typeof una === 'string')
     : []
 }
+
+const esLaMisma = (una: string, otra: string | null) =>
+  otra !== null && normalizar(una) === normalizar(otra)
 
 // Lo que había antes del último cambio, para deshacerlo.
 type Anterior = { entradas: EntradaBanco[]; propias: string[] }
@@ -56,15 +60,30 @@ export function useTablero() {
     setAnterior({ entradas: previas, propias })
   }
 
-  // Deja las palabras solo en esa categoría, o en ninguna.
-  function mover(ids: ReadonlySet<string>, categoria: string | null) {
-    const destino = categoria === null ? [] : [categoria]
-    const cambiadas = entradas.filter(
-      (entrada) => ids.has(entrada.id) && categoriasDe(entrada).join('|') !== destino.join('|')
+  // Cambia las categorías de esas palabras. Una palabra puede estar en varias.
+  function recategorizar(ids: ReadonlySet<string>, calcular: (actuales: string[]) => string[]) {
+    const cambiadas = entradas.flatMap((entrada) => {
+      const actuales = categoriasDe(entrada)
+      const nuevas = limpiarCategorias(calcular(actuales))
+      const igual = nuevas.join('|') === actuales.join('|')
+      return ids.has(entrada.id) && !igual ? { ...entrada, categorias: nuevas } : []
+    })
+    if (cambiadas.length > 0) void aplicar(cambiadas)
+  }
+
+  // De una columna a otra; conserva las demás categorías. null es "Sin categoría".
+  function mover(ids: ReadonlySet<string>, desde: string | null, hasta: string | null) {
+    recategorizar(ids, (actuales) =>
+      hasta === null ? [] : [...actuales.filter((una) => !esLaMisma(una, desde)), hasta]
     )
-    if (cambiadas.length > 0) {
-      void aplicar(cambiadas.map((entrada) => ({ ...entrada, categorias: destino })))
-    }
+  }
+
+  // Suma la categoría a todas las palabras o, si ya la tienen todas, se la saca.
+  function alternar(palabras: EntradaBanco[], categoria: string) {
+    const todas = palabras.every((palabra) => tieneCategoria(palabra, categoria))
+    recategorizar(new Set(palabras.map((palabra) => palabra.id)), (actuales) =>
+      todas ? actuales.filter((una) => !esLaMisma(una, categoria)) : [...actuales, categoria]
+    )
   }
 
   // Devuelve por qué no se pudo crear, o null si se creó.
@@ -77,6 +96,21 @@ export function useTablero() {
     guardarPropias([...propias, limpia])
     setAnterior(null)
     return null
+  }
+
+  // Crea una palabra, o cambia la que tiene ese id. Devuelve qué falló, o null.
+  async function guardarPalabra(datos: EntradaNueva, id?: string): Promise<string | null> {
+    const error = await banco.guardar(crearEntrada(datos, id))
+    if (!error) {
+      setAviso(null)
+      setAnterior(null)
+    }
+    return error
+  }
+
+  function borrarPalabra(entrada: EntradaBanco) {
+    setAnterior(null)
+    void banco.borrar(entrada)
   }
 
   // Las palabras quedan, sin la categoría.
@@ -102,7 +136,10 @@ export function useTablero() {
     categorias,
     aviso: banco.aviso,
     recargar,
+    guardarPalabra,
+    borrarPalabra,
     mover,
+    alternar,
     crear,
     borrarCategorias,
     deshacer: anterior ? () => void deshacer() : null,
