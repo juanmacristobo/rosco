@@ -20,7 +20,8 @@ export function useGrabacionTV(canvasRef: RefObject<HTMLCanvasElement | null>) {
   const [conAuriculares, setConAuriculares] = useState(false)
   const [errorMicrofono, setErrorMicrofono] = useState<string | null>(null)
   const camara = useCamara()
-  const grabacion = useGrabacion(canvasRef, activada)
+  // El último video no se abre solo: taparía el juego justo al querer grabar.
+  const grabacion = useGrabacion(canvasRef, false)
   const faseRef = useRef<FaseJuego | null>(null)
   const conMusicaRef = useRef(false)
   const { grabador } = grabacion
