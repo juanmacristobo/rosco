@@ -22,6 +22,7 @@ export function useGrabacionTV(canvasRef: RefObject<HTMLCanvasElement | null>) {
   const camara = useCamara()
   const grabacion = useGrabacion(canvasRef, activada)
   const faseRef = useRef<FaseJuego | null>(null)
+  const conMusicaRef = useRef(false)
   const { grabador } = grabacion
 
   const lista = activada && preparada && camara.activa && !grabacion.buscando && !grabacion.revision
@@ -48,9 +49,14 @@ export function useGrabacionTV(canvasRef: RefObject<HTMLCanvasElement | null>) {
     }
   }
 
-  function seguir({ fase, sonidos, momento }: AvisoTV) {
+  function ponerMusica() {
+    grabador.musica(faseRef.current === 'jugando' && conMusicaRef.current)
+  }
+
+  function seguir({ fase, sonidos, momento, conMusica }: AvisoTV) {
     const cambioFase = fase !== faseRef.current
     faseRef.current = fase
+    if (conMusica !== undefined) conMusicaRef.current = conMusica
     if (!lista) return
 
     const ms = momento && grabador.tiempoGrabadoMs()
@@ -58,11 +64,13 @@ export function useGrabacionTV(canvasRef: RefObject<HTMLCanvasElement | null>) {
     // Primero la fase: al empezar a grabar se preparan los sonidos.
     if (cambioFase) acompanar(fase)
     sonidos.forEach(grabador.sonar)
+    ponerMusica()
   }
 
   // Quedó lista con la partida ya empezada.
   const alcanzar = useEffectEvent(() => {
     if (faseRef.current) acompanar(faseRef.current)
+    ponerMusica()
   })
   useEffect(() => {
     if (lista) alcanzar()

@@ -57,6 +57,7 @@ export function usePartidaSinCamara(abierta: boolean): Grabador {
       cancelarFin: apagar,
       tiempoGrabadoMs: () => null,
       sonar: (sonido) => audioRef.current?.sonidos.reproducir(sonido),
+      musica: (suena) => audioRef.current?.sonidos.musica(suena),
       ajustarEfectos: (modo) => audioRef.current?.sonidos.ajustarModo(modo),
     }),
     [seguir, apagar]

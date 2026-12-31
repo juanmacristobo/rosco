@@ -15,5 +15,7 @@ export type Grabador = {
   // Tiempo del video, sin las pausas. null si no hay video.
   tiempoGrabadoMs: () => number | null
   sonar: (sonido: NombreSonido) => void
+  // La música de fondo, mientras corre el turno.
+  musica: (suena: boolean) => void
   ajustarEfectos: (modo: ModoEfectos, conAuriculares?: boolean) => void
 }

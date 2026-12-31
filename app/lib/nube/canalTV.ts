@@ -18,6 +18,8 @@ export type AvisoTV = {
   fase: FaseJuego
   sonidos: NombreSonido[]
   momento: TipoMomento | null
+  // Si va la música de fondo durante el turno. Falta cuando no se sabe.
+  conMusica?: boolean
 }
 
 // Cómo está la compu que graba. La compu lo repite cada LATIDO_COMPU_MS: si deja

@@ -19,6 +19,8 @@ export type NombreSonido = (typeof NOMBRES_SONIDOS)[number]
 
 export type Sonidos = {
   reproducir: (nombre: NombreSonido) => void
+  // La música de fondo del turno, en loop. Repetir el mismo pedido no la reinicia.
+  musica: (suena: boolean) => void
   // Con auriculares, el micrófono no oye los efectos.
   ajustarModo: (modo: ModoEfectos, conAuriculares?: boolean) => void
 }
@@ -49,6 +51,14 @@ const VOLUMEN_CON_AURICULARES: Partial<Record<NombreSonido, number>> = {
   tic: 0.7,
   ya: 0.7,
 }
+
+// La música sale de /sonidos/turno.wav; sin ese archivo no hay música. Es WAV
+// porque el MP3 agrega silencio en las puntas y se notaría en cada vuelta. El
+// micrófono también la capta del parlante: se mezcla en el video como los de arriba.
+const ARCHIVO_MUSICA = 'turno.wav'
+const VOLUMEN_MUSICA = 0.2
+const VOLUMEN_MUSICA_CON_AURICULARES = 0.35
+const CORTE_MUSICA_SEGUNDOS = 0.3
 
 const NOTAS: Record<NombreSonido, Nota[]> = {
   acierto: [
@@ -134,9 +144,9 @@ function reproducirFuente(
   fuente.start(cuando)
 }
 
-async function cargarArchivo(ctx: AudioContext, nombre: NombreSonido): Promise<AudioBuffer | null> {
+async function cargarArchivo(ctx: AudioContext, archivo: string): Promise<AudioBuffer | null> {
   try {
-    const respuesta = await fetch(`/sonidos/${nombre}.mp3`)
+    const respuesta = await fetch(`/sonidos/${archivo}`)
     return respuesta.ok ? await ctx.decodeAudioData(await respuesta.arrayBuffer()) : null
   } catch {
     return null
@@ -151,6 +161,15 @@ export function crearSonidos(ctx: AudioContext, destinoVideo?: AudioNode): Sonid
   const video = ctx.createGain()
   let suenaElParlante = true
   let auriculares = false
+  // La música va por su propio volumen: con parlante, al video entra por el micrófono.
+  const musicaParlante = ctx.createGain()
+  const musicaVideo = ctx.createGain()
+  musicaParlante.gain.value = VOLUMEN_MUSICA
+  musicaParlante.connect(parlante)
+  musicaVideo.connect(video)
+  let archivoMusica: AudioBuffer | null = null
+  let musicaPedida = false
+  let musicaSonando: { fuente: AudioBufferSourceNode; salida: GainNode } | null = null
   parlante.connect(ctx.destination)
   if (destinoVideo) video.connect(destinoVideo)
 
@@ -159,6 +178,8 @@ export function crearSonidos(ctx: AudioContext, destinoVideo?: AudioNode): Sonid
     suenaElParlante = modo === 'parlanteYVideo'
     parlante.gain.value = suenaElParlante ? GANANCIA_SONIDOS_PARLANTE : 0
     video.gain.value = modo === 'apagados' ? 0 : GANANCIA_SONIDOS_GRABACION
+    if (!suenaElParlante) musicaVideo.gain.value = VOLUMEN_MUSICA
+    else musicaVideo.gain.value = auriculares ? VOLUMEN_MUSICA_CON_AURICULARES : 0
   }
 
   function anotarOrigenes() {
@@ -198,15 +219,50 @@ export function crearSonidos(ctx: AudioContext, destinoVideo?: AudioNode): Sonid
     }
   }
 
+  function musica(suena: boolean) {
+    musicaPedida = suena
+    if (ctx.state === 'closed') return
+    try {
+      if (suena) empezarMusica()
+      else cortarMusica()
+    } catch {
+      // Sin música se juega igual.
+    }
+  }
+
+  function empezarMusica() {
+    if (musicaSonando || !archivoMusica) return
+    const salida = ctx.createGain()
+    const fuente = new AudioBufferSourceNode(ctx, { buffer: archivoMusica, loop: true })
+    reproducirFuente(fuente, salida, [musicaParlante, musicaVideo], 0)
+    musicaSonando = { fuente, salida }
+  }
+
+  function cortarMusica() {
+    if (!musicaSonando) return
+    const { fuente, salida } = musicaSonando
+    musicaSonando = null
+    const fin = ctx.currentTime + CORTE_MUSICA_SEGUNDOS
+    salida.gain.setValueAtTime(1, ctx.currentTime)
+    salida.gain.linearRampToValueAtTime(0, fin)
+    fuente.stop(fin)
+  }
+
   ajustarModo(cargarPreferencias().efectos)
   anotarOrigenes()
   for (const nombre of NOMBRES_SONIDOS) {
-    void cargarArchivo(ctx, nombre).then((archivo) => {
+    void cargarArchivo(ctx, `${nombre}.mp3`).then((archivo) => {
       if (!archivo) return
       archivos.set(nombre, archivo)
       anotarOrigenes()
     })
   }
 
-  return { reproducir, ajustarModo }
+  void cargarArchivo(ctx, ARCHIVO_MUSICA).then((archivo) => {
+    archivoMusica = archivo
+    // Terminó de cargar con el turno ya empezado.
+    if (musicaPedida) musica(true)
+  })
+
+  return { reproducir, musica, ajustarModo }
 }

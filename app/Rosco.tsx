@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import { Banco } from '@/app/componentes/banco/Banco'
 import { AvisoOrientacion } from '@/app/componentes/inicio/AvisoOrientacion'
@@ -67,8 +67,16 @@ export default function Rosco() {
   const conEfectos = preferencias.efectos === 'parlanteYVideo'
   const { juego, dispatch, partidaPendiente } = useJuego(
     suenaLaCompu ? { ...grabador, sonar: () => {} } : grabador,
-    (aviso) => tv.avisar({ ...aviso, sonidos: sinCamara && conEfectos ? aviso.sonidos : [] })
+    (aviso) => {
+      const enCompu = sinCamara && conEfectos
+      tv.avisar({ ...aviso, sonidos: enCompu ? aviso.sonidos : [], conMusica: enCompu })
+    }
   )
+
+  // Si la compu se suma o se cierra en pleno turno, la música cambia de lugar.
+  const musicaAca = juego.fase === 'jugando' && !suenaLaCompu
+  const ponerMusica = useEffectEvent(() => grabador.musica(musicaAca))
+  useEffect(() => ponerMusica(), [musicaAca])
 
   // Estas pantallas tapan todo: mientras tanto no se dibuja ni avanza el juego.
   const editando = mostrarBanco || mostrarPreparacion
