@@ -52,11 +52,12 @@ const VOLUMEN_CON_AURICULARES: Partial<Record<NombreSonido, number>> = {
   ya: 0.7,
 }
 
-// La música sale de /sonidos/turno.mp3; sin ese archivo no hay música. El
+// La música sale de /sonidos/turno.wav; sin ese archivo no hay música. Es WAV
+// porque el MP3 agrega silencio en las puntas y se notaría en cada vuelta. El
 // micrófono también la capta del parlante: se mezcla en el video como los de arriba.
-const ARCHIVO_MUSICA = 'turno'
-const VOLUMEN_MUSICA = 0.3
-const VOLUMEN_MUSICA_CON_AURICULARES = 0.5
+const ARCHIVO_MUSICA = 'turno.wav'
+const VOLUMEN_MUSICA = 0.2
+const VOLUMEN_MUSICA_CON_AURICULARES = 0.35
 const CORTE_MUSICA_SEGUNDOS = 0.3
 
 const NOTAS: Record<NombreSonido, Nota[]> = {
@@ -143,9 +144,9 @@ function reproducirFuente(
   fuente.start(cuando)
 }
 
-async function cargarArchivo(ctx: AudioContext, nombre: string): Promise<AudioBuffer | null> {
+async function cargarArchivo(ctx: AudioContext, archivo: string): Promise<AudioBuffer | null> {
   try {
-    const respuesta = await fetch(`/sonidos/${nombre}.mp3`)
+    const respuesta = await fetch(`/sonidos/${archivo}`)
     return respuesta.ok ? await ctx.decodeAudioData(await respuesta.arrayBuffer()) : null
   } catch {
     return null
@@ -250,7 +251,7 @@ export function crearSonidos(ctx: AudioContext, destinoVideo?: AudioNode): Sonid
   ajustarModo(cargarPreferencias().efectos)
   anotarOrigenes()
   for (const nombre of NOMBRES_SONIDOS) {
-    void cargarArchivo(ctx, nombre).then((archivo) => {
+    void cargarArchivo(ctx, `${nombre}.mp3`).then((archivo) => {
       if (!archivo) return
       archivos.set(nombre, archivo)
       anotarOrigenes()

@@ -15,8 +15,9 @@ en esta misma carpeta usando exactamente estos nombres:
   tiempoAgotado.mp3 -> se acabó el tiempo del jugador
   fin.mp3           -> fin de la partida
 
-La música de fondo del turno sale de turno.mp3. Suena en loop mientras corre el
+La música de fondo del turno sale de turno.wav. Suena en loop mientras corre el
 reloj del jugador y no tiene versión sintética: sin ese archivo no hay música.
+Es WAV, y no MP3, para que no se note el corte en cada vuelta.
 
 Cada archivo se carga en segundo plano al iniciar la partida. Si no existe o
 no se puede decodificar, ese sonido vuelve a usar la versión sintética.
