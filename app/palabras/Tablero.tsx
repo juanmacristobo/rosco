@@ -31,7 +31,8 @@ export default function Tablero() {
   const { entradas, categorias } = tablero
   const hayCategorias = categorias.length > 0
   const [letra, setLetra] = useState('A')
-  const [elegidas, setElegidas] = useState<ReadonlySet<string>>(new Set())
+  // Solo mientras se seleccionan varias; pueden ser de distintas letras.
+  const [elegidas, setElegidas] = useState<ReadonlySet<string> | null>(null)
   // La palabra que se está creando o editando.
   const [formulario, setFormulario] = useState<'nueva' | EntradaBanco | null>(null)
   const [palabraABorrar, setPalabraABorrar] = useState<EntradaBanco | null>(null)
@@ -41,37 +42,30 @@ export default function Tablero() {
   const deLaLetra = entradas
     .filter((entrada) => entrada.letra === letra)
     .sort((a, b) => a.respuesta.localeCompare(b.respuesta, 'es'))
-  const seleccion = deLaLetra.filter((entrada) => elegidas.has(entrada.id))
+
+  const seleccion = entradas.filter((entrada) => elegidas?.has(entrada.id))
 
   const enCategoria = (categoria: string) => (entrada: EntradaBanco) =>
     tieneCategoria(entrada, categoria)
 
-  function elegirLetra(nueva: string) {
-    setLetra(nueva)
-    setElegidas(new Set())
-    // Si se está creando una palabra, se sigue con la letra nueva.
-    if (formulario !== 'nueva') setFormulario(null)
-  }
-
-  function abrirFormulario(cual: 'nueva' | EntradaBanco) {
-    setFormulario(cual)
-    setElegidas(new Set())
-  }
-
-  function alternar(id: string) {
+  // Tocar una palabra la abre; si se están seleccionando varias, la suma o la saca.
+  function tocar(entrada: EntradaBanco) {
+    if (!elegidas) {
+      setFormulario(entrada)
+      return
+    }
     const nuevas = new Set(elegidas)
-    if (!nuevas.delete(id)) nuevas.add(id)
+    if (!nuevas.delete(entrada.id)) nuevas.add(entrada.id)
     setElegidas(nuevas)
   }
 
   // Si la que se arrastra está elegida, van todas las elegidas.
   function soltar(id: string, desde: string | null, hasta: string | null) {
     if (desde === hasta) return
-    tablero.mover(elegidas.has(id) ? elegidas : new Set([id]), desde, hasta)
-    setElegidas(new Set())
+    tablero.mover(elegidas?.has(id) ? elegidas : new Set([id]), desde, hasta)
   }
 
-  const comunes = { elegidas, onAlternar: alternar }
+  const comunes = { elegidas, onTocar: tocar }
 
   return (
     <main
@@ -112,32 +106,23 @@ export default function Tablero() {
               entradas={entradas}
               conCategorias={hayCategorias}
               elegida={letra}
-              onElegir={elegirLetra}
+              onElegir={setLetra}
             />
           </Tarjeta>
 
           <Tarjeta titulo={`2. Palabras de la ${letra} (${deLaLetra.length})`}>
-            {formulario ? (
-              <FormularioPalabra
-                key={formulario === 'nueva' ? `nueva-${letra}` : formulario.id}
-                letra={letra}
-                entrada={formulario === 'nueva' ? undefined : formulario}
-                categorias={categorias}
-                onGuardar={tablero.guardarPalabra}
-                onCerrar={() => setFormulario(null)}
-              />
-            ) : (
-              <Boton
-                variante="claro"
-                onClick={() => abrirFormulario('nueva')}
-                style={{ justifySelf: 'start' }}
-              >
+            <div style={ESTILO_FILA}>
+              <Boton variante="claro" onClick={() => setFormulario('nueva')}>
                 + Crear palabra con {letra}
               </Boton>
-            )}
+              {hayCategorias && !elegidas && (
+                <Boton onClick={() => setElegidas(new Set())}>Seleccionar varias</Boton>
+              )}
+            </div>
             <Texto tamano={15}>
-              Tocá una palabra para ver su pista, sus categorías, editarla o borrarla.
-              {hayCategorias && ' También la podés arrastrar a otra categoría.'}
+              {elegidas
+                ? 'Tocá las palabras que quieras juntar y elegí la categoría abajo. Podés cambiar de letra.'
+                : 'Tocá una palabra para ver su pista y editarla.'}
             </Texto>
             <div
               style={{
@@ -191,14 +176,23 @@ export default function Tablero() {
 
       <SeccionNube onSincronizado={tablero.recargar} />
 
-      {seleccion.length > 0 && (
+      {elegidas && (
         <BarraSeleccion
           seleccion={seleccion}
           categorias={categorias}
           onAlternar={(categoria) => tablero.alternar(seleccion, categoria)}
-          onEditar={abrirFormulario}
+          onListo={() => setElegidas(null)}
+        />
+      )}
+
+      {formulario && (
+        <FormularioPalabra
+          letra={letra}
+          entrada={formulario === 'nueva' ? undefined : formulario}
+          categorias={categorias}
+          onGuardar={tablero.guardarPalabra}
           onBorrar={setPalabraABorrar}
-          onCancelar={() => setElegidas(new Set())}
+          onCerrar={() => setFormulario(null)}
         />
       )}
 
@@ -208,7 +202,7 @@ export default function Tablero() {
           textoConfirmar="Borrar"
           onCerrar={() => setPalabraABorrar(null)}
           onConfirmar={() => {
-            setElegidas(new Set())
+            setFormulario(null)
             tablero.borrarPalabra(palabraABorrar)
           }}
         />

@@ -3,28 +3,24 @@ import { COLOR, ESTILO_FILA, estiloPastilla } from '@/app/componentes/ui/estilos
 import { Texto } from '@/app/componentes/ui/Texto'
 import { tieneCategoria } from '@/app/lib/banco/categorias'
 import type { EntradaBanco } from '@/app/lib/banco/entradas'
+import { contar } from '@/app/lib/formato'
 
-// Queda fija abajo mientras hay palabras elegidas, para ver la pista, editarlas y ponerles o
-// sacarles categorías.
+// Queda fija abajo mientras se seleccionan varias palabras, para ponerles o sacarles
+// una categoría a todas juntas.
 export function BarraSeleccion({
   seleccion,
   categorias,
   onAlternar,
-  onEditar,
-  onBorrar,
-  onCancelar,
+  onListo,
 }: {
   seleccion: EntradaBanco[]
   categorias: string[]
   // Pone o saca la categoría en las elegidas.
   onAlternar: (categoria: string) => void
-  onEditar: (entrada: EntradaBanco) => void
-  onBorrar: (entrada: EntradaBanco) => void
-  onCancelar: () => void
+  onListo: () => void
 }) {
-  const [primera] = seleccion
   const laTienenTodas = (categoria: string) =>
-    seleccion.every((entrada) => tieneCategoria(entrada, categoria))
+    seleccion.length > 0 && seleccion.every((entrada) => tieneCategoria(entrada, categoria))
 
   return (
     <div
@@ -45,45 +41,29 @@ export function BarraSeleccion({
       }}
     >
       <Texto tono="normal" tamano={15}>
-        {seleccion.length === 1 ? (
-          <>
-            <strong>{primera.respuesta}</strong>: {primera.pista}
-          </>
-        ) : (
-          `${seleccion.length} palabras elegidas`
-        )}
+        {contar(seleccion.length, 'palabra elegida', 'palabras elegidas')}
       </Texto>
       {categorias.length > 0 && (
         <div style={{ ...ESTILO_FILA, alignItems: 'center' }}>
-          <span style={{ color: COLOR.textoSuave, fontSize: 15 }}>Categorías:</span>
+          <span style={{ color: COLOR.textoSuave, fontSize: 15 }}>Ponerles:</span>
           {categorias.map((categoria) => (
             <button
               key={categoria}
               type="button"
+              disabled={seleccion.length === 0}
               aria-pressed={laTienenTodas(categoria)}
               onClick={() => onAlternar(categoria)}
-              style={estiloPastilla(laTienenTodas(categoria))}
+              style={{
+                ...estiloPastilla(laTienenTodas(categoria)),
+                opacity: seleccion.length === 0 ? 0.5 : 1,
+              }}
             >
               {categoria}
             </button>
           ))}
         </div>
       )}
-      <div style={{ display: 'flex', gap: 8 }}>
-        {seleccion.length === 1 && (
-          <>
-            <Boton onClick={() => onEditar(primera)} style={{ flex: 1 }}>
-              Editar
-            </Boton>
-            <Boton variante="peligro" onClick={() => onBorrar(primera)} style={{ flex: 1 }}>
-              Borrar
-            </Boton>
-          </>
-        )}
-        <Boton onClick={onCancelar} style={{ flex: 1 }}>
-          Cerrar
-        </Boton>
-      </div>
+      <Boton onClick={onListo}>Listo</Boton>
     </div>
   )
 }

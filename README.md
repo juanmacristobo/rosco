@@ -48,7 +48,7 @@ Las reglas del juego (`app/lib/juego/juego.ts`) no conocen la pantalla ni la cá
 
 ## Crear y acomodar palabras
 
-En `/palabras` (o Banco de palabras → Crear y acomodar palabras) se elige una letra y se crean, editan o borran sus palabras. También se arrastran, o se tocan, para ponerlas en las categorías que cada uno crea. Las categorías son opcionales: sin elegir ninguna se juega con todo el banco. Para que los cambios lleguen a los otros dispositivos hay que entrar como dueño en esa misma página.
+En `/palabras` (o Banco de palabras → Crear y acomodar palabras) se elige una letra y se crean, editan o borran sus palabras. Al editarlas se les ponen las categorías que cada uno crea; también se pueden arrastrar, o elegir varias juntas con "Seleccionar varias". Las categorías son opcionales: sin elegir ninguna se juega con todo el banco. Para que los cambios lleguen a los otros dispositivos hay que entrar como dueño en esa misma página.
 
 ## Banco compartido en Supabase (opcional)
 

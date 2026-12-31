@@ -23,7 +23,7 @@ export function Columna({
   total,
   entradas,
   elegidas,
-  onAlternar,
+  onTocar,
   onSoltar,
   onBorrar,
 }: {
@@ -34,8 +34,9 @@ export function Columna({
   // Cuántas palabras tiene entre todas las letras.
   total?: number
   entradas: EntradaBanco[]
-  elegidas: ReadonlySet<string>
-  onAlternar: (id: string) => void
+  // null si no se están seleccionando varias.
+  elegidas: ReadonlySet<string> | null
+  onTocar: (entrada: EntradaBanco) => void
   onSoltar: (id: string, desde: string | null, hasta: string | null) => void
   onBorrar?: () => void
 }) {
@@ -96,14 +97,14 @@ export function Columna({
               type="button"
               draggable
               title={entrada.pista}
-              aria-pressed={elegidas.has(entrada.id)}
-              onClick={() => onAlternar(entrada.id)}
+              aria-pressed={elegidas?.has(entrada.id)}
+              onClick={() => onTocar(entrada)}
               onDragStart={(event) => {
                 event.dataTransfer.setData('text/plain', JSON.stringify({ id: entrada.id, desde: categoria }))
                 event.dataTransfer.effectAllowed = 'move'
               }}
               style={{
-                ...estiloPastilla(elegidas.has(entrada.id)),
+                ...estiloPastilla(elegidas?.has(entrada.id) ?? false),
                 maxWidth: '100%',
                 overflowWrap: 'anywhere',
                 cursor: 'grab',
