@@ -1,4 +1,5 @@
 import { AUDIO_CONSTRAINTS, FPS_GRABACION } from '@/app/lib/config'
+import { esIOS } from './salidaIOS'
 
 export type FacingMode = 'environment' | 'user'
 
@@ -26,12 +27,6 @@ export function mensajeError(error: unknown, dispositivo: 'cámara' | 'micrófon
     default:
       return `No se pudo acceder a ${el} ${dispositivo}${detalle ? `: ${detalle}` : '.'}`
   }
-}
-
-// El iPad se presenta como una Mac, pero con pantalla táctil.
-function esIOS(): boolean {
-  const { userAgent, maxTouchPoints } = navigator
-  return /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1)
 }
 
 // Con el micrófono abierto y sin cancelar el eco, iOS manda el sonido al parlante

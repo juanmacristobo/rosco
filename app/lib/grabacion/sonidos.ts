@@ -161,7 +161,11 @@ async function cargarArchivo(ctx: AudioContext, archivo: string): Promise<AudioB
 
 // Los efectos suenan en el parlante y, si se está grabando, también en el video:
 // mezclados en destinoVideo o captados por el micrófono.
-export function crearSonidos(ctx: AudioContext, destinoVideo?: AudioNode): Sonidos {
+export function crearSonidos(
+  ctx: AudioContext,
+  destinoVideo?: AudioNode,
+  destinoParlante: AudioNode = ctx.destination
+): Sonidos {
   const archivos = new Map<NombreSonido, AudioBuffer>()
   const parlante = ctx.createGain()
   const video = ctx.createGain()
@@ -179,7 +183,7 @@ export function crearSonidos(ctx: AudioContext, destinoVideo?: AudioNode): Sonid
   let archivoMusica: AudioBuffer | null = null
   let musicaPedida = false
   let musicaSonando: { fuente: AudioBufferSourceNode; salida: GainNode } | null = null
-  parlante.connect(ctx.destination)
+  parlante.connect(destinoParlante)
   if (destinoVideo) video.connect(destinoVideo)
 
   function ajustarModo(modo: ModoEfectos, conAuriculares = false) {
