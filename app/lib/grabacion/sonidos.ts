@@ -1,7 +1,11 @@
 // Efectos de sonido: cada uno sale de su archivo en /sonidos o, si no está, se
 // genera con osciladores.
 
-import { GANANCIA_SONIDOS_GRABACION, GANANCIA_SONIDOS_PARLANTE } from '@/app/lib/config'
+import {
+  GANANCIA_SONIDOS_GRABACION,
+  GANANCIA_SONIDOS_PARLANTE,
+  GANANCIA_SONIDOS_PARLANTE_SIN_ECO,
+} from '@/app/lib/config'
 import { anotarDiagnostico } from '@/app/lib/diagnostico'
 import { cargarPreferencias, type ModoEfectos } from '@/app/lib/preferencias'
 
@@ -23,6 +27,8 @@ export type Sonidos = {
   musica: (suena: boolean) => void
   // Con auriculares, el micrófono no oye los efectos.
   ajustarModo: (modo: ModoEfectos, conAuriculares?: boolean) => void
+  // Si cancela el eco, el micrófono tampoco oye lo que sale por el parlante.
+  ajustarMicrofono: (cancelaEco: boolean) => void
 }
 
 type Nota = {
@@ -44,9 +50,9 @@ const VOLUMEN_SONIDO: Partial<Record<NombreSonido, number>> = {
 
 // Los que el micrófono capta claros del parlante. Si además se mezclaran en el
 // video, se oirían dos veces: la del micrófono llega unas centésimas después.
-// Con auriculares se mezclan igual, con este volumen: el del parlante es tan bajo
-// que en el video no se oiría.
-const VOLUMEN_CON_AURICULARES: Partial<Record<NombreSonido, number>> = {
+// Si el micrófono no oye el parlante (auriculares o eco cancelado) se mezclan
+// igual, con este volumen: el del parlante es tan bajo que en el video no se oiría.
+const VOLUMEN_MEZCLADO: Partial<Record<NombreSonido, number>> = {
   acierto: 0.35,
   tic: 0.7,
   ya: 0.7,
@@ -57,7 +63,7 @@ const VOLUMEN_CON_AURICULARES: Partial<Record<NombreSonido, number>> = {
 // micrófono también la capta del parlante: se mezcla en el video como los de arriba.
 const ARCHIVO_MUSICA = 'turno.wav'
 const VOLUMEN_MUSICA = 0.2
-const VOLUMEN_MUSICA_CON_AURICULARES = 0.35
+const VOLUMEN_MUSICA_MEZCLADA = 0.35
 const CORTE_MUSICA_SEGUNDOS = 0.3
 
 const NOTAS: Record<NombreSonido, Nota[]> = {
@@ -159,8 +165,11 @@ export function crearSonidos(ctx: AudioContext, destinoVideo?: AudioNode): Sonid
   const archivos = new Map<NombreSonido, AudioBuffer>()
   const parlante = ctx.createGain()
   const video = ctx.createGain()
-  let suenaElParlante = true
+  let modoActual = cargarPreferencias().efectos
   let auriculares = false
+  let sinEco = false
+  const suenaElParlante = () => modoActual === 'parlanteYVideo'
+  const microfonoOye = () => suenaElParlante() && !auriculares && !sinEco
   // La música va por su propio volumen: con parlante, al video entra por el micrófono.
   const musicaParlante = ctx.createGain()
   const musicaVideo = ctx.createGain()
@@ -174,12 +183,22 @@ export function crearSonidos(ctx: AudioContext, destinoVideo?: AudioNode): Sonid
   if (destinoVideo) video.connect(destinoVideo)
 
   function ajustarModo(modo: ModoEfectos, conAuriculares = false) {
+    modoActual = modo
     auriculares = conAuriculares
-    suenaElParlante = modo === 'parlanteYVideo'
-    parlante.gain.value = suenaElParlante ? GANANCIA_SONIDOS_PARLANTE : 0
-    video.gain.value = modo === 'apagados' ? 0 : GANANCIA_SONIDOS_GRABACION
-    if (!suenaElParlante) musicaVideo.gain.value = VOLUMEN_MUSICA
-    else musicaVideo.gain.value = auriculares ? VOLUMEN_MUSICA_CON_AURICULARES : 0
+    ajustarVolumenes()
+  }
+
+  function ajustarMicrofono(cancelaEco: boolean) {
+    sinEco = cancelaEco
+    ajustarVolumenes()
+  }
+
+  function ajustarVolumenes() {
+    const ganancia = sinEco ? GANANCIA_SONIDOS_PARLANTE_SIN_ECO : GANANCIA_SONIDOS_PARLANTE
+    parlante.gain.value = suenaElParlante() ? ganancia : 0
+    video.gain.value = modoActual === 'apagados' ? 0 : GANANCIA_SONIDOS_GRABACION
+    if (!suenaElParlante()) musicaVideo.gain.value = VOLUMEN_MUSICA
+    else musicaVideo.gain.value = microfonoOye() ? 0 : VOLUMEN_MUSICA_MEZCLADA
   }
 
   function anotarOrigenes() {
@@ -191,13 +210,13 @@ export function crearSonidos(ctx: AudioContext, destinoVideo?: AudioNode): Sonid
 
   function reproducir(nombre: NombreSonido) {
     const volumen = VOLUMEN_SONIDO[nombre] ?? 1
-    const enVideo = VOLUMEN_CON_AURICULARES[nombre]
-    if (enVideo === undefined || !suenaElParlante) {
+    const enVideo = VOLUMEN_MEZCLADO[nombre]
+    if (enVideo === undefined || !suenaElParlante()) {
       tocar(nombre, [video, parlante], volumen)
       return
     }
     tocar(nombre, [parlante], volumen)
-    if (auriculares) tocar(nombre, [video], enVideo)
+    if (!microfonoOye()) tocar(nombre, [video], enVideo)
   }
 
   function tocar(nombre: NombreSonido, destinos: AudioNode[], volumen: number) {
@@ -248,7 +267,7 @@ export function crearSonidos(ctx: AudioContext, destinoVideo?: AudioNode): Sonid
     fuente.stop(fin)
   }
 
-  ajustarModo(cargarPreferencias().efectos)
+  ajustarVolumenes()
   anotarOrigenes()
   for (const nombre of NOMBRES_SONIDOS) {
     void cargarArchivo(ctx, `${nombre}.mp3`).then((archivo) => {
@@ -264,5 +283,5 @@ export function crearSonidos(ctx: AudioContext, destinoVideo?: AudioNode): Sonid
     if (musicaPedida) musica(true)
   })
 
-  return { reproducir, musica, ajustarModo }
+  return { reproducir, musica, ajustarModo, ajustarMicrofono }
 }

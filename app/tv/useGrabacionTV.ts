@@ -4,8 +4,7 @@ import { useEffect, useEffectEvent, useRef, useState, type RefObject } from 'rea
 
 import { useCamara } from '@/app/hooks/useCamara'
 import { useGrabacion } from '@/app/hooks/useGrabacion'
-import { AUDIO_CONSTRAINTS } from '@/app/lib/config'
-import { detenerStream, mensajeError } from '@/app/lib/grabacion/camara'
+import { detenerStream, mensajeError, pedirMicrofono } from '@/app/lib/grabacion/camara'
 import { probarFormatos } from '@/app/lib/grabacion/formatoVideo'
 import { registrarMomento } from '@/app/lib/grabacion/momentos'
 import type { FaseJuego } from '@/app/lib/juego/juego'
@@ -80,7 +79,7 @@ export function useGrabacionTV(canvasRef: RefObject<HTMLCanvasElement | null>) {
   async function preparar() {
     setErrorMicrofono(null)
     try {
-      detenerStream(await navigator.mediaDevices.getUserMedia({ audio: AUDIO_CONSTRAINTS }))
+      detenerStream(await pedirMicrofono())
     } catch (error) {
       setErrorMicrofono(mensajeError(error, 'micrófono'))
     }
