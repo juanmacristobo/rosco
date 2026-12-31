@@ -3,7 +3,6 @@ import type { EstadoLetra } from '@/app/lib/juego/juego'
 export const COLOR_TEXTO = '#ffffff'
 export const COLOR_TEXTO_SECUNDARIO = 'rgba(255, 255, 255, 0.75)'
 export const COLOR_DESTACADO = '#ffd60a'
-export const COLOR_ALERTA = '#ff3b30'
 export const COLOR_CONTORNO = 'rgba(0, 0, 0, 0.85)'
 
 // El círculo del tiempo.

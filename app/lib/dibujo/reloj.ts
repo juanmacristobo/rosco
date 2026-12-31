@@ -1,37 +1,15 @@
-// El tiempo de quien juega: un número solo o adentro de un círculo que se vacía.
+// El tiempo de quien juega, adentro de un círculo que se vacía, y su nombre.
 
-import { CANVAS_ANCHO } from '@/app/lib/config'
-import { formatearTiempo } from '@/app/lib/formato'
 import type { Animaciones } from './animaciones'
 import type { DatosDibujo } from './datos'
-import type { Disposicion, RelojCirculo, RelojTexto } from './disposiciones'
-import { COLOR_ALERTA, COLOR_DESTACADO, COLOR_TEXTO, TEMA_RELOJ } from './tema'
-import { ajustarTexto, dibujarTexto, fuente } from './texto'
+import type { Disposicion, RelojCirculo } from './disposiciones'
+import { COLOR_DESTACADO, COLOR_TEXTO, TEMA_RELOJ } from './tema'
+import { ajustarTexto, fuente } from './texto'
 
 const VUELTA = Math.PI * 2
 const ARRIBA = -Math.PI / 2
-const MARGEN = 48
 // Lugar para la sombra.
 const MARGEN_SPRITE = 24
-
-function dibujarRelojTexto(
-  ctx: CanvasRenderingContext2D,
-  segundos: number,
-  { y, tamano }: RelojTexto,
-  { alerta, escala }: Animaciones['reloj']
-): void {
-  ctx.save()
-  ctx.translate(CANVAS_ANCHO - MARGEN, y)
-  ctx.scale(escala, escala)
-  dibujarTexto(ctx, formatearTiempo(segundos), {
-    x: 0,
-    y: 0,
-    tamano,
-    alineacion: 'right',
-    color: alerta ? COLOR_ALERTA : COLOR_TEXTO,
-  })
-  ctx.restore()
-}
 
 // Lo que no cambia en cada cuadro (sombras y degradado) se dibuja una sola vez.
 const discos = new Map<number, HTMLCanvasElement>()
@@ -115,11 +93,11 @@ function dibujarCentrado(
   ctx.drawImage(sprite, x - sprite.width / 2, y - sprite.height / 2)
 }
 
-function dibujarRelojCirculo(
+export function dibujarReloj(
   ctx: CanvasRenderingContext2D,
   { segundos, segundosTotales, jugador }: DatosDibujo,
-  lugar: RelojCirculo,
-  { alerta, escala, segundosAnillo }: Animaciones['reloj']
+  { alerta, escala, segundosAnillo }: Animaciones['reloj'],
+  { reloj: lugar }: Disposicion
 ): void {
   const { x, y, radio } = lugar
   const disco = discos.get(radio) ?? crearDisco(radio)
@@ -155,14 +133,4 @@ function dibujarRelojCirculo(
   const nombre = nombres.get(clave) ?? crearNombre(jugador, lugar)
   nombres.set(clave, nombre)
   dibujarCentrado(ctx, nombre, x, y + radio * 1.36)
-}
-
-export function dibujarReloj(
-  ctx: CanvasRenderingContext2D,
-  datos: DatosDibujo,
-  animacion: Animaciones['reloj'],
-  { reloj }: Disposicion
-): void {
-  if ('radio' in reloj) dibujarRelojCirculo(ctx, datos, reloj, animacion)
-  else dibujarRelojTexto(ctx, datos.segundos, reloj, animacion)
 }

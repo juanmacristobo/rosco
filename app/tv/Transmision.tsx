@@ -66,8 +66,8 @@ export function Transmision({ sala }: { sala: string }) {
               <span
                 style={{
                   position: 'absolute',
-                  bottom: 16,
-                  left: 16,
+                  top: 16,
+                  right: 16,
                   color: COLOR.naranja,
                   fontSize: 16,
                   fontWeight: 700,
