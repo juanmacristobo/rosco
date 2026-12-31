@@ -60,7 +60,7 @@ Sin configurar nada, la app funciona igual con el banco guardado en el teléfono
 ## Modo fiesta (requiere la nube)
 
 - **Preguntas de amigos:** cualquiera abre `/sumar` (o escanea el QR de Banco → Preguntas de amigos → Invitar) y manda una pregunta. El dueño la aprueba o la rechaza desde el Banco.
-- **Modo TV:** en la cámara, botón de la tele → Empezar a transmitir. En otra pantalla abrir `/tv` y poner el código de 4 letras. Usa Supabase Realtime (broadcast, sin tablas). Se ven el rosco y el reloj, nunca la pista ni la respuesta.
+- **Modo TV:** en la cámara, botón de la tele → Empezar a transmitir. En otra pantalla abrir `/tv` y poner el código de 4 letras. Usa Supabase Realtime (broadcast, sin tablas). Se ven el rosco y el tiempo de quien juega (un círculo que se vacía, con su nombre), nunca la pista ni la respuesta.
 - **Jugar y grabar desde la computadora:** en el teléfono, "Jugar sin cámara" y botón de la tele → Empezar a transmitir. En la compu (Chrome o Edge), abrir `/tv` con el código y tocar "Grabar con auriculares" o "Grabar con parlantes", según cómo se escuche (con parlantes, algunos efectos entran al video por el micrófono). El teléfono muestra las pistas y maneja la partida; la compu graba sola, con su cámara de fondo, y los efectos suenan solo ahí. El video queda en la compu.
 - **Resumen:** en la pantalla del video terminado, "Hacer resumen corto" arma un clip de hasta 40 segundos con el final, los errores y los pasapalabras. Se arma en el teléfono y tarda lo mismo que dura.
 - Sin la nube también hay AirPlay: Centro de control → Duplicar pantalla (se ven los botones).
