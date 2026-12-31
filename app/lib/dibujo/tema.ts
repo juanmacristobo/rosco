@@ -6,6 +6,18 @@ export const COLOR_DESTACADO = '#ffd60a'
 export const COLOR_ALERTA = '#ff3b30'
 export const COLOR_CONTORNO = 'rgba(0, 0, 0, 0.85)'
 
+// El círculo del tiempo.
+export const TEMA_RELOJ = {
+  // Respecto del radio.
+  grosorAnillo: 0.13,
+  anillo: '#d5d6ea',
+  anilloVacio: '#f73b76',
+  centro: '#ff5c8d',
+  borde: '#a1083b',
+  fondoNombre: '#0b1354',
+  sombra: 'rgba(0, 0, 0, 0.45)',
+}
+
 type Sombra = { color: string; difuminado: number; offsetY: number }
 
 type TemaLetras = {

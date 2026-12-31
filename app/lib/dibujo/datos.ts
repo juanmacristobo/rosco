@@ -27,6 +27,8 @@ export type DatosDibujo = {
   // Modo equipos: integrante que responde la letra actual.
   responde: string | null
   segundos: number
+  // Con cuántos empezó.
+  segundosTotales: number
   pista: string
   fase: FaseJuego
   marcador: MarcadorJugador[]
@@ -55,6 +57,7 @@ export function datosDeJuego(juego: Juego, ahora: number): DatosDibujo {
     jugador: nombre,
     responde: quienResponde(jugador),
     segundos: segundosRestantes(jugador),
+    segundosTotales: (juego.iniciales[juego.turno]?.tiempoRestanteMs ?? 0) / 1000,
     pista: textoPista(juego),
     fase: juego.fase,
     marcador: juego.jugadores.map((actual, indice) => ({

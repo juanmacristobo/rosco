@@ -12,12 +12,17 @@ export type DisposicionPista = {
   conFondo: boolean
 }
 
+export type RelojTexto = { y: number; tamano: number }
+
+// El tiempo adentro de un círculo que se vacía, con el nombre debajo.
+export type RelojCirculo = { x: number; y: number; radio: number; nombreAnchoMax: number }
+
 export type Disposicion = {
   centroY: number
   radio: number
   // Tamaño de las letras respecto de TEMA.radio.
   escalaLetra: number
-  reloj: { y: number; tamano: number }
+  reloj: RelojTexto | RelojCirculo
   // Quién juega y los tiempos de todos. null: no se muestran.
   marcador: {
     jugadorAnchoMax: number
@@ -39,14 +44,12 @@ export type Disposicion = {
 
 export const COLOR_FONDO_SIN_CAMARA = '#0b1026'
 
-const RELOJ = { y: 80, tamano: 84 }
-
 // Con cámara: deja lugar abajo para la pista.
 export const DISPOSICION_CELULAR: Disposicion = {
   centroY: 450,
   radio: 360,
   escalaLetra: 1,
-  reloj: RELOJ,
+  reloj: { x: 1700, y: 180, radio: 130, nombreAnchoMax: 380 },
   marcador: {
     // El nombre de arriba no puede pisar el rosco (la Z empieza cerca de x = 840).
     jugadorAnchoMax: 740,
@@ -67,12 +70,12 @@ export const DISPOSICION_CELULAR: Disposicion = {
 }
 
 // En la tele y en lo que graba la compu: solo el rosco, a todo el alto, y el
-// reloj. La cámara se ve por adentro del rosco.
+// tiempo de quien juega. La cámara se ve por adentro del rosco.
 export const DISPOSICION_TV: Disposicion = {
   centroY: CANVAS_ALTO / 2,
   radio: 468,
   escalaLetra: 1.5,
-  reloj: { y: 110, tamano: 140 },
+  reloj: { x: 1690, y: 200, radio: 155, nombreAnchoMax: 400 },
   marcador: null,
   pista: null,
   mensajeFinalY: 860,
@@ -85,7 +88,7 @@ export const DISPOSICION_SIN_CAMARA: Disposicion = {
   centroY: CANVAS_ALTO / 2,
   radio: 440,
   escalaLetra: 1.4,
-  reloj: RELOJ,
+  reloj: { y: 80, tamano: 84 },
   // El rosco es más ancho: los textos de la izquierda tienen menos lugar.
   marcador: { jugadorAnchoMax: 600, nombreAnchoMax: 290, respondeAnchoMax: 400 },
   pista: {

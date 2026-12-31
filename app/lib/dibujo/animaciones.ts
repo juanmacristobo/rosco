@@ -9,6 +9,8 @@ const DURACION_CAMBIO_MS = 350
 const POP_LETRA = { duracion: 350, amplitud: 0.4 }
 const POP_CUENTA = { duracion: 300, amplitud: 0.2 }
 const POP_RELOJ = { duracion: 300, amplitud: 0.12 }
+// El anillo del reloj tarda un segundo en alcanzar al número: así baja parejo.
+const DURACION_ANILLO_MS = 1000
 const DURACION_ENTRADA_MS = 300
 const ESCALON_ENTRADA_MS = 20
 const DURACION_CARTEL_MS = 350
@@ -30,7 +32,8 @@ export type LetraAnimada = {
 
 export type Animaciones = {
   letras: LetraAnimada[]
-  reloj: { alerta: boolean; escala: number }
+  // segundosAnillo: los segundos que quedan, sin saltos.
+  reloj: { alerta: boolean; escala: number; segundosAnillo: number }
   cartel: { alfa: number; desplazamiento: number }
   cuenta: { escala: number }
   // Opacidad de cada fila de los resultados.
@@ -47,6 +50,8 @@ type Inicios = {
   cartel: number
   cuenta: number
   segundos: number
+  // Desde qué valor se mueve el anillo del reloj.
+  anilloDesde: number
   fin: number
 }
 
@@ -57,6 +62,7 @@ let inicios: Inicios = {
   cartel: -Infinity,
   cuenta: -Infinity,
   segundos: -Infinity,
+  anilloDesde: 0,
   fin: -Infinity,
 }
 
@@ -68,6 +74,11 @@ function easeOutCubic(progreso: number): number {
 function pop(transcurrido: number, { duracion, amplitud }: typeof POP_LETRA): number {
   const progreso = transcurrido / duracion
   return progreso < 1 ? 1 + amplitud * Math.sin(Math.PI * progreso) : 1
+}
+
+function segundosDelAnillo(datos: DatosDibujo, ahora: number): number {
+  const progreso = Math.min(1, (ahora - inicios.segundos) / DURACION_ANILLO_MS)
+  return inicios.anilloDesde + (datos.segundos - inicios.anilloDesde) * progreso
 }
 
 function cambiosDeLetras(antes: DatosDibujo, datos: DatosDibujo, ahora: number) {
@@ -87,12 +98,20 @@ function anotarCambios(datos: DatosDibujo, ahora: number): void {
       (antes.fase === 'listo' && datos.fase === 'cuentaRegresiva'))
   const cambioCartel = antes?.cartel !== datos.cartel || antes?.fase !== datos.fase
 
+  const cambioSegundos = antes?.segundos !== datos.segundos
+
+  let { anilloDesde } = inicios
+  // Con otro jugador el anillo salta directo a su tiempo.
+  if (!antes || roscoNuevo) anilloDesde = datos.segundos
+  else if (cambioSegundos) anilloDesde = segundosDelAnillo(antes, ahora)
+
   inicios = {
     letras: !antes || roscoNuevo ? [] : cambiosDeLetras(antes, datos, ahora),
     entrada: roscoNuevo ? ahora : inicios.entrada,
     cartel: datos.cartel !== null && cambioCartel ? ahora : inicios.cartel,
     cuenta: antes?.cuentaRegresiva !== datos.cuentaRegresiva ? ahora : inicios.cuenta,
-    segundos: antes?.segundos !== datos.segundos ? ahora : inicios.segundos,
+    segundos: cambioSegundos ? ahora : inicios.segundos,
+    anilloDesde,
     fin: datos.fase === 'fin' && antes?.fase !== 'fin' ? ahora : inicios.fin,
   }
   anterior = datos
@@ -134,7 +153,11 @@ export function actualizarAnimaciones(
 
   return {
     letras: datos.estados.map((_, indice) => animarLetra(datos, indice, ahora)),
-    reloj: { alerta, escala: alerta ? pop(ahora - inicios.segundos, POP_RELOJ) : 1 },
+    reloj: {
+      alerta,
+      escala: alerta ? pop(ahora - inicios.segundos, POP_RELOJ) : 1,
+      segundosAnillo: segundosDelAnillo(datos, ahora),
+    },
     cartel: { alfa: alfaCartel, desplazamiento: (1 - alfaCartel) * DESPLAZAMIENTO_CARTEL },
     cuenta: { escala: pop(ahora - inicios.cuenta, POP_CUENTA) },
     filas: (datos.resultados?.filas ?? []).map((_, indice) =>
