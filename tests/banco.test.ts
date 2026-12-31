@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 import { fusionarEntradas, validarEntrada } from '@/app/lib/banco/entradas'
-import { entradasParaSubir, fusionarConNube } from '@/app/lib/nube/sincronizacion'
+import { entradasParaSubir, fusionarConNube, marcarSubidas } from '@/app/lib/nube/sincronizacion'
 import { entrada } from './ejemplos'
 
 test('la respuesta tiene que empezar con la letra o contenerla, sin importar tildes', () => {
@@ -55,4 +55,13 @@ test('al bajar la nube se respeta lo local sin subir y lo que borró el dueño',
   const fusion = fusionarConNube(locales, nube)
   assert.deepEqual(fusion.map(({ id }) => id), ['Avión', 'Casa', 'deLaNube', 'Elefante'])
   assert.equal(fusion[0].pista, 'Corregida')
+})
+
+test('lo que se edita mientras se sube queda pendiente para la próxima', () => {
+  const subidas = [entrada('A', 'Avión'), entrada('B', 'Barco')]
+  const actuales = [entrada('A', 'Avión'), entrada('B', 'Barco', { categorias: ['Viajes'] })]
+  assert.deepEqual(
+    marcarSubidas(actuales, subidas).map(({ sincronizada }) => sincronizada ?? false),
+    [true, false]
+  )
 })

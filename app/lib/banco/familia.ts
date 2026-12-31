@@ -7,7 +7,7 @@ const CLAVE_CARGADO = 'rosco-banco-familia'
 
 let carga: Promise<void> | null = null
 
-// Suma las palabras de la categoría Familia al banco local, una sola vez por
+// Suma las palabras para jugar en familia al banco local, una sola vez por
 // dispositivo: si después se borra alguna, no vuelve a aparecer.
 export function cargarBancoFamilia(): Promise<void> {
   carga ??= cargarUnaVez()

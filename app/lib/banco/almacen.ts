@@ -18,6 +18,23 @@ export function borrarEntrada(id: string): Promise<boolean> {
   return escribir([STORE_BANCO], (store) => store.delete(id))
 }
 
+// Cambia el banco entero en un solo paso: lo que se guarde mientras tanto espera, así
+// no se pisa. Devuelve cómo quedó, o null si no se pudo guardar.
+export async function actualizarBanco(
+  calcular: (actuales: EntradaBanco[]) => EntradaBanco[]
+): Promise<EntradaBanco[] | null> {
+  let resultado: EntradaBanco[] = []
+  const guardado = await escribir([STORE_BANCO], (store) => {
+    const lectura: IDBRequest<EntradaBanco[]> = store.getAll()
+    lectura.onsuccess = () => {
+      resultado = calcular(lectura.result)
+      store.clear()
+      for (const entrada of resultado) store.put(entrada)
+    }
+  })
+  return guardado ? resultado : null
+}
+
 export function reemplazarBanco(entradas: EntradaBanco[]): Promise<boolean> {
   return escribir([STORE_BANCO], (store) => {
     store.clear()

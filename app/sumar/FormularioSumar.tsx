@@ -5,9 +5,7 @@ import { useState, type FormEvent } from 'react'
 import { Boton } from '@/app/componentes/ui/Boton'
 import { CamposConsigna, type Consigna } from '@/app/componentes/ui/CamposConsigna'
 import { COLOR, ESTILO_CAMPO, ESTILO_ETIQUETA } from '@/app/componentes/ui/estilos'
-import { SelectorCategorias } from '@/app/componentes/ui/SelectorCategorias'
 import { Texto } from '@/app/componentes/ui/Texto'
-import { CATEGORIAS_BASE } from '@/app/lib/banco/categorias'
 import { validarEntrada } from '@/app/lib/banco/entradas'
 import { ALFABETO } from '@/app/lib/config'
 import {
@@ -76,7 +74,6 @@ function Formulario() {
   const [autor, setAutor] = useState(leerAutor)
   const [letra, setLetra] = useState('A')
   const [consigna, setConsigna] = useState<Consigna>({ tipo: 'empieza', pista: '', respuesta: '' })
-  const [categorias, setCategorias] = useState<string[]>([])
   const [enviando, setEnviando] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [enviadas, setEnviadas] = useState(0)
@@ -85,7 +82,7 @@ function Formulario() {
     event.preventDefault()
     if (enviando) return
 
-    const propuesta = { ...consigna, letra, categorias, autor }
+    const propuesta = { ...consigna, letra, autor }
     const invalida = validarEntrada(propuesta)
     setError(invalida)
     if (invalida) return
@@ -139,15 +136,6 @@ function Formulario() {
         ejemplo="Ej.: Cantante de 'Like a Virgin', la reina del pop"
         onCambiar={(cambio) => setConsigna({ ...consigna, ...cambio })}
       />
-
-      <div>
-        <span style={ESTILO_ETIQUETA}>Categorías (opcional)</span>
-        <SelectorCategorias
-          opciones={CATEGORIAS_BASE}
-          elegidas={categorias}
-          onCambiar={setCategorias}
-        />
-      </div>
 
       {error && (
         <Texto role="alert" tono="error" tamano={15}>

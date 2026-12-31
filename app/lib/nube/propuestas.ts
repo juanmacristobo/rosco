@@ -1,12 +1,11 @@
 // Preguntas que mandan los amigos desde /sumar. Cualquiera puede mandarlas; solo
 // el dueño las ve, las aprueba o las borra.
 
-import { limpiarCategorias } from '@/app/lib/banco/categorias'
 import type { EntradaNueva } from '@/app/lib/banco/entradas'
 import { tokenVigente } from './sesion'
 import { pedir, textoDeError } from './supabase'
 
-export type PropuestaNueva = EntradaNueva & { categorias: string[]; autor: string }
+export type PropuestaNueva = EntradaNueva & { autor: string }
 export type Propuesta = PropuestaNueva & { id: string }
 
 const TABLA = '/rest/v1/propuestas'
@@ -18,7 +17,7 @@ export const MAX_LARGO_AUTOR = 40
 
 // Devuelve qué falló, o null si se mandó.
 export async function enviarPropuesta(propuesta: PropuestaNueva): Promise<string | null> {
-  const { letra, tipo, pista, respuesta, categorias, autor } = propuesta
+  const { letra, tipo, pista, respuesta, autor } = propuesta
   try {
     await pedir(TABLA, {
       metodo: 'POST',
@@ -29,7 +28,6 @@ export async function enviarPropuesta(propuesta: PropuestaNueva): Promise<string
         tipo,
         pista: pista.trim(),
         respuesta: respuesta.trim(),
-        categorias: limpiarCategorias(categorias),
         autor: autor.trim().slice(0, MAX_LARGO_AUTOR),
       },
     })
@@ -46,7 +44,9 @@ export async function bajarPropuestas(): Promise<
     const token = await tokenVigente()
     if (!token) return { ok: false, error: 'Entrá como dueño para ver las propuestas.' }
     const respuesta = await pedir(`${TABLA}?select=*&order=created_at`, { token })
-    return { ok: true, propuestas: (await respuesta.json()) as Propuesta[] }
+    const propuestas = (await respuesta.json()) as Propuesta[]
+    // Las viejas traen categorías que ya no se usan.
+    return { ok: true, propuestas: propuestas.map((una) => ({ ...una, categorias: [] })) }
   } catch (error) {
     return { ok: false, error: textoDeError(error) }
   }

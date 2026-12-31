@@ -1,13 +1,6 @@
-import { normalizar } from '@/app/lib/formato'
+// Las categorías las arma cada uno, en /palabras o en el Banco. No hay fijas.
 
-// Categorías que se ofrecen siempre. En el Banco se pueden escribir otras.
-export const CATEGORIAS_BASE = [
-  'Farándula',
-  'Pop y música',
-  'Orgullo',
-  'Argentina',
-  'Cultura general',
-]
+import { normalizar } from '@/app/lib/formato'
 
 const MAX_CATEGORIAS = 6
 export const MAX_LARGO_CATEGORIA = 30
@@ -29,25 +22,33 @@ function sinRepetir(categorias: string[]): string[] {
   })
 }
 
-// Recorta, saca vacías y repetidas (sin importar mayúsculas ni tildes) y
-// respeta la forma de escribir de las categorías base.
+// Recorta y saca vacías y repetidas (sin importar mayúsculas ni tildes).
 export function limpiarCategorias(categorias: unknown): string[] {
   if (!Array.isArray(categorias)) return []
   const textos = categorias
     .filter((categoria): categoria is string => typeof categoria === 'string')
     .map((categoria) => categoria.trim().slice(0, MAX_LARGO_CATEGORIA))
     .filter(Boolean)
-    .map(
-      (texto) =>
-        CATEGORIAS_BASE.find((base) => normalizar(base) === normalizar(texto)) ?? texto
-    )
   return sinRepetir(textos).slice(0, MAX_CATEGORIAS)
 }
 
-// Las base primero y después las que aparecen en el banco.
-export function listarCategorias(banco: readonly ConCategorias[]): string[] {
+// Las que aparecen en el banco. `propias` van primero, aunque estén vacías.
+export function listarCategorias(
+  banco: readonly ConCategorias[],
+  propias: readonly string[] = []
+): string[] {
   const delBanco = banco.flatMap(categoriasDe).sort((a, b) => a.localeCompare(b, 'es'))
-  return sinRepetir([...CATEGORIAS_BASE, ...delBanco])
+  return sinRepetir([...propias, ...delBanco])
+}
+
+// Saca de las elegidas las que ya no tiene ninguna palabra: elegirlas sería como
+// no elegir nada.
+export function categoriasVigentes(
+  elegidas: readonly string[],
+  disponibles: readonly string[]
+): string[] {
+  const claves = new Set(disponibles.map(normalizar))
+  return elegidas.filter((elegida) => claves.has(normalizar(elegida)))
 }
 
 // Filtro por categorías. Sin ninguna elegida pasan todas las entradas.
