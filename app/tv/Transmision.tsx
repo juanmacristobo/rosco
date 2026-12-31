@@ -118,6 +118,16 @@ export function Transmision({ sala }: { sala: string }) {
                 </button>
               </>
             )}
+            {grabacion.hayUltimo && !grabando && (
+              <button
+                type="button"
+                onClick={() => void grabacion.verUltimo()}
+                style={{ ...ESTILO_BOTON_CHICO, opacity: 0.8 }}
+              >
+                Ver último video
+                <span style={{ display: 'block', fontSize: 11 }}>Se borra al grabar otro</span>
+              </button>
+            )}
             {grabando && (
               <button
                 type="button"
@@ -138,7 +148,13 @@ export function Transmision({ sala }: { sala: string }) {
         </Escenario>
       </div>
 
-      {revision && <PantallaRevision video={revision} onDescartar={() => setDescartando(true)} />}
+      {revision && (
+        <PantallaRevision
+          video={revision}
+          onVolver={grabacion.cerrarRevision}
+          onDescartar={() => setDescartando(true)}
+        />
+      )}
       {descartando && (
         <DialogoConfirmacion
           mensaje="¿Descartar este video? Si no lo guardaste, se pierde."

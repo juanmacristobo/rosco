@@ -67,9 +67,12 @@ function DatosDelVideo({ video, resolucion }: { video: VideoEnRevision; resoluci
 
 export function PantallaRevision({
   video,
+  onVolver,
   onDescartar,
 }: {
   video: VideoEnRevision
+  // Si está, se puede salir sin borrar el video.
+  onVolver?: () => void
   onDescartar: () => void
 }) {
   const { archivo, url, aviso, respaldo } = video
@@ -162,6 +165,12 @@ export function PantallaRevision({
       {sePuedeResumir() && (
         <button type="button" onClick={resumir} style={ESTILO_BOTON}>
           Hacer resumen corto
+        </button>
+      )}
+      {/* Sin la copia de respaldo, al salir se perdería. */}
+      {onVolver && respaldo !== 'guardando' && respaldo !== 'error' && (
+        <button type="button" onClick={onVolver} style={ESTILO_BOTON}>
+          Volver (queda guardado hasta que grabes otro)
         </button>
       )}
       <button type="button" onClick={onDescartar} style={ESTILO_BOTON}>

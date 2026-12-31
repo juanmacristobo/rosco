@@ -54,11 +54,10 @@ export function descartarRespaldo(): void {
   })
 }
 
+export type Respaldo = { video: GrabacionGuardada; cortado: boolean } | null
+
 // El video que quedó de la última vez: uno que se cortó o el último terminado.
-export async function buscarRespaldo(): Promise<{
-  video: GrabacionGuardada
-  cortado: boolean
-} | null> {
+export async function buscarRespaldo(): Promise<Respaldo> {
   const cortada = await cargarGrabacionCortada()
   if (cortada) return { video: cortada, cortado: true }
   const ultima = await cargarGrabacion()
