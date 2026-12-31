@@ -24,6 +24,7 @@ const SONIDOS = [
   'ya',
   'tiempoAgotado',
   'fin',
+  'turno',
 ].map((nombre) => `/sonidos/${nombre}.mp3`)
 
 self.addEventListener('install', (event) => {

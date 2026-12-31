@@ -158,6 +158,7 @@ export function useGrabacion(canvasRef: RefObject<HTMLCanvasElement | null>, act
     cancelarFin: () => window.clearTimeout(finRef.current),
     tiempoGrabadoMs: () => grabadoraRef.current?.tiempoMs() ?? null,
     sonar: (sonido) => grabadoraRef.current?.sonidos.reproducir(sonido),
+    musica: (suena) => grabadoraRef.current?.sonidos.musica(suena),
     ajustarEfectos: (modo, conAuriculares) =>
       grabadoraRef.current?.sonidos.ajustarModo(modo, conAuriculares),
   }
