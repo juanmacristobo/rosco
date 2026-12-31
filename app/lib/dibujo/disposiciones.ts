@@ -49,7 +49,8 @@ export const DISPOSICION_CELULAR: Disposicion = {
   centroY: 450,
   radio: 360,
   escalaLetra: 1,
-  reloj: { x: 1700, y: 180, radio: 130, nombreAnchoMax: 380 },
+  // En la esquina de abajo a la izquierda, al lado de la pista.
+  reloj: { x: 132, y: 872, radio: 105, nombreAnchoMax: 232 },
   marcador: {
     // El nombre de arriba no puede pisar el rosco (la Z empieza cerca de x = 840).
     jugadorAnchoMax: 740,
@@ -75,7 +76,7 @@ export const DISPOSICION_TV: Disposicion = {
   centroY: CANVAS_ALTO / 2,
   radio: 468,
   escalaLetra: 1.5,
-  reloj: { x: 1690, y: 200, radio: 155, nombreAnchoMax: 400 },
+  reloj: { x: 230, y: 835, radio: 125, nombreAnchoMax: 380 },
   marcador: null,
   pista: null,
   mensajeFinalY: 860,
