@@ -35,7 +35,7 @@ function describirGiro(video: HTMLVideoElement | null, vertical: boolean): strin
 }
 
 function describirAudio(): string {
-  const { microfono, frecuenciaAudio } = leerDiagnostico()
+  const { microfono, frecuenciaAudio, salida } = leerDiagnostico()
   return [
     `audio: ${microfono.sampleRate ?? 0}Hz`,
     `${microfono.channelCount ?? 0}ch`,
@@ -44,6 +44,7 @@ function describirAudio(): string {
     `agc:${siNo(microfono.autoGainControl)}`,
     `ctx:${frecuenciaAudio ?? '—'}Hz`,
     `sesión:${leerTipoSesionAudio()}`,
+    `salida:${salida}`,
   ].join(' · ')
 }
 

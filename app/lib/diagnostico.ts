@@ -10,6 +10,8 @@ export type Diagnostico = {
   avisoPausa: string | null
   microfono: MediaTrackSettings
   frecuenciaAudio: number | null
+  // Por qué parlante suena (solo se elige en iOS, con el micrófono abierto).
+  salida: string
   // De dónde sale cada efecto: archivo o sintético.
   sonidos: Record<string, string>
   almacenamiento: { persistido: string; usoMB: string; cuotaMB: string }
@@ -23,6 +25,7 @@ const datos: Diagnostico = {
   avisoPausa: null,
   microfono: {},
   frecuenciaAudio: null,
+  salida: '—',
   sonidos: {},
   almacenamiento: { persistido: '—', usoMB: '—', cuotaMB: '—' },
 }

@@ -18,6 +18,9 @@ export const RESULTADOS_GRABADOS_MS = 3_000
 // los efectos las tapan. El resumen copia el sonido del video tal cual.
 export const GANANCIA_SONIDOS_GRABACION = 0.06
 export const GANANCIA_SONIDOS_PARLANTE = 0.35
+// Cuando el micrófono cancela el eco, el parlante no se cuela en el video y puede
+// sonar fuerte: el volumen lo regula cada uno con los botones del teléfono.
+export const GANANCIA_SONIDOS_PARLANTE_SIN_ECO = 0.9
 export const SEGUNDOS_ALERTA_FINAL = 10
 
 // Grabación

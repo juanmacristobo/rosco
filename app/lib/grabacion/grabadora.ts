@@ -1,12 +1,13 @@
 // Una grabación: junta el canvas, el micrófono y los efectos en un solo video.
 // Se crea una por partida y no se reutiliza.
 
-import { AUDIO_CONSTRAINTS, BITRATE_AUDIO, BITRATE_VIDEO, FPS_GRABACION } from '@/app/lib/config'
+import { BITRATE_AUDIO, BITRATE_VIDEO, FPS_GRABACION } from '@/app/lib/config'
 import { anotarDiagnostico } from '@/app/lib/diagnostico'
 import { fechaCompacta, horaCompacta } from '@/app/lib/formato'
 import { DURACION_TRAMO_MS, type GrabacionEnCurso, type GrabacionGuardada } from './almacen'
-import { detenerStream } from './camara'
+import { detenerStream, pedirMicrofono } from './camara'
 import { elegirMimeType, extensionDe } from './formatoVideo'
+import { crearSalidaIOS, esIOS, type SalidaIOS } from './salidaIOS'
 import { establecerTipoSesionAudio } from './sesionAudio'
 import { crearSonidos, type Sonidos } from './sonidos'
 
@@ -30,6 +31,7 @@ export class Grabadora {
   readonly sonidos: Sonidos
   private readonly ctx: AudioContext
   private readonly mezcla: MediaStreamAudioDestinationNode
+  private readonly salidaIOS: SalidaIOS | null
   private microfono: MediaStream | null = null
   private imagen: MediaStream | null = null
   private recorder: MediaRecorder | null = null
@@ -43,7 +45,8 @@ export class Grabadora {
     establecerTipoSesionAudio('play-and-record')
     this.ctx = new AudioContext()
     this.mezcla = this.ctx.createMediaStreamDestination()
-    this.sonidos = crearSonidos(this.ctx, this.mezcla)
+    this.salidaIOS = esIOS() ? crearSalidaIOS(this.ctx) : null
+    this.sonidos = crearSonidos(this.ctx, this.mezcla, this.salidaIOS?.nodo)
     anotarDiagnostico({ frecuenciaAudio: this.ctx.sampleRate })
   }
 
@@ -65,14 +68,17 @@ export class Grabadora {
 
   private async conectarMicrofono(): Promise<unknown> {
     try {
-      const microfono = await navigator.mediaDevices.getUserMedia({ audio: AUDIO_CONSTRAINTS })
+      const microfono = await pedirMicrofono()
       if (this.cerrada) {
         detenerStream(microfono)
         return null
       }
       this.microfono = microfono
       this.ctx.createMediaStreamSource(microfono).connect(this.mezcla)
-      anotarDiagnostico({ microfono: microfono.getAudioTracks()[0]?.getSettings() ?? {} })
+      const ajustes = microfono.getAudioTracks()[0]?.getSettings() ?? {}
+      this.sonidos.ajustarMicrofono(ajustes.echoCancellation === true)
+      this.salidaIOS?.usarParlante()
+      anotarDiagnostico({ microfono: ajustes })
       return null
     } catch (error) {
       return error
@@ -172,6 +178,7 @@ export class Grabadora {
     }
     detenerStream(this.microfono)
     detenerStream(this.imagen)
+    this.salidaIOS?.cerrar()
     void this.ctx.close().catch(() => {})
     anotarDiagnostico({ recorder: 'inactive', avisoPausa: null })
   }

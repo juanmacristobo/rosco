@@ -1,4 +1,5 @@
-import { FPS_GRABACION } from '@/app/lib/config'
+import { AUDIO_CONSTRAINTS, FPS_GRABACION } from '@/app/lib/config'
+import { esIOS } from './salidaIOS'
 
 export type FacingMode = 'environment' | 'user'
 
@@ -26,6 +27,14 @@ export function mensajeError(error: unknown, dispositivo: 'cámara' | 'micrófon
     default:
       return `No se pudo acceder a ${el} ${dispositivo}${detalle ? `: ${detalle}` : '.'}`
   }
+}
+
+// Con el micrófono abierto y sin cancelar el eco, iOS manda el sonido al parlante
+// chiquito, el de las llamadas (bugs.webkit.org/show_bug.cgi?id=326286).
+export function pedirMicrofono(): Promise<MediaStream> {
+  return navigator.mediaDevices.getUserMedia({
+    audio: { ...AUDIO_CONSTRAINTS, echoCancellation: esIOS() },
+  })
 }
 
 export function pedirVideo(facingMode: FacingMode): Promise<MediaStream> {
