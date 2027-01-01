@@ -10,7 +10,7 @@ import { Tarjeta } from '@/app/componentes/ui/Tarjeta'
 import { Texto } from '@/app/componentes/ui/Texto'
 import { useSorteo } from '@/app/hooks/useSorteo'
 import { cargarBanco } from '@/app/lib/banco/almacen'
-import { CATEGORIAS_BASE, listarCategorias } from '@/app/lib/banco/categorias'
+import { categoriasVigentes, listarCategorias } from '@/app/lib/banco/categorias'
 import { TIEMPO_MAX_SEGUNDOS, TIEMPO_MIN_SEGUNDOS } from '@/app/lib/config'
 import {
   cargarConfiguracion,
@@ -47,14 +47,15 @@ export function Preparacion({
   const [configuracion, setConfiguracion] = useState(cargarConfiguracion)
   // Lo que se está escribiendo: puede no ser un número válido todavía.
   const [segundosTexto, setSegundosTexto] = useState(String(configuracion.segundos))
-  const [opcionesCategoria, setOpcionesCategoria] = useState(CATEGORIAS_BASE)
+  const [opcionesCategoria, setOpcionesCategoria] = useState<string[]>([])
   const control = useSorteo()
 
   useEffect(() => {
     void cargarBanco().then((banco) => setOpcionesCategoria(listarCategorias(banco)))
   }, [])
 
-  const { modo, nombres, equipos, categorias } = configuracion
+  const { modo, nombres, equipos } = configuracion
+  const categorias = categoriasVigentes(configuracion.categorias, opcionesCategoria)
   const { sorteo } = control
   const enEquipos = modo === 'equipos'
   const participantes = participantesDe(configuracion).map(
@@ -80,6 +81,7 @@ export function Preparacion({
     if (!sorteo) return
     const final: Configuracion = {
       ...configuracion,
+      categorias,
       nombres: nombres.map((nombre) => nombre.trim()),
       equipos: equipos.map((equipo) => ({ ...equipo, nombre: equipo.nombre.trim() })),
       segundos: Number(segundosTexto),
@@ -170,18 +172,20 @@ export function Preparacion({
         )}
       </Tarjeta>
 
-      <Tarjeta titulo="Categorías">
-        <Texto>
-          {categorias.length === 0
-            ? 'Juegan todas. Tocá una o varias para jugar solo con esas.'
-            : 'Se sortea solo de estas. Si una letra no alcanza, se completa con otras.'}
-        </Texto>
-        <SelectorCategorias
-          opciones={opcionesCategoria}
-          elegidas={categorias}
-          onCambiar={(elegidas) => cambiarYDescartar({ categorias: elegidas })}
-        />
-      </Tarjeta>
+      {opcionesCategoria.length > 0 && (
+        <Tarjeta titulo="Categorías">
+          <Texto>
+            {categorias.length === 0
+              ? 'Juegan todas las palabras. Tocá una o varias para jugar solo con esas.'
+              : 'Se sortea solo de estas. Si una letra no alcanza, se completa con otras.'}
+          </Texto>
+          <SelectorCategorias
+            opciones={opcionesCategoria}
+            elegidas={categorias}
+            onCambiar={(elegidas) => cambiarYDescartar({ categorias: elegidas })}
+          />
+        </Tarjeta>
+      )}
 
       <SeccionRoscos
         control={control}

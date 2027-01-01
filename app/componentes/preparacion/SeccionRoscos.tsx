@@ -26,7 +26,7 @@ export function SeccionRoscos({
       {sorteo && sorteo.completadas.length > 0 && (
         <Texto style={{ color: COLOR.naranja }}>
           No alcanzó con las categorías elegidas en {sorteo.completadas.join(', ')}: ahí hay
-          preguntas de otras categorías.
+          otras preguntas.
         </Texto>
       )}
 

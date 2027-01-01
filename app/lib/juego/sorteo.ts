@@ -1,4 +1,8 @@
-import { filtroPorCategorias } from '@/app/lib/banco/categorias'
+import {
+  categoriasVigentes,
+  filtroPorCategorias,
+  listarCategorias,
+} from '@/app/lib/banco/categorias'
 import type { EntradaBanco } from '@/app/lib/banco/entradas'
 import { ALFABETO } from '@/app/lib/config'
 import type { LetraRosco } from './juego'
@@ -49,7 +53,7 @@ export function sortearRoscos(
   cantidadJugadores: number,
   { usos = {}, categorias = [], aleatorio = Math.random }: OpcionesSorteo = {}
 ): ResultadoSorteo {
-  const esElegida = filtroPorCategorias(categorias)
+  const esElegida = filtroPorCategorias(categoriasVigentes(categorias, listarCategorias(banco)))
   const ordenar = (entradas: EntradaBanco[]) =>
     // sort es estable: mantiene el azar de mezclar entre los empates.
     mezclar(entradas, aleatorio).sort((a, b) => usosDe(usos, a) - usosDe(usos, b))

@@ -1,8 +1,9 @@
 'use client'
 
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { cargarBanco } from '@/app/lib/banco/almacen'
+import { listarCategorias } from '@/app/lib/banco/categorias'
 import type { EntradaBanco } from '@/app/lib/banco/entradas'
 import { cargarBancoFamilia } from '@/app/lib/banco/familia'
 import { sincronizar } from '@/app/lib/nube/sincronizacion'
@@ -11,9 +12,11 @@ import { sincronizar } from '@/app/lib/nube/sincronizacion'
 // `editando`: hay una pantalla abierta que lo puede cambiar; se relee al cerrarla.
 export function useBancoLocal(editando: boolean) {
   const bancoRef = useRef<EntradaBanco[]>([])
+  const [categorias, setCategorias] = useState<string[]>([])
 
   const releer = useCallback(async () => {
     bancoRef.current = await cargarBanco()
+    setCategorias(listarCategorias(bancoRef.current))
   }, [])
 
   useEffect(() => {
@@ -26,5 +29,5 @@ export function useBancoLocal(editando: boolean) {
     void cargarBancoFamilia().then(sincronizar).then(releer)
   }, [releer])
 
-  return bancoRef
+  return { bancoRef, categorias }
 }

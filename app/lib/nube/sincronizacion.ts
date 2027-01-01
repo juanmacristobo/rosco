@@ -9,7 +9,7 @@
 //   se borró acá queda oculto aunque siga en la nube.
 
 import { guardarLocal, leerLocal } from '@/app/lib/almacenLocal'
-import { cargarBanco, reemplazarBanco } from '@/app/lib/banco/almacen'
+import { actualizarBanco, cargarBanco } from '@/app/lib/banco/almacen'
 import { categoriasDe, limpiarCategorias } from '@/app/lib/banco/categorias'
 import { claveDuplicado, type EntradaBanco } from '@/app/lib/banco/entradas'
 import { tokenVigente } from './sesion'
@@ -167,6 +167,16 @@ export function fusionarConNube(locales: EntradaBanco[], nube: EntradaBanco[]): 
   return [...conservadas, ...bajadas]
 }
 
+// Las entradas de ahora, marcando las que se subieron. Lo que se editó mientras se
+// subía queda sin sincronizar, para la próxima vez.
+export function marcarSubidas(actuales: EntradaBanco[], subidas: EntradaBanco[]): EntradaBanco[] {
+  const contenido = (entrada: EntradaBanco) => JSON.stringify(aFila(entrada))
+  const subidasPorId = new Map(subidas.map((entrada) => [entrada.id, contenido(entrada)]))
+  return actuales.map((actual) =>
+    subidasPorId.get(actual.id) === contenido(actual) ? { ...actual, sincronizada: true } : actual
+  )
+}
+
 // ---------- Sincronización ----------
 
 // Sube los cambios del dueño y devuelve cómo queda la nube.
@@ -196,39 +206,42 @@ async function sincronizarAhora(): Promise<ResultadoSincronizacion> {
     const token = await tokenVigente()
     const ocultas = new Set(leerEstado().borradas)
     let nube = await bajar(token)
-    let locales = await cargarBanco()
+    const locales = await cargarBanco()
     const antes = new Set(locales.map((entrada) => entrada.id))
-    let subidas = 0
+    let subidas: EntradaBanco[] = []
     let borradas = 0
 
     if (token) {
       const cambios = await subirCambios(token, locales, nube, ocultas)
-      const idsSubidas = new Set(cambios.subidas.map((entrada) => entrada.id))
       nube = cambios.nube
-      locales = locales.map((local) =>
-        idsSubidas.has(local.id) ? { ...local, sincronizada: true } : local
-      )
-      subidas = idsSubidas.size
+      subidas = cambios.subidas
       borradas = cambios.borradas
     }
 
-    const fusionadas = fusionarConNube(
-      locales,
-      nube.filter((entrada) => !ocultas.has(entrada.id))
-    )
-    if (!(await reemplazarBanco(fusionadas))) {
+    // Se parte del banco de ahora: pudo cambiar mientras se usaba la red.
+    let borradasMientras: string[] = []
+    const fusionadas = await actualizarBanco((actuales) => {
+      const quedan = new Set(actuales.map((entrada) => entrada.id))
+      borradasMientras = [...antes].filter((id) => !quedan.has(id))
+      const sacar = new Set([...ocultas, ...borradasMientras])
+      return fusionarConNube(
+        marcarSubidas(actuales, subidas),
+        nube.filter((entrada) => !sacar.has(entrada.id))
+      )
+    })
+    if (!fusionadas) {
       return { ok: false, error: 'No se pudo guardar el banco en este dispositivo.' }
     }
 
     guardarLocal(CLAVE_ESTADO, {
-      borradas: token ? [] : [...ocultas],
+      borradas: [...new Set([...(token ? [] : ocultas), ...borradasMientras])],
       ultimaSincronizacion: Date.now(),
     } satisfies EstadoNube)
 
     return {
       ok: true,
       bajadas: fusionadas.filter((entrada) => !antes.has(entrada.id)).length,
-      subidas,
+      subidas: subidas.length,
       borradas,
       total: fusionadas.length,
     }
@@ -249,4 +262,11 @@ export function sincronizar(): Promise<ResultadoSincronizacion> {
     enCurso = null
   })
   return enCurso
+}
+
+// Para subir un cambio recién hecho: si ya había una sincronización en curso, puede
+// no haberlo visto, así que se hace otra cuando termina.
+export async function sincronizarCambios(): Promise<ResultadoSincronizacion> {
+  if (enCurso) await enCurso
+  return sincronizar()
 }

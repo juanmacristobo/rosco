@@ -41,10 +41,14 @@ En la pantalla de inicio, "Jugar sin cámara" abre el mismo juego sin pedir cám
 | `app/lib/nube/` | Supabase: sesión, sincronización, preguntas de amigos y transmisión a la tele |
 | `app/lib/grabacion/` | Cámara, sonidos, grabación del video, respaldo y resumen |
 | `app/lib/dibujo/` | Todo lo que se dibuja en el canvas (es lo que sale en el video) |
-| `app/tv/`, `app/sumar/` | Las páginas para la tele y para que los amigos manden preguntas |
+| `app/tv/`, `app/sumar/`, `app/palabras/` | Las páginas para la tele, para que los amigos manden preguntas y para crear y acomodar palabras |
 | `tests/` | Pruebas de las reglas, el sorteo, el banco, la sincronización y el resumen |
 
 Las reglas del juego (`app/lib/juego/juego.ts`) no conocen la pantalla ni la cámara: reciben una acción y devuelven el juego nuevo. `efectos.ts` compara el antes y el después para saber qué sonidos y momentos corresponden.
+
+## Crear y acomodar palabras
+
+En `/palabras` (o Banco de palabras → Crear y acomodar palabras) se elige una letra y se crean, editan o borran sus palabras. Al editarlas se les ponen las categorías que cada uno crea; también se pueden arrastrar, o elegir varias juntas con "Seleccionar varias". Las categorías son opcionales: sin elegir ninguna se juega con todo el banco. Para que los cambios lleguen a los otros dispositivos hay que entrar como dueño en esa misma página.
 
 ## Banco compartido en Supabase (opcional)
 

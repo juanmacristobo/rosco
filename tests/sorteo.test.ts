@@ -39,3 +39,9 @@ test('usa las categorías elegidas y completa con otras donde no alcanza', () =>
   const deCine = sorteo.roscos[0].filter(({ respuesta }) => respuesta.includes('Cine'))
   assert.equal(deCine.length, ALFABETO.length - 1)
 })
+
+test('una categoría que ya no existe no cambia el sorteo', () => {
+  const sorteo = sortearRoscos(bancoCompleto(2), 1, { categorias: ['Borrada'] })
+  assert.ok(sorteo.ok)
+  assert.deepEqual(sorteo.completadas, [])
+})

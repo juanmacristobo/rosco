@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 
+import { categoriasVigentes } from '@/app/lib/banco/categorias'
 import {
   cargarConfiguracion,
   hayConfiguracionGuardada,
@@ -15,14 +16,14 @@ function leerConfiguracion(): Configuracion | null {
   return hayConfiguracionGuardada() ? cargarConfiguracion() : null
 }
 
-function describir({ nombres, categorias }: Configuracion): string {
-  const deCategorias = categorias.length > 0 ? categorias.join(', ') : 'todas las categorías'
-  return `${nombres.join(', ')} · ${deCategorias}`
+function describir({ nombres, categorias }: Configuracion, disponibles: string[]): string {
+  const vigentes = categoriasVigentes(categorias, disponibles)
+  return [nombres.join(', '), vigentes.join(', ')].filter(Boolean).join(' · ')
 }
 
 // Repite la última partida preparada, con un sorteo nuevo.
 export function usePartidaRapida(editandoBanco: boolean) {
-  const bancoRef = useBancoLocal(editandoBanco)
+  const { bancoRef, categorias } = useBancoLocal(editandoBanco)
   const [configuracion, setConfiguracion] = useState(leerConfiguracion)
   const [aviso, setAviso] = useState<string | null>(null)
 
@@ -39,5 +40,5 @@ export function usePartidaRapida(editandoBanco: boolean) {
     setAviso(null)
   }
 
-  return { detalle: configuracion && describir(configuracion), aviso, armar, releer }
+  return { detalle: configuracion && describir(configuracion, categorias), aviso, armar, releer }
 }

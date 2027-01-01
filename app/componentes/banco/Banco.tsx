@@ -1,6 +1,7 @@
+import Link from 'next/link'
 import { useState } from 'react'
 
-import { Boton } from '@/app/componentes/ui/Boton'
+import { Boton, estiloBoton } from '@/app/componentes/ui/Boton'
 import { DialogoConfirmacion } from '@/app/componentes/ui/DialogoConfirmacion'
 import { Panel } from '@/app/componentes/ui/Panel'
 import { Texto } from '@/app/componentes/ui/Texto'
@@ -80,8 +81,16 @@ export function Banco({ onVolver }: { onVolver: () => void }) {
       return (
         <>
           <GrillaLetras entradas={visibles} onElegir={elegirLetra}>
-            <FiltroCategorias entradas={entradas} elegidas={filtro} onCambiar={setFiltro} />
+            {listarCategorias(entradas).length > 0 && (
+              <FiltroCategorias entradas={entradas} elegidas={filtro} onCambiar={setFiltro} />
+            )}
           </GrillaLetras>
+          <Link
+            href="/palabras"
+            style={{ ...estiloBoton('claro'), display: 'grid', placeItems: 'center' }}
+          >
+            Crear y acomodar palabras
+          </Link>
           {aviso && <AvisoBanco aviso={aviso} />}
           <AccionesArchivo
             entradas={entradas}

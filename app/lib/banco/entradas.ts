@@ -32,6 +32,14 @@ export function textoTipo(tipo: TipoPista, letra: string): string {
   return tipo === 'empieza' ? `Empieza con ${letra}` : `Contiene la ${letra}`
 }
 
+// El tipo que le toca a una palabra según dónde tiene la letra, o null si no la tiene.
+export function tipoSegun(letra: string, respuesta: string): TipoPista | null {
+  const buscada = normalizar(letra)
+  const texto = normalizar(respuesta)
+  if (texto.startsWith(buscada)) return 'empieza'
+  return texto.includes(buscada) ? 'contiene' : null
+}
+
 // Devuelve qué está mal, o null si la entrada sirve.
 export function validarEntrada({ letra, tipo, pista, respuesta }: EntradaNueva): string | null {
   const mayuscula = letra.trim().toUpperCase()

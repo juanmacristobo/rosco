@@ -12,7 +12,7 @@ import {
 } from '@/app/lib/banco/entradas'
 import { BANCO_DEMO } from '@/app/lib/juego/demo'
 import { leerSesion } from '@/app/lib/nube/sesion'
-import { marcarBorrada, sincronizar } from '@/app/lib/nube/sincronizacion'
+import { marcarBorrada, sincronizarCambios } from '@/app/lib/nube/sincronizacion'
 import bancoPersonalizado from '@/data/banco-personalizado.json'
 
 export type Aviso = {
@@ -56,7 +56,7 @@ export function useBanco() {
 
   function subirCambios() {
     if (!leerSesion()) return
-    void sincronizar().then((resultado) => {
+    void sincronizarCambios().then((resultado) => {
       if (resultado.ok) recargar()
     })
   }
@@ -79,6 +79,20 @@ export function useBanco() {
     })
     subirCambios()
     return null
+  }
+
+  // Guarda cambios en varias entradas que ya existen. Devuelve si se pudo.
+  async function guardarVarias(cambiadas: EntradaBanco[]): Promise<boolean> {
+    if (cambiadas.length === 0) return true
+    const nuevas = cambiadas.map((entrada) => ({ ...entrada, sincronizada: false }))
+    if (!(await guardarEntradas(nuevas))) {
+      setAviso(AVISO_SIN_GUARDAR)
+      return false
+    }
+    const porId = new Map(nuevas.map((entrada) => [entrada.id, entrada]))
+    setEntradas((previas) => previas?.map((previa) => porId.get(previa.id) ?? previa) ?? null)
+    subirCambios()
+    return true
   }
 
   async function borrar(entrada: EntradaBanco) {
@@ -165,6 +179,7 @@ export function useBanco() {
     ocupado,
     recargar,
     guardar,
+    guardarVarias,
     borrar,
     importar,
     cargarEjemplo,
