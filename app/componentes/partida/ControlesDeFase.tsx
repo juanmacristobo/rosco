@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 import { BotonFlotante } from '@/app/componentes/ui/BotonFlotante'
 import {
@@ -11,6 +11,13 @@ import type { EstadoCompu } from '@/app/lib/nube/canalTV'
 import { TEXTO_COMPU } from './textos'
 import { POSICIONES_CON_CAMARA, POSICIONES_SIN_CAMARA } from './posiciones'
 
+const ESTILO_FINAL: CSSProperties = {
+  minHeight: 64,
+  padding: '0 24px',
+  fontSize: 21,
+  whiteSpace: 'nowrap',
+}
+
 // Los botones que hacen avanzar la partida, según la fase.
 export function ControlesDeFase({
   juego,
@@ -21,6 +28,8 @@ export function ControlesDeFase({
   ocultarIniciar,
   compu,
   opciones,
+  onRevancha,
+  onRepasar,
   dispatch,
 }: {
   juego: Juego
@@ -31,6 +40,8 @@ export function ControlesDeFase({
   compu: EstadoCompu | null
   // Lo que se puede hacer antes de iniciar.
   opciones: ReactNode
+  onRevancha: () => void
+  onRepasar: () => void
   dispatch: (accion: AccionJuego) => void
 }) {
   const posiciones = sinCamara ? POSICIONES_SIN_CAMARA : POSICIONES_CON_CAMARA
@@ -116,13 +127,14 @@ export function ControlesDeFase({
     case 'fin':
       if (grabando) return null
       return (
-        <BotonFlotante
-          variante="principal"
-          onClick={() => dispatch({ tipo: 'REINICIAR' })}
-          style={posiciones.reiniciar}
-        >
-          Reiniciar
-        </BotonFlotante>
+        <div style={posiciones.final}>
+          <BotonFlotante variante="principal" onClick={onRepasar} style={ESTILO_FINAL}>
+            Ver falladas
+          </BotonFlotante>
+          <BotonFlotante variante="principal" onClick={onRevancha} style={ESTILO_FINAL}>
+            Revancha
+          </BotonFlotante>
+        </div>
       )
 
     default:

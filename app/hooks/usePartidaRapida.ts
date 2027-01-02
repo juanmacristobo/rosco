@@ -8,7 +8,7 @@ import {
   hayConfiguracionGuardada,
   type Configuracion,
 } from '@/app/lib/configuracion'
-import { armarPartidaRapida } from '@/app/lib/juego/armarJugadores'
+import { armarPartidaRapida, armarRevancha } from '@/app/lib/juego/armarJugadores'
 import type { JugadorInicial } from '@/app/lib/juego/juego'
 import { useBancoLocal } from './useBancoLocal'
 
@@ -21,7 +21,7 @@ function describir({ nombres, categorias }: Configuracion, disponibles: string[]
   return [nombres.join(', '), vigentes.join(', ')].filter(Boolean).join(' · ')
 }
 
-// Repite la última partida preparada, con un sorteo nuevo.
+// Repite la última partida preparada, o la que recién terminó, con un sorteo nuevo.
 export function usePartidaRapida(editandoBanco: boolean) {
   const { bancoRef, categorias } = useBancoLocal(editandoBanco)
   const [configuracion, setConfiguracion] = useState(leerConfiguracion)
@@ -34,11 +34,13 @@ export function usePartidaRapida(editandoBanco: boolean) {
     return partida.ok ? partida.jugadores : null
   }
 
+  const revancha = (iniciales: JugadorInicial[]) => armarRevancha(bancoRef.current, iniciales)
+
   // Al volver de Preparar partida, que guarda la configuración.
   function releer() {
     setConfiguracion(leerConfiguracion())
     setAviso(null)
   }
 
-  return { detalle: configuracion && describir(configuracion, categorias), aviso, armar, releer }
+  return { detalle: configuracion && describir(configuracion, categorias), aviso, armar, revancha, releer }
 }

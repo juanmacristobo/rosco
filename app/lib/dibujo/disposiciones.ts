@@ -91,7 +91,7 @@ export const DISPOSICION_SIN_CAMARA: Disposicion = {
     lineasMax: 7,
     conFondo: false,
   },
-  // Más arriba, para que el botón de reiniciar no lo tape.
+  // Más arriba, para que los botones del final no lo tapen.
   mensajeFinalY: 700,
   fondo: COLOR_FONDO_SIN_CAMARA,
   // Debajo del reloj.

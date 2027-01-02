@@ -67,10 +67,13 @@ function DatosDelVideo({ video, resolucion }: { video: VideoEnRevision; resoluci
 
 export function PantallaRevision({
   video,
+  partida,
   onVolver,
   onDescartar,
 }: {
   video: VideoEnRevision
+  // Solo si el video es de una partida que recién terminó.
+  partida?: { onRepasar: () => void; onRevancha: () => void }
   // Si está, se puede salir sin borrar el video.
   onVolver?: () => void
   onDescartar: () => void
@@ -129,7 +132,8 @@ export function PantallaRevision({
         }
         style={{
           flex: 1,
-          minHeight: 0,
+          // Con muchos botones, la pantalla se desplaza en vez de aplastar el video.
+          minHeight: '40dvh',
           width: '100%',
           objectFit: 'contain',
           background: '#000',
@@ -166,6 +170,16 @@ export function PantallaRevision({
         <button type="button" onClick={resumir} style={ESTILO_BOTON}>
           Hacer resumen corto
         </button>
+      )}
+      {partida && (
+        <div style={{ display: 'flex', gap: 12 }}>
+          <button type="button" onClick={partida.onRepasar} style={{ ...ESTILO_BOTON, flex: 1 }}>
+            Ver falladas
+          </button>
+          <button type="button" onClick={partida.onRevancha} style={{ ...ESTILO_BOTON, flex: 1 }}>
+            Revancha
+          </button>
+        </div>
       )}
       {/* Sin la copia de respaldo, al salir se perdería. */}
       {onVolver && respaldo !== 'guardando' && respaldo !== 'error' && (

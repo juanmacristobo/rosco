@@ -113,6 +113,14 @@ export function segundosRestantes(jugador: Jugador | undefined): number {
   return Math.ceil((jugador?.tiempoRestanteMs ?? 0) / 1000)
 }
 
+// Lo que no se acertó: primero las falladas y después las que quedaron sin responder.
+export function letrasParaRepasar({ rosco }: Jugador): LetraRosco[] {
+  return [
+    ...rosco.filter(({ estado }) => estado === 'error'),
+    ...rosco.filter(({ estado }) => estado === 'pendiente' || estado === 'pasapalabra'),
+  ]
+}
+
 // El número que se muestra en la cuenta regresiva, o null en otra fase.
 export function numeroCuentaRegresiva(juego: Juego, ahora: number): number | null {
   if (juego.fase !== 'cuentaRegresiva' || juego.finFaseTs === null) return null

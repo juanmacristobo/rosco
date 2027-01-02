@@ -18,6 +18,7 @@ import { EtiquetaDiagnostico } from '@/app/componentes/partida/EtiquetaDiagnosti
 import { EtiquetaGrabacion } from '@/app/componentes/partida/EtiquetaGrabacion'
 import { OpcionesPrevias } from '@/app/componentes/partida/OpcionesPrevias'
 import { Preparacion } from '@/app/componentes/preparacion/Preparacion'
+import { Repaso } from '@/app/componentes/repaso/Repaso'
 import { PantallaRevision } from '@/app/componentes/revision/PantallaRevision'
 import { DialogoConfirmacion } from '@/app/componentes/ui/DialogoConfirmacion'
 import { useCamara } from '@/app/hooks/useCamara'
@@ -53,7 +54,12 @@ export default function Rosco() {
   const [sinCamara, setSinCamara] = useState(false)
   const [mostrarBanco, setMostrarBanco] = useState(false)
   const [mostrarPreparacion, setMostrarPreparacion] = useState(false)
-  const [dialogo, setDialogo] = useState<'tv' | 'descartar' | 'terminar' | null>(null)
+  const [dialogo, setDialogo] = useState<
+    'tv' | 'descartar' | 'terminar' | 'revanchaConVideo' | null
+  >(null)
+  const [mostrarRepaso, setMostrarRepaso] = useState(false)
+  // Por qué no se pudo sortear la revancha.
+  const [avisoRevancha, setAvisoRevancha] = useState<string | null>(null)
   const [diagnostico] = useState(conDiagnostico)
 
   const vertical = useVertical()
@@ -148,9 +154,24 @@ export default function Rosco() {
     dispatch({ tipo: 'REINICIAR' })
   }
 
+  // Los mismos jugadores con preguntas nuevas. Queda lista para iniciar.
+  function jugarRevancha() {
+    const partida = rapida.revancha(juego.iniciales)
+    if (partida.ok) empezarDeNuevo(partida.jugadores)
+    else setAvisoRevancha(partida.aviso)
+  }
+
+  function empezarDeNuevo(jugadores = juego.iniciales) {
+    // Si se está mirando el video, su copia queda hasta que se grabe otro.
+    if (grabacion.revision) grabacion.cerrarRevision()
+    dispatch({ tipo: 'REINICIAR' })
+    dispatch({ tipo: 'CONFIGURAR', jugadores })
+  }
+
   const cerrarDialogo = () => setDialogo(null)
   const abrirBanco = () => setMostrarBanco(true)
   const abrirPreparacion = () => setMostrarPreparacion(true)
+  const abrirRepaso = () => setMostrarRepaso(true)
 
   return (
     <Escenario
@@ -215,6 +236,8 @@ export default function Rosco() {
             grabando={grabando}
             ocultarIniciar={pedirGiro}
             compu={sinCamara ? tv.compu : null}
+            onRevancha={jugarRevancha}
+            onRepasar={abrirRepaso}
             dispatch={dispatch}
             opciones={
               <OpcionesPrevias
@@ -242,6 +265,11 @@ export default function Rosco() {
       {grabacion.revision && (
         <PantallaRevision
           video={grabacion.revision}
+          partida={
+            juego.fase === 'fin'
+              ? { onRepasar: abrirRepaso, onRevancha: () => setDialogo('revanchaConVideo') }
+              : undefined
+          }
           onDescartar={() => setDialogo('descartar')}
         />
       )}
@@ -256,6 +284,9 @@ export default function Rosco() {
             rapida.releer()
           }}
         />
+      )}
+      {mostrarRepaso && (
+        <Repaso jugadores={juego.jugadores} onVolver={() => setMostrarRepaso(false)} />
       )}
       {mostrarBanco && <Banco onVolver={() => setMostrarBanco(false)} />}
 
@@ -276,6 +307,22 @@ export default function Rosco() {
           textoConfirmar="Descartar"
           onCerrar={cerrarDialogo}
           onConfirmar={descartarVideo}
+        />
+      )}
+      {dialogo === 'revanchaConVideo' && (
+        <DialogoConfirmacion
+          mensaje="¿Ya guardaste el video? Cuando empiece la revancha, se reemplaza por el nuevo."
+          textoConfirmar="Jugar revancha"
+          onCerrar={cerrarDialogo}
+          onConfirmar={jugarRevancha}
+        />
+      )}
+      {avisoRevancha && (
+        <DialogoConfirmacion
+          mensaje={`No hay preguntas nuevas para la revancha. ${avisoRevancha}`}
+          textoConfirmar="Repetir las mismas"
+          onCerrar={() => setAvisoRevancha(null)}
+          onConfirmar={() => empezarDeNuevo()}
         />
       )}
       {dialogo === 'terminar' && (

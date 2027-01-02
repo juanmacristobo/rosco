@@ -6,6 +6,7 @@ import {
   consignaActual,
   crearJuego,
   jugadorEnTurno,
+  letrasParaRepasar,
   prepararRetomar,
   quienResponde,
   resultados,
@@ -99,4 +100,19 @@ test('reiniciar vuelve al principio con los mismos roscos', () => {
   const { juego, ahora } = partidaJugando(...iniciales)
   const reiniciado = aplicar(juego, { tipo: 'ERROR', ahora }, { tipo: 'REINICIAR' })
   assert.deepEqual(reiniciado, crearJuego(iniciales))
+})
+
+test('el repaso junta las falladas y después las que quedaron sin responder', () => {
+  const { juego, ahora } = partidaJugando(jugador('Ana', 'ABCD'))
+  const conPasapalabra = aplicar(
+    juego,
+    { tipo: 'PASAPALABRA', ahora },
+    { tipo: 'TICK', ahora: 10_000 },
+    { tipo: 'SIGUIENTE_TURNO', ahora: 10_000 },
+    { tipo: 'TICK', ahora: 20_000 },
+    { tipo: 'CORRECTA', ahora: 20_000 },
+    { tipo: 'ERROR', ahora: 20_000 }
+  )
+  const letras = letrasParaRepasar(conPasapalabra.jugadores[0]).map(({ letra }) => letra)
+  assert.deepEqual(letras, ['C', 'A', 'D'])
 })

@@ -57,16 +57,11 @@ export type Posiciones = {
   empezarTurno: CSSProperties
   jugada: CSSProperties
   correcta: CSSProperties
-  reiniciar: CSSProperties
+  // Revancha y repaso, con los resultados a la vista.
+  final: CSSProperties
 }
 
-const REINICIAR: CSSProperties = {
-  ...CENTRO_ABAJO,
-  minWidth: 220,
-  minHeight: 68,
-  padding: '0 28px',
-  fontSize: 24,
-}
+const FINAL: CSSProperties = { ...CENTRO_ABAJO, display: 'flex', gap: 12 }
 
 export const POSICIONES_CON_CAMARA: Posiciones = {
   columna: IZQUIERDA,
@@ -76,7 +71,7 @@ export const POSICIONES_CON_CAMARA: Posiciones = {
   empezarTurno: { ...CENTRO_ABAJO, minWidth: 360, minHeight: 84, padding: '0 28px', fontSize: 26 },
   jugada: { minWidth: 150, minHeight: 72, padding: '0 16px', fontSize: 21 },
   correcta: { ...DERECHA, minWidth: 188, minHeight: 112, padding: '0 20px', fontSize: 28 },
-  reiniciar: REINICIAR,
+  final: FINAL,
 }
 
 export const POSICIONES_SIN_CAMARA: Posiciones = {
@@ -101,5 +96,5 @@ export const POSICIONES_SIN_CAMARA: Posiciones = {
     fontSize: 26,
   },
   // Más abajo que con cámara, para no tapar quién ganó.
-  reiniciar: { ...REINICIAR, bottom: desdeBorde('bottom', 8) },
+  final: { ...FINAL, bottom: desdeBorde('bottom', 8) },
 }
