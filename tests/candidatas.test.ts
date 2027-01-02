@@ -17,13 +17,17 @@ test('no se ofrece lo ya decidido ni lo que está en el banco', () => {
   assert.deepEqual(pendientes, [c])
 })
 
-test('las preguntas de /elegir son válidas y no repiten las de los bancos', () => {
-  const propuestas = leer('propuestas')
-  const bancos = ['banco-familia', 'banco-dificil', 'banco-personalizado'].flatMap(leer)
-  const claves = propuestas.map(claveCandidata)
-  const repetidas = new Set(bancos.map(claveCandidata))
+for (const nombre of ['propuestas', 'banco-programas']) {
+  test(`las preguntas de ${nombre} son válidas y no repiten las demás`, () => {
+    const preguntas = leer(nombre)
+    const claves = preguntas.map(claveCandidata)
+    const demas = ['banco-familia', 'banco-dificil', 'banco-personalizado', 'propuestas', 'banco-programas']
+      .filter((otro) => otro !== nombre)
+      .flatMap(leer)
+    const repetidas = new Set(demas.map(claveCandidata))
 
-  assert.deepEqual(propuestas.map(validarEntrada).filter(Boolean), [])
-  assert.equal(new Set(claves).size, claves.length)
-  assert.deepEqual(claves.filter((clave) => repetidas.has(clave)), [])
-})
+    assert.deepEqual(preguntas.map(validarEntrada).filter(Boolean), [])
+    assert.equal(new Set(claves).size, claves.length)
+    assert.deepEqual(claves.filter((clave) => repetidas.has(clave)), [])
+  })
+}

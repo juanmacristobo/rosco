@@ -10,7 +10,7 @@ import {
   tieneCategoria,
 } from '@/app/lib/banco/categorias'
 import { crearEntrada, type EntradaBanco, type EntradaNueva } from '@/app/lib/banco/entradas'
-import { cargarBancoFamilia } from '@/app/lib/banco/familia'
+import { cargarBancosIncluidos } from '@/app/lib/banco/incluidos'
 import { normalizar } from '@/app/lib/formato'
 import { sincronizar } from '@/app/lib/nube/sincronizacion'
 
@@ -39,7 +39,7 @@ export function useTablero() {
 
   // Quien abre directo esta página puede no haber abierto nunca la app.
   useEffect(() => {
-    void cargarBancoFamilia().then(sincronizar).then(recargar)
+    void cargarBancosIncluidos().then(sincronizar).then(recargar)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- solo al abrir
   }, [])
 
