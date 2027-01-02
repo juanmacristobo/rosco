@@ -1,0 +1,1364 @@
+[
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Que tiene la temperatura del cuerpo más alta de lo normal",
+    "respuesta": "afiebrado"
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Persona que participa con voz y voto en una reunión de un gremio o un consorcio",
+    "respuesta": "asambleísta"
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Lugar donde se ven películas sin bajarse del coche",
+    "respuesta": "autocine"
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Carta de la baraja que lleva el número uno",
+    "respuesta": "as"
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Comida típica de Venezuela y Colombia que se prepara con harina de maíz",
+    "respuesta": "arepa"
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Zona del cuerpo ubicada entre el tórax y la pelvis",
+    "respuesta": "abdomen"
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Comercio de barrio que vende fideos, yerba y otros comestibles",
+    "respuesta": "almacén"
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Océano que separa América de África",
+    "respuesta": "Atlántico"
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Objeto que se coloca para embellecer un ambiente",
+    "respuesta": "adorno"
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Guardián espacial de juguete, compañero del vaquero Woody",
+    "respuesta": "Buzz Lightyear"
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Panecillo francés esponjoso, elaborado con huevos y manteca",
+    "respuesta": "brioche"
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Que dura poco tiempo",
+    "respuesta": "breve"
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Apellido de Betiana, actriz argentina de 'Esperando la carroza'",
+    "respuesta": "Blum"
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Thriller de 1992 con un célebre cruce de piernas de Sharon Stone",
+    "respuesta": "Bajos instintos"
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Libro sagrado del cristianismo, que comienza con el Génesis",
+    "respuesta": "Biblia"
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Intentar encontrar lo que se ha perdido",
+    "respuesta": "buscar"
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Golosina con cubierta de azúcar que suele adornar las tortas infantiles",
+    "respuesta": "confite"
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Ave en la que se transforma el patito feo del cuento",
+    "respuesta": "cisne"
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Accesorio con hebilla que evita que se caiga el pantalón",
+    "respuesta": "cinturón"
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Los 'pone', en sentido figurado, quien engaña a su pareja",
+    "respuesta": "cuernos"
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Establecimiento con ruleta, naipes y máquinas tragamonedas",
+    "respuesta": "casino"
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Pulsar el botón del mouse",
+    "respuesta": "cliquear"
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Arte de expresarse con movimientos del cuerpo, como el ballet",
+    "respuesta": "danza"
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Éxito de Sandro que también es lo que pide quien quiere prender un cigarrillo",
+    "respuesta": "Dame fuego"
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Calle que cruza en forma oblicua el trazado de las demás, típica de la ciudad de La Plata",
+    "respuesta": "diagonal"
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Sucesión de reyes que pertenecen a la misma familia",
+    "respuesta": "dinastía"
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Mensaje que escribe un autor en la primera página al firmar un ejemplar de su libro",
+    "respuesta": "dedicatoria"
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Dicho de una tela, que tiene dibujos impresos",
+    "respuesta": "estampado"
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Sitio secreto en el que alguien se oculta",
+    "respuesta": "escondite"
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Atasco de autos en una calle o autopista",
+    "respuesta": "embotellamiento"
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Capa de hielo fino que cubre el pasto en las mañanas de invierno",
+    "respuesta": "escarcha"
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Aparición fantasmal, o gama completa de los colores de la luz",
+    "respuesta": "espectro"
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Brote de una enfermedad que contagia a gran parte de una población",
+    "respuesta": "epidemia"
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Rama de la filosofía que estudia la belleza, o centro donde se realizan tratamientos faciales",
+    "respuesta": "estética"
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Que favorece a un grupo selecto y excluye a la mayoría",
+    "respuesta": "elitista"
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Vegetal verde y alargado del que se come sobre todo la punta",
+    "respuesta": "espárrago"
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Muy severo en el cumplimiento de las reglas",
+    "respuesta": "estricto"
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Disco volador de plástico que se arroja en la playa o en el parque",
+    "respuesta": "frisbee"
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Balde para enfriar el champán",
+    "respuesta": "frapera"
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Provincia argentina cuya capital lleva el mismo nombre y limita con Paraguay",
+    "respuesta": "Formosa"
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Difunto, en el habla popular",
+    "respuesta": "finado"
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Laminado plástico que recubría las mesas de cocina en los años 60",
+    "respuesta": "fórmica"
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Grieta muy fina, por ejemplo en un hueso",
+    "respuesta": "fisura"
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Prenda elástica que aprieta la cintura y disimula la panza",
+    "respuesta": "faja"
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Nombre de pila de Kahlo, la pintora mexicana de los autorretratos y las cejas unidas",
+    "respuesta": "Frida"
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Corte de pescado sin espinas que suele servirse empanado",
+    "respuesta": "filet"
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Nombre en inglés del Lejano Oeste",
+    "respuesta": "Far West"
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Santo popular de Mercedes, Corrientes, al que se recuerda cada 8 de enero",
+    "respuesta": "Gauchito Gil"
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Conjunto de personas",
+    "respuesta": "gente"
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Abrigo para la mano, con un espacio para cada dedo",
+    "respuesta": "guante"
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Expresión de la cara o movimiento de las manos que comunica algo sin palabras",
+    "respuesta": "gesto"
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Ridículo y exagerado, como un género teatral que cultivó Armando Discépolo",
+    "respuesta": "grotesco"
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Brillantina que se aplica en el maquillaje de fiesta",
+    "respuesta": "glitter"
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Categoría que agrupa obras similares, como el terror o la comedia",
+    "respuesta": "género"
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Lente de cámara que abarca un campo visual muy amplio",
+    "respuesta": "gran angular"
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Infracción del boxeo que se comete al pegar debajo de la cintura",
+    "respuesta": "golpe bajo"
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Persona que realiza trámites por encargo de otros",
+    "respuesta": "gestor"
+  },
+  {
+    "letra": "H",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Aro de plástico que se hace girar moviendo la cadera",
+    "respuesta": "hula hula"
+  },
+  {
+    "letra": "H",
+    "tipo": "contiene",
+    "pista": "Persona que compra y vende metales viejos",
+    "respuesta": "chatarrero"
+  },
+  {
+    "letra": "H",
+    "tipo": "contiene",
+    "pista": "En lunfardo, el que roba",
+    "respuesta": "chorro"
+  },
+  {
+    "letra": "H",
+    "tipo": "contiene",
+    "pista": "Dar sabor a un alimento con el calor de la leña, como se hace con el salmón",
+    "respuesta": "ahumar"
+  },
+  {
+    "letra": "H",
+    "tipo": "contiene",
+    "pista": "Embutido que va adentro del pancho, y raza de perro petiso y largo",
+    "respuesta": "salchicha"
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Apellido de Arturo Umberto, presidente radical derrocado en 1966",
+    "respuesta": "Illia"
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Persona que enseña a manejar o a entrenar en un gimnasio",
+    "respuesta": "instructor"
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Programa de chimentos conducido por Lucho Avilés en los años 90",
+    "respuesta": "Indiscreciones"
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Que no tiene fin ni restricciones, como algunos planes de datos del celular",
+    "respuesta": "ilimitado"
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Desgracia o mala suerte",
+    "respuesta": "infortunio"
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Tecnología que permite a las computadoras imitar el razonamiento humano",
+    "respuesta": "inteligencia artificial"
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Que apoya siempre, sin poner requisitos",
+    "respuesta": "incondicional"
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Nombre de la conductora Calabró, hermana de Marina",
+    "respuesta": "Iliana"
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Que sucede sin que nadie lo espere",
+    "respuesta": "imprevisto"
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Cueva o jaula en la que viven animales de orejas largas",
+    "respuesta": "conejera"
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Dos palabras. Provincia argentina donde nació Facundo Quiroga",
+    "respuesta": "La Rioja"
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Difícil de entender, o conjunto de canchas o edificios",
+    "respuesta": "complejo"
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Apellido de Ricardo, el cantautor guatemalteco de 'Historia de taxi'",
+    "respuesta": "Arjona"
+  },
+  {
+    "letra": "J",
+    "tipo": "empieza",
+    "pista": "Arte marcial olímpica cuyos practicantes se distinguen por el color del cinturón",
+    "respuesta": "judo"
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Animal de hocico puntiagudo y cola larga que suele robar huevos de los gallineros",
+    "respuesta": "comadreja"
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Hacer una bufanda con lana y dos agujas",
+    "respuesta": "tejer"
+  },
+  {
+    "letra": "J",
+    "tipo": "empieza",
+    "pista": "Apodo del cantante de Ratones Paranoicos",
+    "respuesta": "Juanse"
+  },
+  {
+    "letra": "J",
+    "tipo": "empieza",
+    "pista": "Regalo que los chicos piden para el Día del Niño",
+    "respuesta": "juguete"
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Persona que cumple tareas a cambio de un salario",
+    "respuesta": "trabajador"
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Ciudad californiana donde juegan los Lakers",
+    "respuesta": "Los Ángeles"
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Planta de flores azules con cuyas fibras se confecciona ropa fresca",
+    "respuesta": "lino"
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Dicho del clima, que obliga a salir con paraguas",
+    "respuesta": "lluvioso"
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Producto líquido para el cuidado de la piel o del pelo",
+    "respuesta": "loción"
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Trabajar la tierra con el arado antes de sembrar",
+    "respuesta": "labrar"
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Disponibilidad inmediata de dinero en efectivo",
+    "respuesta": "liquidez"
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Parte de un contrato que casi nadie lee y que puede traer sorpresas",
+    "respuesta": "letra chica"
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Apellido de Jorge, el periodista que condujo 'Periodismo para todos'",
+    "respuesta": "Lanata"
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Dispositivo del auto que se enciende cuando llueve",
+    "respuesta": "limpiaparabrisas"
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Tarea principal de diputados y senadores",
+    "respuesta": "legislar"
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Dicho de un cóctel, bomba casera con nombre de ministro soviético",
+    "respuesta": "molotov"
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Tripulante de un barco, y oficio de Popeye",
+    "respuesta": "marinero"
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Apellido de Javier, el economista que asumió la presidencia argentina en 2023",
+    "respuesta": "Milei"
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Dicho de una persona, perteneciente a la generación anterior a la centennial",
+    "respuesta": "millennial"
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Golosina esponjosa que los personajes de las películas tuestan en los campamentos",
+    "respuesta": "malvavisco"
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Persona que baila con levita y galera en los corsos",
+    "respuesta": "murguero"
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Remera sin mangas",
+    "respuesta": "musculosa"
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Nacido en la ciudad italiana donde se encuentra el teatro La Scala",
+    "respuesta": "milanés"
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Que influye en los demás con engaños para conseguir lo que quiere",
+    "respuesta": "manipulador"
+  },
+  {
+    "letra": "N",
+    "tipo": "contiene",
+    "pista": "Dos palabras. Simio gigante del cine que se sube a un rascacielos neoyorquino",
+    "respuesta": "King Kong"
+  },
+  {
+    "letra": "N",
+    "tipo": "contiene",
+    "pista": "Novio de Barbie, interpretado en la película de 2023 por Ryan Gosling",
+    "respuesta": "Ken"
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Vacuno macho joven criado para el consumo de su carne",
+    "respuesta": "novillo"
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Relato extenso extraordinario, dicho con un aumentativo",
+    "respuesta": "novelaza"
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Acción de decir que no",
+    "respuesta": "negación"
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Natural del país de los All Blacks",
+    "respuesta": "neozelandés"
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Etapa de la vida previa a la adolescencia",
+    "respuesta": "niñez"
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Recién comprado o sin uso",
+    "respuesta": "nuevo"
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Que se admira demasiado a sí mismo, como el personaje mitológico enamorado de su reflejo",
+    "respuesta": "narcisista"
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Dueño del motel en la película 'Psicosis'",
+    "respuesta": "Norman Bates"
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Apodo cariñoso de un nene llamado Ignacio",
+    "respuesta": "Nachito"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Aroma leve, dicho con un diminutivo",
+    "respuesta": "olorcito"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Concurso de canto de Telefe del que surgió David Bisbal en su versión española",
+    "respuesta": "Operación Triunfo"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Sigla con la que se nombra a un supuesto plato volador",
+    "respuesta": "ovni"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Capital de Noruega",
+    "respuesta": "Oslo"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Ventilar una prenda o una habitación",
+    "respuesta": "orear"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Estadio de fútbol en el que es local el Manchester United",
+    "respuesta": "Old Trafford"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Procedimiento policial planificado",
+    "respuesta": "operativo"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Contrario, como el norte respecto del sur",
+    "respuesta": "opuesto"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Actitud de quien ve el vaso medio lleno",
+    "respuesta": "optimismo"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Que está escondido y no se ve",
+    "respuesta": "oculto"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "El Pacífico es el más grande de todos",
+    "respuesta": "océano"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Que recuerda a la época de las hombreras, los sintetizadores y el Mundial de México",
+    "respuesta": "ochentoso"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Que se mantiene firme en una idea y no hay manera de hacerlo cambiar",
+    "respuesta": "obstinado"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Zona posterior de la pierna donde se ubican los gemelos",
+    "respuesta": "pantorrilla"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Ave pescadora que guarda los peces en la bolsa de su enorme pico",
+    "respuesta": "pelícano"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Renglones sobre los que se escriben las notas musicales",
+    "respuesta": "pentagrama"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Ritmo del corazón que se controla apoyando los dedos en la muñeca",
+    "respuesta": "pulso"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Lo que traerá el futuro",
+    "respuesta": "porvenir"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Mueble empotrado del dormitorio en el que se cuelga la ropa",
+    "respuesta": "placard"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Profesional que crea avisos y campañas para vender productos",
+    "respuesta": "publicista"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Elemento que muerden boxeadores y rugbiers para cuidar la dentadura",
+    "respuesta": "protector bucal"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Agujerear, por ejemplo, un globo o una rueda",
+    "respuesta": "pinchar"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Dispositivo del equipo de música por el que sale el sonido",
+    "respuesta": "parlante"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Banda argentina de reggae que cantaba 'El ritual de la banana': Los ...",
+    "respuesta": "Pericos"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Profesional que da noticias y realiza entrevistas",
+    "respuesta": "periodista"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Que disfruta de ventajas que otros no tienen",
+    "respuesta": "privilegiado"
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Material con el que se cubre y empareja una pared de ladrillos",
+    "respuesta": "revoque"
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Extremo de una pipa, o pieza por la que se sopla un saxofón",
+    "respuesta": "boquilla"
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Trago cubano de ron y limón que también se prepara con frutilla",
+    "respuesta": "daiquiri"
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "En el fútbol, avance veloz que sorprende al rival mal parado",
+    "respuesta": "contraataque"
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Nombre de la banda de punk argentina que grabó 'Hacelo por mí'",
+    "respuesta": "Attaque 77"
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Agrupación de músicos que toca bajo la batuta de un director",
+    "respuesta": "orquesta"
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Ruido que se hace con los dedos para llamar la atención",
+    "respuesta": "chasquido"
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Período en el que los negocios rematan la ropa de la temporada",
+    "respuesta": "liquidación"
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Guerrero griego cuyo único punto débil era el talón",
+    "respuesta": "Aquiles"
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "En el fútbol, pase que se da con la parte de atrás del pie",
+    "respuesta": "taquito"
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Acoplado que arrastra un auto o un camión",
+    "respuesta": "remolque"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Recomendación de un antiguo jefe que se pide para conseguir trabajo",
+    "respuesta": "referencia"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Sonido que hace un gato cuando lo acarician",
+    "respuesta": "ronroneo"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Hotel de vacaciones con playa, piletas y todo incluido",
+    "respuesta": "resort"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Estudio médico que permite ver si hay un hueso roto",
+    "respuesta": "radiografía"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Pieza más poderosa del ajedrez, también llamada dama",
+    "respuesta": "reina"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Malla que utilizan los pescadores, y también la que divide una cancha de tenis",
+    "respuesta": "red"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Abierto de Francia de tenis, que se juega en París",
+    "respuesta": "Roland Garros"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "'Más vale pájaro en mano que cien volando' es un ejemplo",
+    "respuesta": "refrán"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Mejorar digitalmente el sonido de una grabación antigua",
+    "respuesta": "remasterizar"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Medición de la cantidad de público que mira un programa de televisión",
+    "respuesta": "rating"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Medicina que receta el doctor",
+    "respuesta": "remedio"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Tramo decisivo de una carrera, justo antes de la meta",
+    "respuesta": "recta final"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Que ve las cosas como son, sin exagerar ni ilusionarse",
+    "respuesta": "realista"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Herramienta dentada con la que el carpintero corta madera",
+    "respuesta": "serrucho"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Que pasa el día sentado y no hace ejercicio",
+    "respuesta": "sedentario"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Que casi no produce ruido",
+    "respuesta": "silencioso"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Cien años",
+    "respuesta": "siglo"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Virtud que se atribuye a los ancianos y a los búhos",
+    "respuesta": "sabiduría"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Género en el que se destacó el director Alfred Hitchcock",
+    "respuesta": "suspenso"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Lo que se cuenta al oído y no se debe repetir",
+    "respuesta": "secreto"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Término inglés para un trago que se toma de un solo golpe",
+    "respuesta": "shot"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Músico que toca el mismo instrumento que Lisa Simpson",
+    "respuesta": "saxofonista"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Lo que pide el bibliotecario a quienes hablan fuerte",
+    "respuesta": "silencio"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Aparato eléctrico con dos placas calientes en el que se hacen tostados",
+    "respuesta": "sandwichera"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Lo que se desea a alguien antes de un examen",
+    "respuesta": "suerte"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Aplicación china de videos breves en la que se viralizan bailes",
+    "respuesta": "TikTok"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Hombre de la selva que se traslada colgado de las lianas y ama a Jane",
+    "respuesta": "Tarzán"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Se usa para secarse después de la ducha",
+    "respuesta": "toalla"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Tela vieja que se utiliza para limpiar",
+    "respuesta": "trapo"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Juego de preguntas y respuestas",
+    "respuesta": "trivia"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Modificar un auto con luces, alerones y llantas especiales",
+    "respuesta": "tunear"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Integrante del personal de un avión o de un barco",
+    "respuesta": "tripulante"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Ave de la selva misionera, de pico enorme y colorido",
+    "respuesta": "tucán"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Prenda corta que deja la panza al descubierto",
+    "respuesta": "top"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Industria que vive de los viajeros y los hoteles",
+    "respuesta": "turismo"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Jugador que sale a la cancha desde el arranque del partido, o encabezado de un diario",
+    "respuesta": "titular"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Accesorio del baño en el que se cuelga la tela para secarse",
+    "respuesta": "toallero"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Juego en el que una frase susurrada llega cambiada al último de la ronda",
+    "respuesta": "teléfono descompuesto"
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Espectáculo a cargo de un único artista",
+    "respuesta": "unipersonal"
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Organismo de las Naciones Unidas que protege a la infancia",
+    "respuesta": "Unicef"
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Rulo del cabello en forma de espiral",
+    "respuesta": "bucle"
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Dos palabras. Protagonista de 'Duro de matar' y 'Sexto sentido'",
+    "respuesta": "Bruce Willis"
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Recipiente ubicado en la entrada de una casa para dejar lo que se usó bajo la lluvia",
+    "respuesta": "paragüero"
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Heroína china de Disney que se hace pasar por soldado",
+    "respuesta": "Mulan"
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Nacido en el mismo país que Mozart",
+    "respuesta": "austriaco"
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Partes en las que se paga una compra con tarjeta de crédito",
+    "respuesta": "cuotas"
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Trabajador que cosecha miel con un traje especial para evitar picaduras",
+    "respuesta": "apicultor"
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Día de diciembre en el que se celebra la Nochebuena",
+    "respuesta": "veinticuatro"
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Cambiar para no hacer siempre lo mismo",
+    "respuesta": "variar"
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Rama larga y fina sin hojas",
+    "respuesta": "vara"
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Abertura de grandes dimensiones con vidrio, por la que entra mucha luz",
+    "respuesta": "ventanal"
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Lugar por el que se mira el paisaje en un avión o un micro",
+    "respuesta": "ventanilla"
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Sentido que se corrige con anteojos",
+    "respuesta": "vista"
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Guerrero nórdico que navegaba en un drakkar",
+    "respuesta": "vikingo"
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Bebida que suele acompañar al asado, como el malbec",
+    "respuesta": "vino tinto"
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Dos palabras. Paseo por un museo acompañado por un experto",
+    "respuesta": "visita guiada"
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Punto de conexión entre dos cosas o personas",
+    "respuesta": "nexo"
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Desventaja de quien recién empieza en un oficio",
+    "respuesta": "inexperiencia"
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Banda australiana de 'Need You Tonight', liderada por Michael Hutchence",
+    "respuesta": "INXS"
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Tren que hace pocas paradas, o café corto y concentrado",
+    "respuesta": "expreso"
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Signo que se escribe al principio y al final de '¡Gol!'",
+    "respuesta": "exclamación"
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Documento que se agrega a otro principal",
+    "respuesta": "anexo"
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Reclamar algo con firmeza",
+    "respuesta": "exigir"
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Apellido de Richard, el presidente estadounidense que dimitió por el caso Watergate",
+    "respuesta": "Nixon"
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Dicho de las expensas, las que se pagan para una obra importante del edificio",
+    "respuesta": "extraordinarias"
+  },
+  {
+    "letra": "Y",
+    "tipo": "contiene",
+    "pista": "Expresión inglesa para decir que se está de acuerdo",
+    "respuesta": "okay"
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Albañil especializado en cielorrasos y molduras",
+    "respuesta": "yesero"
+  },
+  {
+    "letra": "Y",
+    "tipo": "contiene",
+    "pista": "Canción de Aerosmith cuyo título significa 'loco'",
+    "respuesta": "Crazy"
+  },
+  {
+    "letra": "Y",
+    "tipo": "contiene",
+    "pista": "Marca que se forma en los cachetes de algunas personas cuando sonríen",
+    "respuesta": "hoyito"
+  },
+  {
+    "letra": "Y",
+    "tipo": "contiene",
+    "pista": "Nombre de pila de Martin, el puertorriqueño de 'La copa de la vida'",
+    "respuesta": "Ricky"
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Gerundio del verbo ir",
+    "respuesta": "yendo"
+  },
+  {
+    "letra": "Y",
+    "tipo": "contiene",
+    "pista": "Localidad de Chubut ubicada cerca de El Bolsón y Lago Puelo",
+    "respuesta": "Epuyén"
+  },
+  {
+    "letra": "Z",
+    "tipo": "empieza",
+    "pista": "Apellido de Derek, el modelo de la 'mirada acero azul' que interpreta Ben Stiller",
+    "respuesta": "Zoolander"
+  },
+  {
+    "letra": "Z",
+    "tipo": "contiene",
+    "pista": "Ciudad en la que creció Jesús",
+    "respuesta": "Nazaret"
+  },
+  {
+    "letra": "Z",
+    "tipo": "contiene",
+    "pista": "Dos palabras. Clásico de la banda colombiana Aterciopelados",
+    "respuesta": "Bolero falaz"
+  },
+  {
+    "letra": "Z",
+    "tipo": "contiene",
+    "pista": "Apellido de Luciana, la modelo argentina apodada Luli",
+    "respuesta": "Salazar"
+  },
+  {
+    "letra": "Z",
+    "tipo": "contiene",
+    "pista": "Impacto de un martillo enorme, o noticia que deja a alguien destruido",
+    "respuesta": "mazazo"
+  },
+  {
+    "letra": "Z",
+    "tipo": "contiene",
+    "pista": "Uno de los siete pecados capitales, asociado a la falta de ganas",
+    "respuesta": "pereza"
+  },
+  {
+    "letra": "Z",
+    "tipo": "contiene",
+    "pista": "Ausencia de guerra, simbolizada por una paloma blanca",
+    "respuesta": "paz"
+  }
+]

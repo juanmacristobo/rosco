@@ -4,7 +4,7 @@ import { useBanco } from '@/app/hooks/useBanco'
 import { guardarLocal, leerLocal } from '@/app/lib/almacenLocal'
 import { candidatasPendientes, claveCandidata, type Candidata } from '@/app/lib/banco/candidatas'
 import { crearEntrada, validarEntrada } from '@/app/lib/banco/entradas'
-import { cargarBancoFamilia } from '@/app/lib/banco/familia'
+import { cargarBancosIncluidos } from '@/app/lib/banco/incluidos'
 import { sincronizar } from '@/app/lib/nube/sincronizacion'
 import propuestas from '@/data/propuestas.json'
 
@@ -33,7 +33,7 @@ export function useElegir() {
 
   // Primero se trae la nube, para no ofrecer algo que ya está en el banco.
   useEffect(() => {
-    void cargarBancoFamilia()
+    void cargarBancosIncluidos()
       .then(sincronizar)
       .then(() => {
         recargar()
