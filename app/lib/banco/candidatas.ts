@@ -4,7 +4,7 @@
 import { normalizar } from '@/app/lib/formato'
 import type { EntradaBanco, EntradaNueva } from './entradas'
 
-// delPrograma: salió en el Pasapalabra argentino.
+// delPrograma: la palabra salió en el Pasapalabra argentino. La pista es propia.
 export type Candidata = EntradaNueva & { delPrograma?: boolean }
 
 export function claveCandidata({ letra, respuesta }: Pick<EntradaNueva, 'letra' | 'respuesta'>) {

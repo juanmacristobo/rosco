@@ -2,50 +2,834 @@
   {
     "letra": "P",
     "tipo": "empieza",
-    "pista": "Personaje de la literatura y el cine. Muñeco de madera que cobra vida y al que le crece la nariz cuando miente",
+    "pista": "Muñeco de madera al que le crece la nariz cuando miente",
     "respuesta": "Pinocho",
     "delPrograma": true
   },
   {
     "letra": "Q",
     "tipo": "contiene",
-    "pista": "Natural de Neuquén, provincia de la Argentina, o de su capital",
+    "pista": "El que nació en la provincia de San Martín de los Andes",
     "respuesta": "neuquino",
     "delPrograma": true
   },
   {
     "letra": "L",
     "tipo": "empieza",
-    "pista": "Huevo de piojo que suele estar adherido a los pelos de los animales huéspedes de este parásito",
+    "pista": "Huevito de piojo",
     "respuesta": "liendre",
     "delPrograma": true
   },
   {
     "letra": "L",
     "tipo": "empieza",
-    "pista": "Verbosidad persuasiva y gracia en el hablar",
+    "pista": "Facilidad de palabra para convencer a cualquiera",
     "respuesta": "labia",
     "delPrograma": true
   },
   {
     "letra": "J",
     "tipo": "contiene",
-    "pista": "Sitio donde se guarda la paja",
+    "pista": "Ahí es casi imposible encontrar una aguja",
     "respuesta": "pajar",
     "delPrograma": true
   },
   {
     "letra": "C",
     "tipo": "empieza",
-    "pista": "Parte de la biología que estudia las células",
+    "pista": "Rama de la biología que se ocupa de las células",
     "respuesta": "citología",
     "delPrograma": true
   },
   {
     "letra": "J",
     "tipo": "contiene",
-    "pista": "Pieza de un instrumento con clavijero que sirve para sujetar y enrollar las cuerdas",
+    "pista": "Se gira para afinar cada cuerda de la guitarra",
     "respuesta": "clavija",
+    "delPrograma": true
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Museo de París donde está la Mona Lisa",
+    "respuesta": "Louvre",
+    "delPrograma": true
+  },
+  {
+    "letra": "Z",
+    "tipo": "empieza",
+    "pista": "Francés al que echaron por un cabezazo en la final del Mundial 2006",
+    "respuesta": "Zidane",
+    "delPrograma": true
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Profesional que revisa las cuentas de una empresa para ver si están en regla",
+    "respuesta": "auditor",
+    "delPrograma": true
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Así está un cuchillo recién pasado por la piedra",
+    "respuesta": "afilado",
+    "delPrograma": true
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Color que toman los papeles viejos",
+    "respuesta": "amarillento",
+    "delPrograma": true
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Ahí se pegan las figuritas del Mundial",
+    "respuesta": "álbum",
+    "delPrograma": true
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "En la cancha cobra las faltas y saca las tarjetas",
+    "respuesta": "árbitro",
+    "delPrograma": true
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Cada uno de los rounds de una pelea de boxeo",
+    "respuesta": "asalto",
+    "delPrograma": true
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Músculo del brazo que se infla para hacerse el fuerte",
+    "respuesta": "bíceps",
+    "delPrograma": true
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Informe donde una empresa compara lo que tiene con lo que debe",
+    "respuesta": "balance",
+    "delPrograma": true
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Que cuesta poca plata",
+    "respuesta": "barato",
+    "delPrograma": true
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Lo que se llevan los ladrones, y también un calzado de fútbol",
+    "respuesta": "botín",
+    "delPrograma": true
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "El que escribe la vida de otra persona",
+    "respuesta": "biógrafo",
+    "delPrograma": true
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Se cambia entre rivales al terminar el partido",
+    "respuesta": "camiseta",
+    "delPrograma": true
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Mineral de la leche que hace bien a los huesos",
+    "respuesta": "calcio",
+    "delPrograma": true
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Desorden total",
+    "respuesta": "caos",
+    "delPrograma": true
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Instrumento de la cartuchera para dibujar círculos",
+    "respuesta": "compás",
+    "delPrograma": true
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Lo rompe el pollito para salir",
+    "respuesta": "cascarón",
+    "delPrograma": true
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Foto transparente que se proyectaba en la pared",
+    "respuesta": "diapositiva",
+    "delPrograma": true
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Conversar entre dos o más para entenderse",
+    "respuesta": "dialogar",
+    "delPrograma": true
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Libro gordo donde buscás qué quiere decir una palabra",
+    "respuesta": "diccionario",
+    "delPrograma": true
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Político que promete lo que la gente quiere escuchar para ganar votos",
+    "respuesta": "demagogo",
+    "delPrograma": true
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Frenar algo, o llevarse preso a alguien",
+    "respuesta": "detener",
+    "delPrograma": true
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Estudio con el que se ve al bebé en la panza",
+    "respuesta": "ecografía",
+    "delPrograma": true
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Gastar menos, cuidar la plata",
+    "respuesta": "economizar",
+    "delPrograma": true
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Lo que le hizo la bruja a Blancanieves con una manzana",
+    "respuesta": "envenenar",
+    "delPrograma": true
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Usar una ropa por primera vez",
+    "respuesta": "estrenar",
+    "delPrograma": true
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Cada capítulo de una serie",
+    "respuesta": "episodio",
+    "delPrograma": true
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Se dice de un tipo lindo y canchero",
+    "respuesta": "fachero",
+    "delPrograma": true
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Manera fina de decir pedo",
+    "respuesta": "flatulencia",
+    "delPrograma": true
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Bolitas fritas de garbanzo de la cocina árabe",
+    "respuesta": "falafel",
+    "delPrograma": true
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Partido que define al campeón",
+    "respuesta": "final",
+    "delPrograma": true
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "El que firma con su propiedad para que puedas alquilar",
+    "respuesta": "garante",
+    "delPrograma": true
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Persona que comparte lo suyo sin pedir nada a cambio",
+    "respuesta": "generosa",
+    "delPrograma": true
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Fanático de los videojuegos, dicho en inglés",
+    "respuesta": "gamer",
+    "delPrograma": true
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Un 7 a 0, por ejemplo",
+    "respuesta": "goleada",
+    "delPrograma": true
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Especialidad médica del estómago y los intestinos",
+    "respuesta": "gastroenterología",
+    "delPrograma": true
+  },
+  {
+    "letra": "H",
+    "tipo": "empieza",
+    "pista": "Producto que mata los yuyos",
+    "respuesta": "herbicida",
+    "delPrograma": true
+  },
+  {
+    "letra": "H",
+    "tipo": "empieza",
+    "pista": "Cansado de algo, que no lo aguanta más",
+    "respuesta": "harto",
+    "delPrograma": true
+  },
+  {
+    "letra": "H",
+    "tipo": "contiene",
+    "pista": "El mejor amigo de Bart Simpson, de pelo azul y anteojos",
+    "respuesta": "Milhouse",
+    "delPrograma": true
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Salió de un accidente sin un rasguño",
+    "respuesta": "ileso",
+    "delPrograma": true
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Despedir luz o calor, como el sol",
+    "respuesta": "irradiar",
+    "delPrograma": true
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "El que no cree nada de lo que le cuentan",
+    "respuesta": "incrédulo",
+    "delPrograma": true
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "La rueda, el teléfono o la birome, por ejemplo",
+    "respuesta": "invento",
+    "delPrograma": true
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Carácter que da asumir un cargo importante, como el de presidente",
+    "respuesta": "investidura",
+    "delPrograma": true
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Bolita con pinches del campo que se pega en la ropa, y un cierre de zapatillas",
+    "respuesta": "abrojo",
+    "delPrograma": true
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Tiene plumas, canta y hace nido",
+    "respuesta": "pájaro",
+    "delPrograma": true
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "El que hace pulóveres con lana y agujas",
+    "respuesta": "tejedor",
+    "delPrograma": true
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Saco y pantalón que hacen juego",
+    "respuesta": "traje",
+    "delPrograma": true
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Los números que te pone el jurado en un concurso",
+    "respuesta": "puntaje",
+    "delPrograma": true
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Dos palabras: así se llama al micro que tomás en Retiro para ir a otra provincia",
+    "respuesta": "larga distancia",
+    "delPrograma": true
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Que pesa poco, o que va rápido",
+    "respuesta": "ligero",
+    "delPrograma": true
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Pueblo o ciudad, y también la entrada para un espectáculo",
+    "respuesta": "localidad",
+    "delPrograma": true
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Línea que no hay que pasar",
+    "respuesta": "límite",
+    "delPrograma": true
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Mesa que separa al vendedor del cliente en un negocio",
+    "respuesta": "mostrador",
+    "delPrograma": true
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Enseña en la escuela primaria",
+    "respuesta": "maestro",
+    "delPrograma": true
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Grupo que canta y baila con bombos en carnaval",
+    "respuesta": "murga",
+    "delPrograma": true
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Como tiene que estar un tomate para la ensalada",
+    "respuesta": "maduro",
+    "delPrograma": true
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Letra más gruesa para destacar algo en un texto",
+    "respuesta": "negrita",
+    "delPrograma": true
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Dos palabras: vehículo en el que viajan los astronautas",
+    "respuesta": "nave espacial",
+    "delPrograma": true
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Lo que te pone el profesor en una prueba",
+    "respuesta": "nota",
+    "delPrograma": true
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Profesional que te arma una dieta",
+    "respuesta": "nutricionista",
+    "delPrograma": true
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Papas redonditas y doradas que acompañan la carne",
+    "respuesta": "noisette",
+    "delPrograma": true
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "El que está adentro de un auto o de una casa",
+    "respuesta": "ocupante",
+    "delPrograma": true
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Médico que trata el cáncer",
+    "respuesta": "oncólogo",
+    "delPrograma": true
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Otro nombre del colectivo o micro",
+    "respuesta": "ómnibus",
+    "delPrograma": true
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Lo contrario de copia",
+    "respuesta": "original",
+    "delPrograma": true
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Miedo extremo que te puede paralizar",
+    "respuesta": "pánico",
+    "delPrograma": true
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Inflamación del órgano que fabrica la insulina",
+    "respuesta": "pancreatitis",
+    "delPrograma": true
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Estación que en Argentina empieza el 21 de septiembre",
+    "respuesta": "primavera",
+    "delPrograma": true
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "La tienen las aves, y antes se usaba para escribir con tinta",
+    "respuesta": "pluma",
+    "delPrograma": true
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Lo que se hace en el jardín justo antes de primer grado",
+    "respuesta": "preescolar",
+    "delPrograma": true
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Bultito con líquido que puede salir en el cuerpo",
+    "respuesta": "quiste",
+    "delPrograma": true
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Manera formal de decir comprar",
+    "respuesta": "adquirir",
+    "delPrograma": true
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Dos palabras: lo venden las agencias con pasaje, hotel y excursiones incluidos",
+    "respuesta": "paquete turístico",
+    "delPrograma": true
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Un plantel lleno de cracks",
+    "respuesta": "equipazo",
+    "delPrograma": true
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Conjunto de tractores y cosechadoras de un campo",
+    "respuesta": "maquinaria",
+    "delPrograma": true
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Tajito por donde entra la moneda en la alcancía",
+    "respuesta": "ranura",
+    "delPrograma": true
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Descanso en medio de un juicio o de una sesión del Congreso",
+    "respuesta": "receso",
+    "delPrograma": true
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Hacerse cargo legalmente de un hijo, o admitir un error",
+    "respuesta": "reconocer",
+    "delPrograma": true
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Huella que sigue un detective",
+    "respuesta": "rastro",
+    "delPrograma": true
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Fruta verde por fuera, roja por dentro y llena de semillas negras",
+    "respuesta": "sandía",
+    "delPrograma": true
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Ponerle un castigo o una multa a alguien",
+    "respuesta": "sancionar",
+    "delPrograma": true
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Cuchara grande, o fuente honda con tapa",
+    "respuesta": "sopera",
+    "delPrograma": true
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Cantante y bajista de The Police, el de 'Roxanne'",
+    "respuesta": "Sting",
+    "delPrograma": true
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Lo contrario de limpio",
+    "respuesta": "sucio",
+    "delPrograma": true
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "S, M, L o XL",
+    "respuesta": "talle",
+    "delPrograma": true
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Palacio de mármol blanco de la India que un emperador hizo por amor",
+    "respuesta": "Taj Mahal",
+    "delPrograma": true
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Que pasa cada tres meses",
+    "respuesta": "trimestral",
+    "delPrograma": true
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Ciencia que estudia a Dios",
+    "respuesta": "teología",
+    "delPrograma": true
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Vestir a todos igual",
+    "respuesta": "uniformar",
+    "delPrograma": true
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Lo que le pedís a tu jefe cuando no te alcanza el sueldo",
+    "respuesta": "aumento",
+    "delPrograma": true
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Dos palabras: instrumento de Jimi Hendrix que se enchufa a un amplificador",
+    "respuesta": "guitarra eléctrica",
+    "delPrograma": true
+  },
+  {
+    "letra": "U",
+    "tipo": "contiene",
+    "pista": "Te corre por la frente cuando hace calor",
+    "respuesta": "sudor",
+    "delPrograma": true
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Dos palabras: plato frío de Navidad con carne y salsa de atún",
+    "respuesta": "vitel toné",
+    "delPrograma": true
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Hacerle pagar a alguien lo que te hizo",
+    "respuesta": "vengarse",
+    "delPrograma": true
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Factura alargada con azúcar, que también es un policía",
+    "respuesta": "vigilante",
+    "delPrograma": true
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Que está por llegar, como los años futuros",
+    "respuesta": "venidero",
+    "delPrograma": true
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Día de los ñoquis",
+    "respuesta": "veintinueve",
+    "delPrograma": true
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "El ruido y el fuego que provoca una bomba",
+    "respuesta": "explosión",
+    "delPrograma": true
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Lo que sigue a la tarjeta roja",
+    "respuesta": "expulsión",
+    "delPrograma": true
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Versión cambiada de una canción para bailarla",
+    "respuesta": "remix",
+    "delPrograma": true
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Renovar el aire de un lugar",
+    "respuesta": "oxigenar",
+    "delPrograma": true
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Lo que se le hace a una naranja para el jugo",
+    "respuesta": "exprimir",
+    "delPrograma": true
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Canción de Coldplay con nombre de color en inglés",
+    "respuesta": "Yellow",
+    "delPrograma": true
+  },
+  {
+    "letra": "Y",
+    "tipo": "contiene",
+    "pista": "Así le dicen en España a la municipalidad",
+    "respuesta": "ayuntamiento",
+    "delPrograma": true
+  },
+  {
+    "letra": "Y",
+    "tipo": "contiene",
+    "pista": "Nombre de Kravitz, el cantante de 'Fly Away'",
+    "respuesta": "Lenny",
+    "delPrograma": true
+  },
+  {
+    "letra": "Y",
+    "tipo": "contiene",
+    "pista": "Apellido de Luciana, la Leona elegida ocho veces mejor jugadora de hockey del mundo",
+    "respuesta": "Aymar",
+    "delPrograma": true
+  },
+  {
+    "letra": "Y",
+    "tipo": "contiene",
+    "pista": "Dos palabras: se cuelga entre dos árboles para dormir la siesta",
+    "respuesta": "hamaca paraguaya",
+    "delPrograma": true
+  },
+  {
+    "letra": "Z",
+    "tipo": "contiene",
+    "pista": "Cada una de las variaciones de un mismo color",
+    "respuesta": "matiz",
+    "delPrograma": true
+  },
+  {
+    "letra": "Z",
+    "tipo": "contiene",
+    "pista": "Golpe que te pueden dar con un envase de vidrio",
+    "respuesta": "botellazo",
+    "delPrograma": true
+  },
+  {
+    "letra": "Z",
+    "tipo": "contiene",
+    "pista": "Lo duro que queda al comer un durazno",
+    "respuesta": "carozo",
     "delPrograma": true
   },
   {
@@ -395,12 +1179,6 @@
     "tipo": "empieza",
     "pista": "Cantante y flautista estadounidense de 'Juice' y 'About Damn Time'",
     "respuesta": "Lizzo"
-  },
-  {
-    "letra": "L",
-    "tipo": "empieza",
-    "pista": "Museo de París donde está la Mona Lisa",
-    "respuesta": "Louvre"
   },
   {
     "letra": "L",
@@ -797,12 +1575,6 @@
     "tipo": "empieza",
     "pista": "Juguete que sube y baja por un hilo atado al dedo",
     "respuesta": "yoyó"
-  },
-  {
-    "letra": "Z",
-    "tipo": "empieza",
-    "pista": "Francés al que echaron por un cabezazo en la final del Mundial 2006",
-    "respuesta": "Zidane"
   },
   {
     "letra": "Z",

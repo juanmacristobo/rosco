@@ -30,7 +30,7 @@ export function TarjetaCandidata({
       <Texto tamano={15}>{textoTipo(candidata.tipo, candidata.letra)}</Texto>
       <h2 style={{ margin: 0, fontSize: 32, overflowWrap: 'anywhere' }}>{candidata.respuesta}</h2>
       {candidata.delPrograma && (
-        <Texto style={{ color: COLOR.naranja }}>Salió en el Pasapalabra de Iván de Pineda</Texto>
+        <Texto style={{ color: COLOR.naranja }}>Esta palabra salió en el Pasapalabra de Iván de Pineda</Texto>
       )}
 
       <label>
