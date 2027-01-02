@@ -7,7 +7,8 @@ Una persona lee las pistas desde el teléfono y el resto juega. Si querés, la p
 
 ### [Abrir el juego](https://rosco-tan.vercel.app)
 
-<img src="docs/fotos/portada.webp" width="760" alt="Un cuadro del video: dos personas en un sillón con el rosco, el tiempo y la pista dibujados encima">
+<img src="docs/fotos/apuntando.webp" width="49%" alt="Un chico apunta con el teléfono a una chica sentada en el sillón">
+<img src="docs/fotos/pantalla.webp" width="49%" alt="Lo que ve él en la pantalla: la chica con el rosco alrededor, la respuesta y los botones Error, Pasapalabra y Correcta">
 
 </div>
 
@@ -25,9 +26,9 @@ Gana quien tiene más aciertos. Si empatan, gana quien terminó con más tiempo.
 
 ### 🎥 Grabando con el teléfono
 
-El teléfono filma a quien juega y le dibuja el rosco encima. Al final te queda el video, y podés sacar un resumen de hasta 40 segundos con los mejores momentos.
+El teléfono filma a quien juega y le dibuja el rosco encima. Al final te queda el video así, sin los botones ni la respuesta, y podés sacar un resumen de hasta 40 segundos con los mejores momentos.
 
-<p align="center"><img src="docs/fotos/con-camara.webp" width="640" alt="El teléfono grabando: la cámara de fondo, el rosco, la respuesta y los botones Error, Pasapalabra y Correcta"></p>
+<p align="center"><img src="docs/fotos/con-camara.webp" width="640" alt="Un cuadro del video terminado: la chica con el rosco alrededor, el tiempo y la pista, sin los botones"></p>
 
 ### 📱 Sin cámara
 
