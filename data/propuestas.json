@@ -1,0 +1,831 @@
+[
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Personaje de la literatura y el cine. Muñeco de madera que cobra vida y al que le crece la nariz cuando miente",
+    "respuesta": "Pinocho",
+    "delPrograma": true
+  },
+  {
+    "letra": "Q",
+    "tipo": "contiene",
+    "pista": "Natural de Neuquén, provincia de la Argentina, o de su capital",
+    "respuesta": "neuquino",
+    "delPrograma": true
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Huevo de piojo que suele estar adherido a los pelos de los animales huéspedes de este parásito",
+    "respuesta": "liendre",
+    "delPrograma": true
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Verbosidad persuasiva y gracia en el hablar",
+    "respuesta": "labia",
+    "delPrograma": true
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Sitio donde se guarda la paja",
+    "respuesta": "pajar",
+    "delPrograma": true
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Parte de la biología que estudia las células",
+    "respuesta": "citología",
+    "delPrograma": true
+  },
+  {
+    "letra": "J",
+    "tipo": "contiene",
+    "pista": "Pieza de un instrumento con clavijero que sirve para sujetar y enrollar las cuerdas",
+    "respuesta": "clavija",
+    "delPrograma": true
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Nombre artístico del folklorista Yupanqui, el de 'Los ejes de mi carreta'",
+    "respuesta": "Atahualpa"
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "La montaña más alta de América, en Mendoza",
+    "respuesta": "Aconcagua"
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Continente cubierto de hielo donde está la Base Marambio",
+    "respuesta": "Antártida"
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Nombre de Winehouse, la cantante de 'Rehab' y 'Back to Black'",
+    "respuesta": "Amy"
+  },
+  {
+    "letra": "A",
+    "tipo": "empieza",
+    "pista": "Frota una lámpara y le aparece un genio que cumple tres deseos",
+    "respuesta": "Aladdín"
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Apodo de Barea, el 'clown travesti literario' del under porteño de los 80",
+    "respuesta": "Batato"
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Se inyecta en la cara para borrar arrugas",
+    "respuesta": "bótox"
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "País vecino donde está el salar de Uyuni",
+    "respuesta": "Bolivia"
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Nombre de la cantante de 'Bad Guy' y 'Birds of a Feather'",
+    "respuesta": "Billie"
+  },
+  {
+    "letra": "B",
+    "tipo": "empieza",
+    "pista": "Su aguja siempre apunta al norte",
+    "respuesta": "brújula"
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Apellido de Julio, el autor de 'Casa tomada' y los cronopios",
+    "respuesta": "Cortázar"
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Reina de Egipto que enamoró a Julio César y a Marco Antonio",
+    "respuesta": "Cleopatra"
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Apellido de Franco, el argentino que llegó a la Fórmula 1 en 2024",
+    "respuesta": "Colapinto"
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Nombre de Morena, la productora de 'Rebelde Way' y 'Casi Ángeles'",
+    "respuesta": "Cris"
+  },
+  {
+    "letra": "C",
+    "tipo": "empieza",
+    "pista": "Lugar de Roma donde peleaban los gladiadores",
+    "respuesta": "Coliseo"
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Apellido de Ricardo, el actor de 'Nueve reinas' y 'El secreto de sus ojos'",
+    "respuesta": "Darín"
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Nombre de la cantante de 'Jolene', igual al de la oveja clonada",
+    "respuesta": "Dolly"
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Apellido de Salvador, el pintor de los relojes derretidos",
+    "respuesta": "Dalí"
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Conde de Transilvania que duerme en un ataúd",
+    "respuesta": "Drácula"
+  },
+  {
+    "letra": "D",
+    "tipo": "empieza",
+    "pista": "Botellón panzón de vidrio en el que se vendía el vino de mesa",
+    "respuesta": "damajuana"
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Nombre de Mernes, la cantante que grabó 'La_Original.mp3' con Tini",
+    "respuesta": "Emilia"
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Reina de 'Frozen' que canta 'Libre soy'",
+    "respuesta": "Elsa"
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Apellido de Albert, el científico de la teoría de la relatividad",
+    "respuesta": "Einstein"
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "La montaña más alta del mundo",
+    "respuesta": "Everest"
+  },
+  {
+    "letra": "E",
+    "tipo": "empieza",
+    "pista": "Pasa cuando la Luna tapa al Sol",
+    "respuesta": "eclipse"
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Bebida amarga que en Córdoba se toma con coca",
+    "respuesta": "fernet"
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Serie de seis amigos que se juntan en el café Central Perk",
+    "respuesta": "Friends"
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Apellido del científico que crea un monstruo en la novela de Mary Shelley",
+    "respuesta": "Frankenstein"
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Ave rosada que se para en una pata y también un baile andaluz",
+    "respuesta": "flamenco"
+  },
+  {
+    "letra": "F",
+    "tipo": "empieza",
+    "pista": "Primera palabra del nombre de la banda de 'Dreams', con Stevie Nicks: ... Mac",
+    "respuesta": "Fleetwood"
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Apellido de Manu, el basquetbolista que ganó cuatro anillos de la NBA",
+    "respuesta": "Ginóbili"
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Apellido de Antoni, el arquitecto de la Sagrada Familia",
+    "respuesta": "Gaudí"
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Musical de 1978 con John Travolta y Olivia Newton-John",
+    "respuesta": "Grease"
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "El Perito Moreno es uno muy famoso",
+    "respuesta": "glaciar"
+  },
+  {
+    "letra": "G",
+    "tipo": "empieza",
+    "pista": "Flor amarilla de la que se saca aceite",
+    "respuesta": "girasol"
+  },
+  {
+    "letra": "H",
+    "tipo": "empieza",
+    "pista": "Ave nacional argentina, que hace su casa de barro",
+    "respuesta": "hornero"
+  },
+  {
+    "letra": "H",
+    "tipo": "empieza",
+    "pista": "Príncipe de Dinamarca que dice 'Ser o no ser'",
+    "respuesta": "Hamlet"
+  },
+  {
+    "letra": "H",
+    "tipo": "empieza",
+    "pista": "Nombre del papá de Bart, Lisa y Maggie",
+    "respuesta": "Homero"
+  },
+  {
+    "letra": "H",
+    "tipo": "empieza",
+    "pista": "Barrio de Los Ángeles famoso por el cine y su cartel gigante",
+    "respuesta": "Hollywood"
+  },
+  {
+    "letra": "H",
+    "tipo": "empieza",
+    "pista": "Noche del 31 de octubre de disfraces y 'dulce o truco'",
+    "respuesta": "Halloween"
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Apodo de Solari, el cantante de Los Redondos",
+    "respuesta": "Indio"
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Cataratas que comparten Misiones y Brasil",
+    "respuesta": "Iguazú"
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Canción de John Lennon que sueña un mundo en paz",
+    "respuesta": "Imagine"
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "País de volcanes y géiseres donde nació Björk",
+    "respuesta": "Islandia"
+  },
+  {
+    "letra": "I",
+    "tipo": "empieza",
+    "pista": "Casa hecha con bloques de nieve",
+    "respuesta": "iglú"
+  },
+  {
+    "letra": "J",
+    "tipo": "empieza",
+    "pista": "Provincia del cerro de los Siete Colores",
+    "respuesta": "Jujuy"
+  },
+  {
+    "letra": "J",
+    "tipo": "empieza",
+    "pista": "Apellido de Mick, el cantante de los Rolling Stones",
+    "respuesta": "Jagger"
+  },
+  {
+    "letra": "J",
+    "tipo": "empieza",
+    "pista": "Apellido de Angelina, la actriz de 'Maléfica' y 'Tomb Raider'",
+    "respuesta": "Jolie"
+  },
+  {
+    "letra": "J",
+    "tipo": "empieza",
+    "pista": "El planeta más grande del sistema solar",
+    "respuesta": "Júpiter"
+  },
+  {
+    "letra": "J",
+    "tipo": "empieza",
+    "pista": "El animal más alto del mundo",
+    "respuesta": "jirafa"
+  },
+  {
+    "letra": "K",
+    "tipo": "empieza",
+    "pista": "Nombre de Cobain, el cantante de 'Smells Like Teen Spirit'",
+    "respuesta": "Kurt"
+  },
+  {
+    "letra": "K",
+    "tipo": "empieza",
+    "pista": "Apellido del autor de 'La metamorfosis', en la que un hombre despierta convertido en insecto",
+    "respuesta": "Kafka"
+  },
+  {
+    "letra": "K",
+    "tipo": "empieza",
+    "pista": "Cantar con la letra en la pantalla, un invento japonés",
+    "respuesta": "karaoke"
+  },
+  {
+    "letra": "K",
+    "tipo": "empieza",
+    "pista": "Nombre del nene que queda solo en Navidad en 'Mi pobre angelito'",
+    "respuesta": "Kevin"
+  },
+  {
+    "letra": "K",
+    "tipo": "empieza",
+    "pista": "Fortaleza de Moscú, sede del gobierno ruso",
+    "respuesta": "Kremlin"
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Jerga porteña de la que salen palabras como 'mina', 'guita' y 'laburo'",
+    "respuesta": "lunfardo"
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Nombre de Pausini, la italiana de 'La soledad'",
+    "respuesta": "Laura"
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Cantante y flautista estadounidense de 'Juice' y 'About Damn Time'",
+    "respuesta": "Lizzo"
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Museo de París donde está la Mona Lisa",
+    "respuesta": "Louvre"
+  },
+  {
+    "letra": "L",
+    "tipo": "empieza",
+    "pista": "Apellido de Luis Federico, el argentino que ganó el Nobel de Química en 1970",
+    "respuesta": "Leloir"
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Capitán de la Selección argentina campeona en Qatar 2022",
+    "respuesta": "Messi"
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "La hija de los Locos Addams, de trenzas negras",
+    "respuesta": "Merlina"
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Musical con Nicole Kidman en un cabaret de París con un molino rojo",
+    "respuesta": "Moulin Rouge"
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Ciudadela inca en las montañas de Perú",
+    "respuesta": "Machu Picchu"
+  },
+  {
+    "letra": "M",
+    "tipo": "empieza",
+    "pista": "Antes de volar fue oruga",
+    "respuesta": "mariposa"
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Banda de grunge del disco 'Nevermind'",
+    "respuesta": "Nirvana"
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Pececito payaso al que su papá busca por todo el océano",
+    "respuesta": "Nemo"
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Plataforma de streaming que estrenó 'Stranger Things' y 'El juego del calamar'",
+    "respuesta": "Netflix"
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Río que atraviesa Egipto",
+    "respuesta": "Nilo"
+  },
+  {
+    "letra": "N",
+    "tipo": "empieza",
+    "pista": "Apellido de Rafael, el tenista español que ganó 14 veces Roland Garros",
+    "respuesta": "Nadal"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Banda de los hermanos Gallagher, la de 'Wonderwall'",
+    "respuesta": "Oasis"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Poema griego que cuenta la vuelta a casa después de la guerra de Troya",
+    "respuesta": "Odisea"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Apellido de Ariel, 'el Burrito', ídolo de River",
+    "respuesta": "Ortega"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Inyección para la diabetes que se hizo famosa porque hace bajar de peso",
+    "respuesta": "Ozempic"
+  },
+  {
+    "letra": "O",
+    "tipo": "empieza",
+    "pista": "Flor elegante y delicada que suele regalarse en maceta",
+    "respuesta": "orquídea"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Apodo de Carolina Ardohain",
+    "respuesta": "Pampita"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Nombre de Cruz, la actriz española de 'Volver'",
+    "respuesta": "Penélope"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Cantante de 'Purple Rain' y 'Kiss'",
+    "respuesta": "Prince"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Apellido del pintor español del 'Guernica'",
+    "respuesta": "Picasso"
+  },
+  {
+    "letra": "P",
+    "tipo": "empieza",
+    "pista": "Dejó de ser considerado planeta en 2006",
+    "respuesta": "Plutón"
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Cantante canario de 'Quédate', la sesión 52 con Bizarrap",
+    "respuesta": "Quevedo"
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Ciudad del sur del conurbano que le da nombre a una cerveza",
+    "respuesta": "Quilmes"
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Capital de Ecuador",
+    "respuesta": "Quito"
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Animalito con caparazón con el que se hacían los charangos",
+    "respuesta": "quirquincho"
+  },
+  {
+    "letra": "Q",
+    "tipo": "empieza",
+    "pista": "Árbol del norte argentino de madera durísima",
+    "respuesta": "quebracho"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Cantante de Barbados de 'Umbrella' y 'Diamonds'",
+    "respuesta": "Rihanna"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Apellido de Juan Román, ídolo de Boca",
+    "respuesta": "Riquelme"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Princesa encerrada en una torre que deja caer su larguísima trenza",
+    "respuesta": "Rapunzel"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "El enamorado de Julieta",
+    "respuesta": "Romeo"
+  },
+  {
+    "letra": "R",
+    "tipo": "empieza",
+    "pista": "Ciudad que, según la leyenda, fundó uno de los gemelos criados por una loba",
+    "respuesta": "Roma"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Nombre de la cantante de 'Espresso' y 'Please Please Please'",
+    "respuesta": "Sabrina"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Prócer argentino que cruzó los Andes",
+    "respuesta": "San Martín"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Ogro verde que vive en un pantano y se casa con Fiona",
+    "respuesta": "Shrek"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Apellido de Ernesto, el autor de 'El túnel'",
+    "respuesta": "Sabato"
+  },
+  {
+    "letra": "S",
+    "tipo": "empieza",
+    "pista": "Planeta famoso por sus anillos",
+    "respuesta": "Saturno"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Película en la que Jack y Rose se enamoran en un barco",
+    "respuesta": "Titanic"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "La compañera de ruta de Louise en la película de 1991",
+    "respuesta": "Thelma"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Mate frío, típico de Paraguay y del Litoral",
+    "respuesta": "tereré"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Apellido de Carlitos, 'el Apache'",
+    "respuesta": "Tevez"
+  },
+  {
+    "letra": "T",
+    "tipo": "empieza",
+    "pista": "Ola gigante provocada por un terremoto en el mar",
+    "respuesta": "tsunami"
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Nombre de Thurman, la actriz de 'Kill Bill'",
+    "respuesta": "Uma"
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Cantante de 'Yeah!', que hizo el show del Super Bowl en 2024",
+    "respuesta": "Usher"
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Apellido de Justo José, el que venció a Rosas en Caseros",
+    "respuesta": "Urquiza"
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Héroe griego que tardó diez años en volver a Ítaca",
+    "respuesta": "Ulises"
+  },
+  {
+    "letra": "U",
+    "tipo": "empieza",
+    "pista": "Séptimo planeta desde el Sol, entre Saturno y Neptuno",
+    "respuesta": "Urano"
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Apodo del cantante de Los Fabulosos Cadillacs",
+    "respuesta": "Vicentico"
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Nombre de Mazza, la supermodelo argentina de los 90",
+    "respuesta": "Valeria"
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Pintor holandés que se cortó una oreja",
+    "respuesta": "Van Gogh"
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "El país más chico del mundo, donde vive el Papa",
+    "respuesta": "Vaticano"
+  },
+  {
+    "letra": "V",
+    "tipo": "empieza",
+    "pista": "Volcán que sepultó a Pompeya",
+    "respuesta": "Vesubio"
+  },
+  {
+    "letra": "W",
+    "tipo": "empieza",
+    "pista": "Apellido de María Elena, la autora de 'Manuelita'",
+    "respuesta": "Walsh"
+  },
+  {
+    "letra": "W",
+    "tipo": "empieza",
+    "pista": "Los del hit 'Tírate un paso'",
+    "respuesta": "Wachiturros"
+  },
+  {
+    "letra": "W",
+    "tipo": "empieza",
+    "pista": "El vaquero de 'Toy Story'",
+    "respuesta": "Woody"
+  },
+  {
+    "letra": "W",
+    "tipo": "empieza",
+    "pista": "Lo primero que pedís cuando llegás a un bar: la clave del ...",
+    "respuesta": "wifi"
+  },
+  {
+    "letra": "W",
+    "tipo": "empieza",
+    "pista": "Torneo de tenis sobre césped en el que se juega de blanco",
+    "respuesta": "Wimbledon"
+  },
+  {
+    "letra": "X",
+    "tipo": "empieza",
+    "pista": "Princesa guerrera de la serie de los 90, acompañada por Gabrielle",
+    "respuesta": "Xena"
+  },
+  {
+    "letra": "X",
+    "tipo": "empieza",
+    "pista": "Odio o rechazo a los extranjeros",
+    "respuesta": "xenofobia"
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Película en la que Neo elige entre la pastilla roja y la azul",
+    "respuesta": "Matrix"
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Estado de Estados Unidos donde están Houston y Dallas",
+    "respuesta": "Texas"
+  },
+  {
+    "letra": "X",
+    "tipo": "contiene",
+    "pista": "Ave mitológica que renace de sus cenizas",
+    "respuesta": "Fénix"
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Maestro jedi verde, bajito y de orejas grandes",
+    "respuesta": "Yoda"
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Balada de los Beatles cuyo título significa 'ayer'",
+    "respuesta": "Yesterday"
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Apellido de Hipólito, el primer presidente elegido con la Ley Sáenz Peña",
+    "respuesta": "Yrigoyen"
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Disciplina de la India con posturas y respiración, como el saludo al sol",
+    "respuesta": "yoga"
+  },
+  {
+    "letra": "Y",
+    "tipo": "empieza",
+    "pista": "Juguete que sube y baja por un hilo atado al dedo",
+    "respuesta": "yoyó"
+  },
+  {
+    "letra": "Z",
+    "tipo": "empieza",
+    "pista": "Francés al que echaron por un cabezazo en la final del Mundial 2006",
+    "respuesta": "Zidane"
+  },
+  {
+    "letra": "Z",
+    "tipo": "empieza",
+    "pista": "Dios griego del rayo que manda en el Olimpo",
+    "respuesta": "Zeus"
+  },
+  {
+    "letra": "Z",
+    "tipo": "empieza",
+    "pista": "Marca de ropa española fundada por Amancio Ortega",
+    "respuesta": "Zara"
+  },
+  {
+    "letra": "Z",
+    "tipo": "empieza",
+    "pista": "Apellido de Alfredo, el cantor uruguayo de 'Adagio en mi país'",
+    "respuesta": "Zitarrosa"
+  },
+  {
+    "letra": "Z",
+    "tipo": "contiene",
+    "pista": "Apellido de Wolfgang Amadeus, el compositor de 'La flauta mágica'",
+    "respuesta": "Mozart"
+  }
+]
