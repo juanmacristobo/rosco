@@ -10,6 +10,7 @@ import { categoriasDe, filtroPorCategorias, listarCategorias } from '@/app/lib/b
 import { crearEntrada, type EntradaBanco, type EntradaNueva } from '@/app/lib/banco/entradas'
 import { contar } from '@/app/lib/formato'
 import { borrarPropuesta, type Propuesta } from '@/app/lib/nube/propuestas'
+import { leerSesion } from '@/app/lib/nube/sesion'
 import { AccionesArchivo } from './AccionesArchivo'
 import { AvisoBanco } from './AvisoBanco'
 import { FiltroCategorias } from './FiltroCategorias'
@@ -91,6 +92,14 @@ export function Banco({ onVolver }: { onVolver: () => void }) {
           >
             Crear y acomodar palabras
           </Link>
+          {leerSesion() && (
+            <Link
+              href="/elegir"
+              style={{ ...estiloBoton('oscuro'), display: 'grid', placeItems: 'center' }}
+            >
+              Elegir preguntas nuevas
+            </Link>
+          )}
           {aviso && <AvisoBanco aviso={aviso} />}
           <AccionesArchivo
             entradas={entradas}
